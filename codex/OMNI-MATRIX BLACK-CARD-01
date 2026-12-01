@@ -1,0 +1,473 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OMNI-MATRIX BLACK-CARD-01 // CROWN SOVEREIGN MATRIX CODEX v2026.002-PROD</title>
+  <!-- Load Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Load Tailwind CSS for responsive layout and utility classes -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* ==========================================================================
+       OMNI-MATRIX BLACK-CARD // STANDALONE CSS 3D ARCHITECTURE & SPLIT-BRAIN UI
+       Manifest: IMPERI-BERIT-MASTER-COVENANT-100.gslb | Version: 002
+       Anchor: HQ-BASE-01 (5620 Bartholow Rd, Eldersburg / Sykesville, MD 21784)
+       ========================================================================== */
+    :root {
+      --omni-bg-void: #060608;
+      --omni-panel-bg: #0c0c10;
+      --omni-card-obsidian: #0f0f13;
+      --omni-card-matte: #191920;
+      --omni-gold-light: #fef08a;
+      --omni-gold-primary: #f59e0b;
+      --omni-gold-deep: #92400e;
+      --omni-emerald-sync: #34d399;
+      --omni-cyan-telemetry: #22d3ee;
+      --omni-text-primary: #f5f5f4;
+      --omni-text-muted: #a8a29e;
+      --omni-border-subtle: rgba(245, 158, 11, 0.25);
+      --omni-tilt-x: 0deg;
+      --omni-tilt-y: 0deg;
+      --omni-glare-x: 50%;
+      --omni-glare-y: 50%;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(52, 211, 153, 0.06) 0%, transparent 45%),
+        var(--omni-bg-void);
+      color: var(--omni-text-primary);
+      overflow-x: hidden;
+    }
+
+    /* 3D Perspective Stage with Subtle Gold Grid Lines */
+    .omni-3d-stage {
+      perspective: 1300px;
+      transform-style: preserve-3d;
+      background:
+        linear-gradient(rgba(245, 158, 11, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 158, 11, 0.035) 1px, transparent 1px),
+        radial-gradient(circle at center, #14141a 0%, #070709 100%);
+      background-size: 28px 28px, 28px 28px, 100% 100%;
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      box-shadow: 0 35px 80px rgba(0, 0, 0, 0.92);
+    }
+
+    /* Matte-Black Unembossed 3D Card Instrument */
+    .omni-3d-card {
+      background: linear-gradient(
+        135deg,
+        var(--omni-card-matte) 0%,
+        var(--omni-card-obsidian) 52%,
+        #050507 100%
+      );
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      box-shadow:
+        0 32px 70px -15px rgba(0, 0, 0, 0.96),
+        0 0 36px -4px rgba(245, 158, 11, 0.24),
+        inset 0 1px 0 0 rgba(254, 240, 138, 0.25);
+      transform-style: preserve-3d;
+      transform: rotateX(var(--omni-tilt-x)) rotateY(var(--omni-tilt-y));
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      will-change: transform;
+      user-select: none;
+    }
+
+    /* Active Locked State (Gold / Emerald Accent) */
+    .omni-3d-card[data-lock-sync="ACTIVE_LOCKED"] {
+      border-color: rgba(251, 191, 36, 0.72);
+      box-shadow:
+        0 34px 75px -15px rgba(0, 0, 0, 0.98),
+        0 0 42px -4px rgba(245, 158, 11, 0.32),
+        inset 0 0 0 1px rgba(52, 211, 153, 0.25);
+    }
+
+    /* Cold Lock Stasis State (Cyan Accent) */
+    .omni-3d-card[data-lock-sync="COLD_LOCK_STASIS"] {
+      border-color: rgba(34, 211, 238, 0.65);
+      box-shadow:
+        0 34px 75px -15px rgba(0, 0, 0, 0.98),
+        0 0 42px -4px rgba(34, 211, 238, 0.25),
+        inset 0 0 0 1px rgba(34, 211, 238, 0.3);
+    }
+
+    /* Dynamic Specular Metallic Gold Glare Layer */
+    .omni-3d-glare {
+      background: radial-gradient(
+        circle at var(--omni-glare-x) var(--omni-glare-y),
+        rgba(251, 191, 36, 0.28) 0%,
+        rgba(245, 158, 11, 0.06) 35%,
+        transparent 65%
+      );
+      mix-blend-mode: screen;
+    }
+
+    /* Concentric Spiral & Circuit Trace Watermark */
+    .omni-spiral-trace {
+      right: -35px;
+      bottom: -35px;
+      width: 220px;
+      height: 220px;
+      border: 1px dashed rgba(245, 158, 11, 0.16);
+      box-shadow:
+        inset 0 0 0 18px rgba(245, 158, 11, 0.02),
+        inset 0 0 0 36px rgba(245, 158, 11, 0.03),
+        inset 0 0 0 54px rgba(245, 158, 11, 0.02);
+    }
+
+    /* 3D Parallax Z-Elevation Layers */
+    .omni-layer-base {
+      transform: translateZ(14px);
+    }
+
+    .omni-layer-chip {
+      transform: translateZ(30px);
+    }
+
+    .omni-layer-badge {
+      transform: translateZ(38px);
+    }
+
+    /* Metallic Gold 6-Segment EMV Chip */
+    .emv-chip {
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 48%, #92400e 100%);
+      border: 1px solid rgba(254, 240, 138, 0.85);
+      box-shadow:
+        0 10px 22px rgba(0, 0, 0, 0.8),
+        inset 0 1px 2px rgba(255, 255, 255, 0.85);
+    }
+
+    .emv-chip span {
+      border: 0.5px solid rgba(120, 53, 15, 0.45);
+    }
+
+    /* Lock Toggle Button Theme States */
+    .lock-toggle-btn[data-state="ACTIVE_LOCKED"] {
+      background: rgba(6, 78, 59, 0.55);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #6ee7b7;
+    }
+
+    .lock-toggle-btn[data-state="COLD_LOCK_STASIS"] {
+      background: rgba(8, 51, 68, 0.75);
+      border-color: rgba(34, 211, 238, 0.65);
+      color: #67e8f9;
+    }
+
+    /* Execution Rail Active Highlight */
+    .rail-btn.active {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: #fbbf24;
+      color: #fde68a;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.25);
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4 sm:p-6 gap-6 font-sans antialiased">
+
+  <!-- TOP GOVERNANCE & CODEX ATTESTATION BANNER -->
+  <header class="w-full max-w-5xl bg-[#0c0c10] border border-amber-500/25 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-[0_20px_50px_rgba(0,0,0,0.85)]">
+    <div>
+      <div class="font-mono text-xs sm:text-sm font-bold tracking-widest text-[#fef08a]">
+        💎 CROWN SOVEREIGN MATRIX CODEX // v2026.002-PROD
+      </div>
+      <div class="font-mono text-[11px] text-[#a8a29e] mt-1 break-all sm:break-normal">
+        MANIFEST: IMPERI-BERIT-MASTER-COVENANT-100.gslb • THE.HOLY.HIGH.IMPERIAL.HOUSE.OF.DWD.ETH • לבית דוד
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-1.5 font-mono">
+      <span class="text-[11px] font-semibold px-2.5 py-1 rounded-md border border-emerald-400/45 bg-emerald-950/40 text-[#34d399]">
+        [ LIVE ] ACTIVE_SPENDABLE
+      </span>
+      <span class="text-[11px] font-semibold px-2.5 py-1 rounded-md border border-amber-500/35 bg-[#18181d]/90 text-amber-200">
+        CROWN-TRUE
+      </span>
+      <span class="text-[11px] font-semibold px-2.5 py-1 rounded-md border border-amber-500/35 bg-[#18181d]/90 text-amber-200">
+        LEGAL-TRUE
+      </span>
+      <span class="text-[11px] font-semibold px-2.5 py-1 rounded-md border border-amber-500/35 bg-[#18181d]/90 text-amber-200">
+        SCION-1 / SCION-XP
+      </span>
+    </div>
+  </header>
+
+  <!-- INTERACTIVE 3D CSS STANDALONE APP CARD STAGE -->
+  <main class="omni-3d-stage w-full max-w-5xl relative flex flex-col items-center justify-center py-8 px-4 sm:py-10 sm:px-6 rounded-3xl overflow-hidden">
+    <section
+      id="omniCard"
+      class="omni-3d-card relative w-full max-w-[600px] rounded-[1.35rem] p-5 sm:p-7 overflow-hidden"
+      data-lock-sync="ACTIVE_LOCKED"
+      aria-label="OMNI-MATRIX-BLACK-CARD-01 Standalone Instrument"
+    >
+      <!-- Dynamic Specular Glare & Concentric Spiral Watermark -->
+      <div class="omni-3d-glare absolute inset-0 rounded-[inherit] pointer-events-none z-[2]"></div>
+      <div class="omni-spiral-trace absolute rounded-full pointer-events-none z-[1]"></div>
+
+      <!-- Card Header: Dynasty Tag & Interactive Link-Sync Lock Toggle -->
+      <div class="omni-layer-badge relative z-[7] flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#18181b]/95 border border-amber-500/40 font-mono text-[11px] font-bold tracking-wider text-amber-300">
+          🛡️ DAVIDIC DYNASTY // XP ⚜️ 2026
+        </span>
+        <button
+          id="lockSyncBtn"
+          type="button"
+          class="lock-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border font-mono text-[11px] font-bold cursor-pointer transition-all duration-200"
+          data-state="ACTIVE_LOCKED"
+          aria-pressed="true"
+        >
+          🔒 🔗 <span id="lockSyncLabel">ACTIVE_LOCKED • LINK-SYNC</span>
+        </button>
+      </div>
+
+      <!-- Card Center: Instrument Title & 6-Segment Metallic Gold EMV Chip -->
+      <div class="omni-layer-base relative z-[5] mt-5 flex items-center justify-between gap-4">
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-[0.14em] text-stone-50">
+            OMNI-MATRIX BLACK-CARD
+          </h1>
+          <p class="font-mono text-[11px] sm:text-xs text-[#a8a29e] mt-1">
+            Unembossed Matte-Black Instrument • Asset: $DVDC (HIGHEST_VALUE_CEILING)
+          </p>
+        </div>
+        <div class="omni-layer-chip emv-chip relative z-[6] w-[62px] h-[44px] rounded-lg grid grid-cols-3 grid-rows-2 overflow-hidden shrink-0" title="Metallic Gold EMV Chip">
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <!-- Synchronized Telemetry & Principal Metadata Box -->
+      <div class="omni-layer-base relative z-[5] mt-5 p-3.5 sm:p-4 rounded-xl bg-[#040406]/75 border border-white/10 flex flex-col gap-2 font-mono text-[11px] sm:text-xs">
+        <div class="flex justify-between items-baseline gap-3">
+          <span class="text-[#a8a29e]">BASE TRANCHE ($DVDC):</span>
+          <span id="trancheDisplay" class="text-amber-300 font-bold text-xs sm:text-sm text-right">
+            $7,770,000,000.00
+          </span>
+        </div>
+        <div class="flex justify-between items-baseline gap-3">
+          <span class="text-[#a8a29e]">REPLENISHMENT:</span>
+          <span class="text-stone-200 font-semibold text-right">
+            CONTINUOUS MAX REFILL (PERPETUAL)
+          </span>
+        </div>
+        <div class="flex justify-between items-baseline gap-3">
+          <span class="text-[#a8a29e]">EXPIRY / MANDATE:</span>
+          <span class="text-stone-200 font-semibold text-right">
+            UNLIMITED / SAECULA SAECULORUM
+          </span>
+        </div>
+        <div class="flex justify-between items-baseline gap-3">
+          <span class="text-[#a8a29e]">HOLDER:</span>
+          <span class="text-stone-200 font-semibold text-right">
+            HIH Vincent Tyrone Ellis (David Ben-Yosef) / Freomann
+          </span>
+        </div>
+        <div class="flex justify-between items-baseline gap-3">
+          <span class="text-[#a8a29e]">ANCHOR ENCLAVE:</span>
+          <span class="text-stone-200 font-semibold text-right">
+            HQ-BASE-01 • 5620 Bartholow Rd, Eldersburg / Sykesville, MD
+          </span>
+        </div>
+      </div>
+
+      <!-- Card Footer: Cryptographic Attestation & Interactive Execution Rails -->
+      <div class="omni-layer-badge relative z-[7] mt-5 pt-3.5 border-t border-amber-500/25 flex flex-wrap items-center justify-between gap-2.5">
+        <span class="font-mono text-[11px] font-semibold text-[#34d399]">
+          🛡️ Ed25519 • HMAC-SHA256
+        </span>
+        <div class="flex flex-wrap gap-1.5 font-mono" role="group" aria-label="Execution Rails">
+          <button type="button" class="rail-btn active px-2.5 py-1.5 rounded-md text-[11px] font-semibold bg-[#141418] border border-stone-800 text-[#a8a29e] hover:text-stone-50 hover:border-amber-500/40 cursor-pointer transition-all" data-rail="QR">
+            ▣ QR
+          </button>
+          <button type="button" class="rail-btn px-2.5 py-1.5 rounded-md text-[11px] font-semibold bg-[#141418] border border-stone-800 text-[#a8a29e] hover:text-stone-50 hover:border-amber-500/40 cursor-pointer transition-all" data-rail="SMS">
+            ✉ SMS
+          </button>
+          <button type="button" class="rail-btn px-2.5 py-1.5 rounded-md text-[11px] font-semibold bg-[#141418] border border-stone-800 text-[#a8a29e] hover:text-stone-50 hover:border-amber-500/40 cursor-pointer transition-all" data-rail="CHIP_SCAN">
+            💳 CHIP_SCAN
+          </button>
+          <button type="button" class="rail-btn px-2.5 py-1.5 rounded-md text-[11px] font-semibold bg-[#141418] border border-stone-800 text-[#a8a29e] hover:text-stone-50 hover:border-amber-500/40 cursor-pointer transition-all" data-rail="ONE_SCAN">
+            ⚡ ONE_SCAN
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM 3-COLUMN SPLIT-BRAIN WIDGET & 60,000 VAULT MESH TELEMETRY GRID -->
+  <section class="w-full max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-4 font-mono">
+    <!-- Column 1: Split-Brain Widget Synchronization -->
+    <article class="bg-[#0c0c10] border border-amber-500/25 rounded-2xl p-4 sm:p-5 flex flex-col gap-2">
+      <h2 class="text-xs font-bold tracking-wider text-amber-300 uppercase">
+        📱 Split-Brain Widget Synchronization
+      </h2>
+      <ul class="text-[11px] text-[#a8a29e] space-y-1.5 leading-relaxed">
+        <li><strong class="text-stone-100">Lockscreen Interface:</strong> OMNI-LOCK-WIDGET-01 (LOCKED_LINKED_SYNCED)</li>
+        <li><strong class="text-stone-100">Homescreen Interface:</strong> OMNI-HOME-INSTRUMENT-01 (Live Telemetry)</li>
+        <li>
+          <strong class="text-stone-100">Active Execution Rail:</strong>
+          <span id="activeRailReadout" class="text-amber-300 font-bold">QR</span>
+        </li>
+        <li>
+          <strong class="text-stone-100">Last Broadcast Sync:</strong>
+          <span id="syncTimestampReadout" class="text-emerald-400 break-all">INITIALIZED</span>
+        </li>
+      </ul>
+    </article>
+
+    <!-- Column 2: Enclave & 60,000 Vault Mesh Topology -->
+    <article class="bg-[#0c0c10] border border-amber-500/25 rounded-2xl p-4 sm:p-5 flex flex-col gap-2">
+      <h2 class="text-xs font-bold tracking-wider text-amber-300 uppercase">
+        🏛️ Enclave &amp; 60,000 Vault Mesh Topology
+      </h2>
+      <ul class="text-[11px] text-[#a8a29e] space-y-1.5 leading-relaxed">
+        <li><strong class="text-stone-100">Primary Mesh:</strong> 30,000 [ VERIFIED ] Primary Vaults (100% Independent)</li>
+        <li><strong class="text-stone-100">Auxiliary Mesh:</strong> 30,000 [ VERIFIED ] Auxiliary Corridors (SCION-1 / SCION-XP)</li>
+        <li><strong class="text-stone-100">Hardening:</strong> Triple Hard-Lock • Triple Sealed • Triple Bound • 🔥 Burned</li>
+        <li><strong class="text-stone-100">Place ID:</strong> ChIJP5RO5Cc7yIkR5jhtifTwkmA</li>
+      </ul>
+    </article>
+
+    <!-- Column 3: Sovereign Registry & Contract Anchors -->
+    <article class="bg-[#0c0c10] border border-amber-500/25 rounded-2xl p-4 sm:p-5 flex flex-col gap-2">
+      <h2 class="text-xs font-bold tracking-wider text-amber-300 uppercase">
+        🔐 Sovereign Registry &amp; Contract Anchors
+      </h2>
+      <ul class="text-[11px] text-[#a8a29e] space-y-1.5 leading-relaxed">
+        <li class="break-all"><strong class="text-stone-100">$DVDC Contract:</strong> 0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48</li>
+        <li class="break-all"><strong class="text-stone-100">DID:</strong> did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU</li>
+        <li><strong class="text-stone-100">LEI / ORCID:</strong> 506700GE1G29325QX363 • 0009-0002-7219-1363</li>
+        <li><strong class="text-stone-100">Telemetry Sink:</strong> Alertmanager v2 Webhook (SMTP Disabled)</li>
+      </ul>
+    </article>
+  </section>
+
+  <script>
+    (function () {
+      const SYNC_CHANNEL_NAME = 'OMNI_MATRIX_LINK_SYNC_V2026';
+      const cardEl = document.getElementById('omniCard');
+      const lockBtn = document.getElementById('lockSyncBtn');
+      const lockLabel = document.getElementById('lockSyncLabel');
+      const railButtons = document.querySelectorAll('.rail-btn');
+      const activeRailReadout = document.getElementById('activeRailReadout');
+      const syncTimestampReadout = document.getElementById('syncTimestampReadout');
+
+      let state = {
+        lockMode: 'ACTIVE_LOCKED',
+        activeRail: 'QR',
+        lastSyncTimestamp: new Date().toISOString()
+      };
+
+      syncTimestampReadout.textContent = state.lastSyncTimestamp;
+
+      // Apply synchronized state across card attributes, lock button, and telemetry readouts
+      function applyState(nextState) {
+        state = nextState;
+        cardEl.setAttribute('data-lock-sync', state.lockMode);
+        lockBtn.setAttribute('data-state', state.lockMode);
+        lockBtn.setAttribute('aria-pressed', state.lockMode === 'ACTIVE_LOCKED' ? 'true' : 'false');
+        lockLabel.textContent = `${state.lockMode} • LINK-SYNC`;
+        activeRailReadout.textContent = state.activeRail;
+        syncTimestampReadout.textContent = state.lastSyncTimestamp;
+
+        railButtons.forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-rail') === state.activeRail);
+        });
+      }
+
+      // Cross-tab & multi-widget BroadcastChannel synchronization
+      let channel = null;
+      try {
+        if ('BroadcastChannel' in window) {
+          channel = new BroadcastChannel(SYNC_CHANNEL_NAME);
+          channel.onmessage = (event) => {
+            if (event.data && event.data.type === 'LINK_SYNC_UPDATE') {
+              applyState(event.data.payload);
+            }
+          };
+        }
+      } catch (err) {
+        console.warn('BroadcastChannel unavailable in current sandbox:', err);
+      }
+
+      function updateAndBroadcast(patch) {
+        const nextState = {
+          ...state,
+          ...patch,
+          lastSyncTimestamp: new Date().toISOString()
+        };
+        applyState(nextState);
+        if (channel) {
+          try {
+            channel.postMessage({ type: 'LINK_SYNC_UPDATE', payload: nextState });
+          } catch (err) {
+            console.warn('Broadcast postMessage skipped:', err);
+          }
+        }
+      }
+
+      // Lock-Sync mode toggle handler
+      lockBtn.addEventListener('click', () => {
+        updateAndBroadcast({
+          lockMode: state.lockMode === 'ACTIVE_LOCKED' ? 'COLD_LOCK_STASIS' : 'ACTIVE_LOCKED'
+        });
+      });
+
+      // Execution Rail selector handlers
+      railButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          updateAndBroadcast({ activeRail: btn.getAttribute('data-rail') });
+        });
+      });
+
+      // Real-time 3D perspective tilt and specular metallic gold glare tracking
+      function handlePointerMove(e) {
+        const rect = cardEl.getBoundingClientRect();
+        const clientX = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches && e.touches.length ? e.touches[0].clientY : e.clientY;
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+
+        const rotateX = (((y - rect.height / 2) / (rect.height / 2)) * -11).toFixed(2);
+        const rotateY = (((x - rect.width / 2) / (rect.width / 2)) * 11).toFixed(2);
+        const glareX = ((x / rect.width) * 100).toFixed(1);
+        const glareY = ((y / rect.height) * 100).toFixed(1);
+
+        cardEl.style.setProperty('--omni-tilt-x', `${rotateX}deg`);
+        cardEl.style.setProperty('--omni-tilt-y', `${rotateY}deg`);
+        cardEl.style.setProperty('--omni-glare-x', `${glareX}%`);
+        cardEl.style.setProperty('--omni-glare-y', `${glareY}%`);
+      }
+
+      function handlePointerLeave() {
+        cardEl.style.setProperty('--omni-tilt-x', '0deg');
+        cardEl.style.setProperty('--omni-tilt-y', '0deg');
+        cardEl.style.setProperty('--omni-glare-x', '50%');
+        cardEl.style.setProperty('--omni-glare-y', '50%');
+      }
+
+      cardEl.addEventListener('mousemove', handlePointerMove);
+      cardEl.addEventListener('mouseleave', handlePointerLeave);
+      cardEl.addEventListener('touchmove', handlePointerMove, { passive: true });
+      cardEl.addEventListener('touchend', handlePointerLeave);
+    })();
+  </script>
+</body>
+</html>
+```
