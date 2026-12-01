@@ -1,0 +1,8 @@
+entry_id,category,item,value,minor_units,unit,expiry_or_cadence,enclave_or_scope,notes
+LED-001,Instrument Settlement,$DVDC (DAVIDIC Dynasty Token),7770000000.00,777000000000,USD / DVDC,PERPETUAL,HQ-BASE-01 / OMNI-BLACK,"Primary perpetual settlement figure across QR, SMS, CHIP_SCAN, and ONE_SCAN rails"
+LED-002,Node Baseline,Per-Node Daily Baseline Figure,4.32e30,,USD / node / diem,PERPETUAL,"30,000 Unified Nodes",Baseline per-node daily figure recorded in specifications
+LED-003,Node Tier Figure,"Active Verification Tier (15,000 Nodes)",6.48e34,,USD / diem,PERPETUAL,"15,000 Active Nodes","Active verification tier daily baseline across 15,000 nodes"
+LED-004,Node Tier Figure,"Aggregate Unified Fabric (30,000 Nodes)",1.296e35,,USD / diem,PERPETUAL,"15,000 Active + 15,000 Auxiliary","Combined daily baseline across all 30,000 unified processing nodes"
+LED-005,Infrastructure Throughput,Sustained Ingress Profile,12,,GB/s,CONTINUOUS,HQ-BASE-01 (MD 21784),Registered sustained throughput profile at 5620 Bartholow Road
+LED-006,Geospatial Coordinates,Latitude (EPSG:4326),39.3522,,deg_N,STATIC,HQ-BASE-01,Place ID ChIJP5RO5Cc7yIkR5jhtifTwkmA
+LED-007,Geospatial Coordinates,Longitude (EPSG:4326),-76.9631,,deg_E,STATIC,HQ-BASE-01,Place ID ChIJP5RO5Cc7yIkR5jhtifTwkmA
