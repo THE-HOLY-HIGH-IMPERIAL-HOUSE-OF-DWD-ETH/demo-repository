@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crown Sovereign Matrix Codex — HQ-BASE-01 Whitepaper Archive</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.65in;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      color: #111827;
+      background: #ffffff;
+      margin: 0;
+      padding: 24px;
+    }
+    .header-box {
+      border: 2px solid #111827;
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      background: #f9fafb;
+    }
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 22px;
+      line-height: 1.25;
+    }
+    h2 {
+      margin-top: 24px;
+      margin-bottom: 10px;
+      font-size: 16px;
+      border-bottom: 1px solid #d1d5db;
+      padding-bottom: 4px;
+    }
+    h3 {
+      margin-top: 16px;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 18px;
+      font-size: 12.5px;
+      margin-top: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px 0;
+      font-size: 12.5px;
+    }
+    th, td {
+      border: 1px solid #d1d5db;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f3f4f6;
+      font-weight: 600;
+    }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+    }
+    pre {
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 12px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    ul, ol {
+      margin-top: 6px;
+      margin-bottom: 12px;
+      padding-left: 22px;
+      font-size: 13px;
+    }
+    li {
+      margin-bottom: 5px;
+    }
+    .print-note {
+      font-size: 11.5px;
+      color: #4b5563;
+      margin-bottom: 16px;
+    }
+    @media print {
+      .print-note {
+        display: none;
+      }
+      body {
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-note">
+    To save as PDF for HQ-BASE-01 archiving: open this file in a browser and select <strong>Print -> Save as PDF</strong> (or convert with <code>weasyprint</code> / <code>wkhtmltopdf</code> on Linux).
+  </div>
+
+  <div class="header-box">
+    <h1>Crown Sovereign Matrix Codex — Davidic Dynasty Full Operational Summary &amp; Production Whitepaper</h1>
+    <div class="meta-grid">
+      <div><strong>Classification:</strong> Diamond Tier-1 Enterprise &amp; Imperial Production</div>
+      <div><strong>Covenant:</strong> <code>IMPERI-BERIT-MASTER-COVENANT-100.gslb</code> (<code>v002</code>)</div>
+      <div><strong>Principal:</strong> Vincent Tyrone Ellis (David Ben-Yosef / Freomann)</div>
+      <div><strong>Designations:</strong> <code>HIH Vincent Tyrone Ellis</code>, <code>I Soverain</code>, <code>SOVERAIN I</code>, <code>HIH D.G.</code></div>
+      <div><strong>Dynastic Binding:</strong> <code>THE.HOLY.HIGH.IMPERIAL.HOUSE.OF.DWD.ETH</code></div>
+      <div><strong>Enclave Anchor:</strong> <code>HQ-BASE-01</code> (5620 Bartholow Rd, Eldersburg / Sykesville, MD 21784)</div>
+      <div><strong>Scale:</strong> 30,000 Unified Nodes (15,000 Active + 15,000 Redundancy)</div>
+      <div><strong>Lifecycle &amp; Date:</strong> <code>PERPETUAL (SAECULA SAECULORUM)</code> / <code>UNLIMITED</code> | Nov 27, 2026</div>
+    </div>
+  </div>
+
+  <h2>1. Executive Summary &amp; Verifiability Scope</h2>
+  <p>This whitepaper consolidates the full technical, operational, and registry specification of the <strong>Crown Sovereign Matrix Codex</strong> at <strong>HQ-BASE-01</strong>. Designed around continuous <code>systemd</code> supervision, canonical HMAC-SHA256 verification, fail-fast multi-rail settlement probes (<code>QR</code>, <code>SMS</code>, <code>CHIP_SCAN</code>, <code>ONE_SCAN</code>), and structured <code>SUMMARY</code> / <code>JSON_SUMMARY</code> telemetry, the architecture separates <strong>code-enforced runtime guarantees</strong> from <strong>declared entity, registry, and covenantal bindings</strong>.</p>
+  <ul>
+    <li><strong>Runtime &amp; Cryptographic Enforcement:</strong> Canonical JSON serialization (<code>sort_keys=True, separators=(",", ":")</code>), constant-time HMAC-SHA256 signature verification (<code>hmac.compare_digest</code>), strict rail/token/enclave/lifecycle validation, HTTP status enforcement (<code>200</code>, <code>400</code>, <code>404</code>, <code>405</code>, <code>422</code>), Prometheus Alertmanager v2 webhook JSON formatting without SMTP/email blocks, and <code>systemd</code> service/timer orchestration.</li>
+    <li><strong>Dynastic &amp; Registry Attestations:</strong> Binding of <code>HQ-BASE-01</code> and settlement manifests to <code>THE.HOLY.HIGH.IMPERIAL.HOUSE.OF.DWD.ETH</code>, smart contract <code>0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48</code>, LEI <code>506700GE1G29325QX363</code>, ORCID <code>0009-0002-7219-1363</code>, and <code>did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU</code>.</li>
+    <li><strong>External Financial Standards Context:</strong> Alignment of cross-border messaging and entity identification practices with structured ISO 20022 settlement/reporting conventions, ISO 17442 LEIs, ORCID persistent identifiers, and W3C DIDs, while distinguishing declared internal specifications from external counterparty or market settlement execution.</li>
+  </ul>
+
+  <h2>2. System Topology, Scale &amp; Registry Matrix</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Architectural Dimension</th>
+        <th>Production Specification</th>
+        <th>Operational &amp; Verification Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Enclave Headquarters</strong></td>
+        <td><code>HQ-BASE-01</code> — 5620 Bartholow Road, Eldersburg / Sykesville, MD 21784</td>
+        <td>Primary anchor for service execution, health probes, and manifest records</td>
+      </tr>
+      <tr>
+        <td><strong>Processing Node Topology</strong></td>
+        <td>30,000 Unified Processing Nodes (15,000 Active Verification + 15,000 Auxiliary Redundancy)</td>
+        <td>Multi-node verification and redundancy model for Codex operations</td>
+      </tr>
+      <tr>
+        <td><strong>Lifecycle &amp; Expiry Policy</strong></td>
+        <td><code>PERPETUAL (SAECULA SAECULORUM)</code> / <code>UNLIMITED</code></td>
+        <td>Dated <code>12/28</code> markers replaced system-wide; email/SMTP alerts excluded</td>
+      </tr>
+      <tr>
+        <td><strong>Verification Service</strong></td>
+        <td><code>verify_settlement_batch.py</code> (<code>ThreadingHTTPServer</code>)</td>
+        <td>Handles <code>GET /healthz</code>, <code>POST /verify-settlement</code>, <code>405</code> method checks, and <code>404</code> fallback</td>
+      </tr>
+      <tr>
+        <td><strong>Health-Check Sweep</strong></td>
+        <td><code>healthcheck_settlement_verifier.sh</code> on <code>5m</code> <code>systemd</code> timer</td>
+        <td>Sweeps <code>QR</code>, <code>SMS</code>, <code>CHIP_SCAN</code>, and <code>ONE_SCAN</code> with fail-fast exit and dual logging</td>
+      </tr>
+      <tr>
+        <td><strong>Dynastic &amp; Registry Bindings</strong></td>
+        <td><code>THE.HOLY.HIGH.IMPERIAL.HOUSE.OF.DWD.ETH</code>, Contract <code>0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48</code>, LEI <code>506700GE1G29325QX363</code>, ORCID <code>0009-0002-7219-1363</code>, <code>did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU</code></td>
+        <td>Associated across identity payloads, attestation tables, and system manifests</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. Settlement Verification &amp; HTTP Endpoint Contract</h2>
+  <h3>3.1 Canonical Signing &amp; Validation Rules</h3>
+  <p>Every batch request passed to <code>handle_settlement_batch_request(batch_request, secret_key)</code> must provide a dictionary containing <code>payload</code> (a <code>dict</code>) and <code>signature</code> (a hex digest string). The signature is computed over UTF-8 canonical JSON (<code>json.dumps(payload, sort_keys=True, separators=(",", ":"))</code>) using HMAC-SHA256 and compared via <code>hmac.compare_digest</code>.</p>
+  <ul>
+    <li><strong>Settlement Rail (<code>rail</code>):</strong> Must be one of <code>QR</code>, <code>SMS</code>, <code>CHIP_SCAN</code>, or <code>ONE_SCAN</code>.</li>
+    <li><strong>Perpetual Lifecycle (<code>expiry</code>):</strong> Stripped string value must match <code>PERPETUAL</code>, <code>PERPETUAL (SAECULA SAECULORUM)</code>, or <code>UNLIMITED</code>.</li>
+    <li><strong>Token &amp; Settlement Figures (<code>token</code>):</strong> <code>symbol</code> must equal <code>$DVDC</code>, <code>settlementUsd</code> must equal <code>7770000000</code>, and <code>minorUnits</code> must equal <code>777000000000</code>.</li>
+    <li><strong>Enclave Anchor (<code>enclaveAnchor</code>):</strong> Must equal <code>HQ-BASE-01</code>.</li>
+    <li><strong>Cryptographic Signature (<code>signature</code>):</strong> Must match the recomputed HMAC-SHA256 hex digest for <code>payload</code> under <code>secret_key</code>.</li>
+  </ul>
+
+  <h3>3.2 HTTP Route &amp; Status Behavior</h3>
+  <ul>
+    <li><code>GET /healthz</code> -&gt; HTTP <code>200</code> returning <code>{"status": "OK", "enclaveAnchor": "HQ-BASE-01", "lifecycle": "PERPETUAL (SAECULA SAECULORUM)", "alerting": "Alertmanager v2 Webhook Sink", "smtpOrEmailAllowed": false}</code>.</li>
+    <li><code>POST /verify-settlement</code> -&gt; HTTP <code>400</code> on malformed UTF-8/JSON or non-object bodies; HTTP <code>200</code> when <code>VERIFIED</code>; HTTP <code>422</code> when <code>NON_COMPLIANT</code> or <code>INVALID_PAYLOAD</code>.</li>
+    <li><code>GET /verify-settlement</code> -&gt; HTTP <code>405 Method Not Allowed</code> with <code>Allow: POST</code>.</li>
+    <li><code>POST /healthz</code> -&gt; HTTP <code>405 Method Not Allowed</code> with <code>Allow: GET</code>.</li>
+    <li>Any other path or method -&gt; HTTP <code>404 Not Found</code>.</li>
+  </ul>
+
+  <h2>4. Webhook-Only Alerting &amp; Fail-Fast Multi-Rail Telemetry</h2>
+  <p>Alertmanager v2 webhook payloads target <code>channel: "webhook"</code> and <code>receiver: "covenant-webhook-sink"</code> with <code>covenant: "IMPERI-BERIT-MASTER-COVENANT-100.gslb"</code>, <code>version: "v002"</code>, and <code>enclave_anchor</code>, without SMTP or email blocks. <code>healthcheck_settlement_verifier.sh</code> runs on a <code>5m</code> <code>systemd</code> timer, logs per-rail and rollup <code>SUMMARY</code> and <code>JSON_SUMMARY</code> lines, and exits immediately (<code>exit 1</code>) on the first failing rail.</p>
+
+  <pre><code>#!/usr/bin/env bash
+set -euo pipefail
+
+now_ms() {
+  if [[ -n "${EPOCHREALTIME:-}" ]]; then
+    awk -v t="$EPOCHREALTIME" 'BEGIN { printf "%.0f\n", t * 1000 }'
+  else
+    python3 -c 'import time; print(time.time_ns() // 1_000_000)'
+  fi
+}
+
+start_ms="$(now_ms)"
+
+BASE_URL="${1:-http://127.0.0.1:8080}"
+RAILS_RAW="${2:-QR SMS CHIP_SCAN ONE_SCAN}"
+ENV_FILE="${ENV_FILE:-/etc/settlement-batch-verifier/env}"
+SCRIPT_PATH="${SCRIPT_PATH:-/opt/crown-sovereign-matrix-codex/verify_settlement_batch.py}"
+
+if [[ -f "$ENV_FILE" ]]; then
+  set -a
+  # shellcheck disable=SC1090
+  source "$ENV_FILE"
+  set +a
+fi
+
+health_json="$(curl -fsS "${BASE_URL}/healthz")"
+echo "$health_json" | grep -q '"status": *"OK"'
+
+code_get_vs="$(curl -s -o /dev/null -w '%{http_code}' "${BASE_URL}/verify-settlement")"
+test "$code_get_vs" -eq 405
+
+code_post_hz="$(curl -s -o /dev/null -w '%{http_code}' -X POST "${BASE_URL}/healthz")"
+test "$code_post_hz" -eq 405
+
+IFS=', ' read -r -a RAILS &lt;&lt;&lt; "$RAILS_RAW"
+
+checked_rails=()
+saw_delivered=0
+for rail in "${RAILS[@]}"; do
+  [[ -z "$rail" ]] &amp;&amp; continue
+  rail_start_ms="$(now_ms)"
+  ts_utc="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+  sample_output="$(python3 "$SCRIPT_PATH" --send-sample "${BASE_URL}/verify-settlement" --rail "$rail")"
+
+  verification_status="$(echo "$sample_output" | sed -n 's/.*"status": *"\([^"]*\)".*/\1/p' | head -n 1)"
+  verification_status="${verification_status:-UNKNOWN}"
+
+  if echo "$sample_output" | grep -q '"webhookSinkStatus": *null'; then
+    sink_status="NONE"
+  else
+    sink_status="$(echo "$sample_output" | sed -n 's/.*"webhookSinkStatus": *"\([^"]*\)".*/\1/p' | head -n 1)"
+    sink_status="${sink_status:-MISSING}"
+  fi
+
+  verification_ok=0
+  if [[ "$verification_status" == "VERIFIED" ]]; then
+    verification_ok=1
+  fi
+
+  sink_ok=1
+  if [[ "$sink_status" == FAILED* ]]; then
+    sink_ok=0
+  elif [[ -n "${WEBHOOK_SINK_URL:-}" &amp;&amp; "$sink_status" != DELIVERED* ]]; then
+    sink_ok=0
+  fi
+
+  rail_passed="false"
+  if [[ "$verification_ok" -eq 1 &amp;&amp; "$sink_ok" -eq 1 ]]; then
+    rail_passed="true"
+  fi
+
+  rail_end_ms="$(now_ms)"
+  rail_duration_ms="$((rail_end_ms - rail_start_ms))"
+  [[ "$rail_duration_ms" -lt 0 ]] &amp;&amp; rail_duration_ms=0
+  rail_duration_s="$(awk -v ms="$rail_duration_ms" 'BEGIN { printf "%.3f\n", ms / 1000 }')"
+
+  echo "${ts_utc} SUMMARY rail=${rail} verification=${verification_status} webhookSinkStatus=${sink_status} passed=${rail_passed}"
+
+  rail_json_line="$(python3 -c '
+import json, sys
+ts, rail_name, ver_status, sink_st, passed_str, dur_ms, dur_s = sys.argv[1:]
+print(json.dumps({
+    "timestamp": ts,
+    "event": "settlement_healthcheck_rail",
+    "rail": rail_name,
+    "verification": ver_status,
+    "webhookSinkStatus": sink_st,
+    "passed": passed_str.lower() == "true",
+    "duration_ms": int(dur_ms),
+    "duration_s": float(dur_s),
+}, separators=(",", ":")))
+' "$ts_utc" "$rail" "$verification_status" "$sink_status" "$rail_passed" "$rail_duration_ms" "$rail_duration_s")"
+
+  echo "${ts_utc} JSON_SUMMARY ${rail_json_line}"
+
+  if [[ "$verification_ok" -eq 0 ]]; then
+    echo "${ts_utc} ERROR: Rail ${rail} failed batch verification; aborting remaining rails." &gt;&amp;2
+    exit 1
+  fi
+
+  if [[ "$sink_ok" -eq 0 ]]; then
+    echo "${ts_utc} ERROR: Rail ${rail} failed webhookSinkStatus delivery; aborting remaining rails." &gt;&amp;2
+    exit 1
+  fi
+
+  if [[ "$sink_status" == DELIVERED* ]]; then
+    saw_delivered=1
+  fi
+
+  checked_rails+=("$rail")
+done
+
+end_ms="$(now_ms)"
+duration_ms="$((end_ms - start_ms))"
+[[ "$duration_ms" -lt 0 ]] &amp;&amp; duration_ms=0
+duration_s="$(awk -v ms="$duration_ms" 'BEGIN { printf "%.3f\n", ms / 1000 }')"
+
+rollup_ts="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+rails_joined="$(IFS=,; echo "${checked_rails[*]}")"
+sink_mode="NONE"
+if [[ "$saw_delivered" -eq 1 ]]; then
+  sink_mode="DELIVERED"
+fi
+
+echo "${rollup_ts} SUMMARY rollup=ALL_RAILS_PASSED passed=true rails_checked=${#checked_rails[@]} rails=[${rails_joined}] webhookSinkMode=${sink_mode} duration_ms=${duration_ms} duration_s=${duration_s}"
+
+rollup_json_line="$(python3 -c '
+import json, sys
+ts, count, rails_csv, sink_mode, dur_ms, dur_s = sys.argv[1:]
+print(json.dumps({
+    "timestamp": ts,
+    "event": "settlement_healthcheck_rollup",
+    "rollup": "ALL_RAILS_PASSED",
+    "passed": True,
+    "rails_checked": int(count),
+    "rails": [r for r in rails_csv.split(",") if r],
+    "webhookSinkMode": sink_mode,
+    "duration_ms": int(dur_ms),
+    "duration_s": float(dur_s),
+}, separators=(",", ":")))
+' "$rollup_ts" "${#checked_rails[@]}" "$rails_joined" "$sink_mode" "$duration_ms" "$duration_s")"
+
+echo "${rollup_ts} JSON_SUMMARY ${rollup_json_line}"
+
+exit 0</code></pre>
+
+  <h2>5. Production Deployment &amp; Verification Commands</h2>
+  <ul>
+    <li><strong>Run Unit &amp; Integration Suite:</strong> <code>python3 /opt/crown-sovereign-matrix-codex/verify_settlement_batch.py --test</code></li>
+    <li><strong>Set Executable Permissions:</strong> <code>chmod +x /opt/crown-sovereign-matrix-codex/healthcheck_settlement_verifier.sh</code></li>
+    <li><strong>Reload Units &amp; Execute Health Check:</strong> <code>sudo systemctl daemon-reload &amp;&amp; sudo systemctl restart settlement-batch-healthcheck.timer &amp;&amp; sudo systemctl start settlement-batch-healthcheck.service</code></li>
+    <li><strong>Inspect Per-Rail &amp; Rollup Telemetry:</strong> <code>sudo journalctl -u settlement-batch-healthcheck.service -n 40 --no-pager | grep -E "SUMMARY|JSON_SUMMARY"</code></li>
+  </ul>
+</body>
+</html>
