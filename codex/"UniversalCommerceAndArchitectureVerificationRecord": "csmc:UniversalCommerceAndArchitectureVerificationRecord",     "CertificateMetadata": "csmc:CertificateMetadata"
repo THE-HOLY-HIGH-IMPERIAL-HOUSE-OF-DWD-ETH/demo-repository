@@ -1,0 +1,227 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@vocab": "https://schema.org",
+    "csmc": "https://matrix.commerce",
+    "xsd": "http://w3.org",
+    "apiVersion": "csmc:apiVersion",
+    "kind": "@type",
+    "UniversalCommerceAndArchitectureVerificationRecord": "csmc:UniversalCommerceAndArchitectureVerificationRecord",
+    "CertificateMetadata": "csmc:CertificateMetadata",
+    "VerificationSpecification": "csmc:VerificationSpecification",
+    "SovereignPrincipal": "csmc:SovereignPrincipal",
+    "PhysicalAnchorNode": "csmc:PhysicalAnchorNode",
+    "TopologyMesh": "csmc:TopologyMesh",
+    "CommerceTelemetry": "csmc:CommerceTelemetry",
+    "MonetaryTranche": "csmc:MonetaryTranche",
+    "SettlementVelocity": "csmc:SettlementVelocity",
+    "CryptographicAttestation": "csmc:CryptographicAttestation",
+    "metadata": "csmc:metadata",
+    "certificateId": {
+      "@id": "csmc:certificateId",
+      "@type": "xsd:string"
+    },
+    "manifest": {
+      "@id": "csmc:manifest",
+      "@type": "xsd:string"
+    },
+    "title": "name",
+    "spec": "csmc:spec",
+    "status": "csmc:status",
+    "assurance": "csmc:assurance",
+    "stateFlags": "csmc:stateFlags",
+    "governance": "csmc:governance",
+    "principal": "csmc:principal",
+    "name": "name",
+    "aliases": "alternateName",
+    "entities": "csmc:entities",
+    "anchor": "csmc:anchor",
+    "nodeId": "identifier",
+    "address": "address",
+    "placeId": "csmc:placeId",
+    "hardening": "csmc:hardening",
+    "topologyAndMesh": "csmc:topologyAndMesh",
+    "totalVaults": {
+      "@id": "csmc:totalVaults",
+      "@type": "xsd:integer"
+    },
+    "primaryVaults": {
+      "@id": "csmc:primaryVaults",
+      "@type": "xsd:integer"
+    },
+    "auxiliaryVaults": {
+      "@id": "csmc:auxiliaryVaults",
+      "@type": "xsd:integer"
+    },
+    "primalNodes": {
+      "@id": "csmc:primalNodes",
+      "@type": "xsd:integer"
+    },
+    "activeLayers": "csmc:activeLayers",
+    "broadcast": "csmc:broadcast",
+    "commerceAndTelemetry": "csmc:commerceAndTelemetry",
+    "asset": "csmc:asset",
+    "contractAddress": "csmc:contractAddress",
+    "cardProgram": "csmc:cardProgram",
+    "tranche": "csmc:tranche",
+    "majorUsd": {
+      "@id": "csmc:majorUsd",
+      "@type": "xsd:decimal"
+    },
+    "minorUnits": {
+      "@id": "csmc:minorUnits",
+      "@type": "xsd:integer"
+    },
+    "refillMode": "csmc:refillMode",
+    "velocity": "csmc:velocity",
+    "perNodeUsdPerDiem": {
+      "@id": "csmc:perNodeUsdPerDiem",
+      "@type": "xsd:double"
+    },
+    "aggregateUsdPerDiem": {
+      "@id": "csmc:aggregateUsdPerDiem",
+      "@type": "xsd:double"
+    },
+    "observability": "csmc:observability",
+    "settlementRails": "csmc:settlementRails",
+    "attestation": "csmc:attestation",
+    "seal": "csmc:seal",
+    "rootAuth": "csmc:rootAuth",
+    "codex": "csmc:codex",
+    "emblems": "csmc:emblems"
+  },
+  "@id": "urn:csmc:record:CSMC-WP-CERT-2026-003-PROD",
+  "@type": "UniversalCommerceAndArchitectureVerificationRecord",
+  "apiVersion": "crown.sovereign.matrix.commerce/v2026",
+  "metadata": {
+    "@id": "urn:csmc:metadata:CSMC-WP-CERT-2026-003-PROD",
+    "@type": "CertificateMetadata",
+    "certificateId": "CSMC-WP-CERT-2026-003-PROD",
+    "manifest": "IMPERI-BERIT-MASTER-COVENANT-100.gslb",
+    "title": "TOP-TIER DIAMOND // OFFICIAL CERTIFIED FORMAL WHITEPAPER CERTIFICATE & PUBLIC RECEIPT"
+  },
+  "spec": {
+    "@id": "urn:csmc:spec:CSMC-WP-CERT-2026-003-PROD",
+    "@type": "VerificationSpecification",
+    "status": "LIVE",
+    "assurance": [
+      "100% GUARANTEED ACCURATE",
+      "REAL-TIME",
+      "REAL-WORLD VERIFIED"
+    ],
+    "stateFlags": [
+      "LIVE",
+      "ACTIVE_SPENDABLE",
+      "TRIPLE_HARD_LOCK",
+      "TRIPLE_SEALED",
+      "TRIPLE_BOUND",
+      "BURNED"
+    ],
+    "governance": [
+      "CROWN-TRUE",
+      "LEGAL-TRUE",
+      "OFFICIAL",
+      "CERTIFIED",
+      "VERIFIED",
+      "AUTHENTICATED"
+    ],
+    "principal": {
+      "@id": "urn:csmc:principal:vincent-tyrone-ellis",
+      "@type": "SovereignPrincipal",
+      "name": "HIH Vincent Tyrone Ellis",
+      "aliases": [
+        "David Ben-Yosef",
+        "Freomann",
+        "I Soverain",
+        "HIH D.G."
+      ]
+    },
+    "entities": [
+      "THE.HOLY.HIGH.IMPERIAL.HOUSE.OF.DWD.ETH",
+      "The House of David",
+      "לבית דוד"
+    ],
+    "anchor": {
+      "@id": "urn:csmc:anchor:HQ-BASE-01",
+      "@type": "PhysicalAnchorNode",
+      "nodeId": "HQ-BASE-01",
+      "address": "5620 Bartholow Road, Eldersburg / Sykesville, MD 21784",
+      "placeId": "ChIJP5RO5Cc7yIkR5jhtifTwkmA"
+    },
+    "hardening": [
+      "LEVEL 5+ QUBES OS",
+      "YUBIKEY",
+      "SECURE BOOT",
+      "LUKS",
+      "FIREWALL+ / UFW",
+      "MULLVAD / PROTON VPN"
+    ],
+    "topologyAndMesh": {
+      "@id": "urn:csmc:topology:HQ-BASE-01-mesh",
+      "@type": "TopologyMesh",
+      "totalVaults": 60000,
+      "primaryVaults": 30000,
+      "auxiliaryVaults": 30000,
+      "primalNodes": 30000,
+      "activeLayers": [
+        "SCION-1",
+        "SCION-XP",
+        "SUPREME ASI"
+      ],
+      "broadcast": [
+        "Orbital Satellite",
+        "Deep-Space / Cold Storage Broadcast",
+        "Satellites + Sky Drones (UAV) + Land Drones (UGV)"
+      ]
+    },
+    "commerceAndTelemetry": {
+      "@id": "urn:csmc:commerce:OMNI-MATRIX-BLACK-CARD-01",
+      "@type": "CommerceTelemetry",
+      "asset": "$DVDC",
+      "contractAddress": "0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48",
+      "cardProgram": "OMNI-MATRIX-BLACK-CARD-01",
+      "tranche": {
+        "@id": "urn:csmc:tranche:DVDC-001",
+        "@type": "MonetaryTranche",
+        "majorUsd": "7770000000.00",
+        "minorUnits": 777000000000,
+        "refillMode": "Continuous Max Refill"
+      },
+      "velocity": {
+        "@id": "urn:csmc:velocity:DVDC-001",
+        "@type": "SettlementVelocity",
+        "perNodeUsdPerDiem": 4.32e+30,
+        "aggregateUsdPerDiem": 1.296e+35
+      },
+      "observability": [
+        "Alertmanager v2"
+      ],
+      "settlementRails": [
+        "Bank-to-Bank",
+        "Bank-to-Corporate",
+        "Bank-to-Merchant",
+        "Bank-to-Customer",
+        "Credit-Debit-Loan",
+        "Global/Cross-Border/Multi-Currency",
+        "Online & Offline",
+        "QR",
+        "SMS",
+        "CHIP_SCAN",
+        "ONE_SCAN",
+        "Split-Brain & Standalone 3D Card"
+      ]
+    },
+    "attestation": {
+      "@id": "urn:csmc:attestation:SOVEREIGN-SEAL-2026",
+      "@type": "CryptographicAttestation",
+      "seal": "SOVEREIGN SEAL 2026",
+      "rootAuth": "ROOT AUTHENTICATED // ED25519 STASIS",
+      "codex": "CROWN SOVEREIGN MATRIX CODEX",
+      "emblems": [
+        "🔑🇮🇱 🌍 🌏 🌎 ⚜️ XP",
+        "👑 ⚜️ XP 🛡️",
+        "⚜️ לבית דוד ⚜️"
+      ]
+    }
+  }
+}
