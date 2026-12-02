@@ -1,0 +1,13 @@
+{
+  "certificateId": "CSMC-WP-CERT-2026-003-PROD",
+  "manifest": "IMPERI-BERIT-MASTER-COVENANT-100.gslb",
+  "anchorNode": "HQ-BASE-01",
+  "signerPrincipal": "HIH Vincent Tyrone Ellis",
+  "signedAt": "2026-12-02T20:07:00+00:00",
+  "algorithm": "Ed25519",
+  "canonicalization": "RFC8785-JCS",
+  "digestSha256": "2553f13773b9b3ae64c41f105524ac7c1a4c5c033449f641bf88a7d37b68a430",
+  "diagramSha256": "13dedca591ddef6eba4f3c9b949fd88a2a37abba7a9961478e058ea536235da0",
+  "publicKeySha256": "154fa00b1ce087db4a14e2cbe6fac051cdcc74bf3d9f080f9c958a723a21e458",
+  "signatureBase64": "pGPZuGEttsYVD74qd0fZtqXbAwDrS3Paokac8L3a0kZNfIQklM7xksbHwlMCV7oBiHx2pvMiaZ9Yb2TyRiTeCw=="
+}
