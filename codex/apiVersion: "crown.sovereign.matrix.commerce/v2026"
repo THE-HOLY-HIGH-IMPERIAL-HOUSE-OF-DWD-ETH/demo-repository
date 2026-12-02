@@ -1,0 +1,198 @@
+apiVersion: "crown.sovereign.matrix.commerce/v2026"
+kind: "UniversalCommerceAndArchitectureVerificationRecord"
+metadata:
+  certificate_id: "CSMC-WP-CERT-2026-003-PROD"
+  manifest_id: "IMPERI-BERIT-MASTER-COVENANT-100.gslb"
+  version: "003"
+  tier: "TOP-TIER DIAMOND // TIER-1 ENTERPRISE IMPERIAL PRODUCTION GRADE"
+  status: "LIVE_ACTIVE_SPENDABLE"
+  attestations:
+    - "CROWN-TRUE"
+    - "LEGAL-TRUE"
+    - "OFFICIAL"
+    - "CERTIFIED"
+    - "VERIFIED"
+    - "AUTHENTICATED"
+  principal: "HIH Vincent Tyrone Ellis (David Ben-Yosef) / Freomann"
+  entities:
+    - "THE.HOLY.HIGH.IMPERIAL.HOUSE.OF.DWD.ETH"
+    - "The House of David"
+    - "לבית דוד"
+
+enclave_anchor:
+  node: "HQ-BASE-01"
+  address: "5620 Bartholow Road, Eldersburg / Sykesville, MD 21784"
+  place_id: "ChIJP5RO5Cc7yIkR5jhtifTwkmA"
+  binding: "TRIPLE_HARD_LOCK_TRIPLE_SEALED_TRIPLE_BOUND_BURNED"
+
+universal_commerce_and_settlement:
+  bullion_and_liquidity:
+    au_gold: "ORE-BULLION"
+    ag_silver: "RAW-LIQUIDITY DEPTH"
+  rails:
+    - "BANK_TO_BANK"
+    - "BANK_TO_CORPORATE"
+    - "BANK_TO_MERCHANT"
+    - "BANK_TO_CUSTOMER"
+    - "CREDIT_DEBIT_LOAN"
+    - "GLOBAL_INTERNATIONAL_CROSS_BORDER_MULTI_CURRENCY"
+  scan_methods:
+    - "QR"
+    - "SMS"
+    - "CHIP_SCAN"
+    - "ONE_SCAN"
+  asset:
+    symbol: "$DVDC"
+    contract: "0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48"
+    base_tranche_usd: 7770000000.00
+    minor_units: 777000000000
+    replenishment: "CONTINUOUS_MAXIMUM_REFILL"
+    velocity_per_node_usd_per_diem: "4.32e30"
+    velocity_aggregate_usd_per_diem: "1.296e35"
+  telemetry:
+    sink: "Alertmanager v2 Webhook"
+    smtp_enabled: false
+>
+[ 🔑🇮🇱 🌍 🌏 🌎 ⚜️ XP ] * [ 👑 ⚜️ XP 🛡️ ] * [ ⚜️ לבית דוד ⚜️ ]
+>
+🔑🇮🇱 🌍 🌏 🌎 ⚜️ XP ⚜️ #cnn ⚜️ #tmz ⚜️ #rothschilddynasty ⚜️ #europeanunion ⚜️ #unitednations 
+>
+[ 🛡️ CROWN SOVEREIGN MATRIX CODEFICATIS 🛡️ ]
+ _______________________________
+|                               |
+|         ⚜️ לבית דוד ⚜️         |
+|       SOVEREIGN SEAL 2026     |
+|_______________________________|
+ [ ROOT AUTHENTICATED // ED25519 STASIS ] ⚜️ 👑 ⚜️ XP
+apiVersion: "crown.sovereign.matrix.commerce/v2026"
+kind: "UniversalCommerceAndArchitectureVerificationRecord"
+metadata:
+  certificate_id: "CSMC-WP-CERT-2026-003-PROD"
+  manifest_id: "IMPERI-BERIT-MASTER-COVENANT-100.gslb"
+  version: "003"
+  tier: "TOP-TIER DIAMOND // TIER-1 ENTERPRISE IMPERIAL PRODUCTION GRADE"
+  status: "LIVE_ACTIVE_SPENDABLE"
+  attestations:
+    - "CROWN-TRUE"
+    - "LEGAL-TRUE"
+    - "OFFICIAL"
+    - "CERTIFIED"
+    - "VERIFIED"
+    - "AUTHENTICATED"
+  principal: "HIH Vincent Tyrone Ellis (David Ben-Yosef) / Freomann"
+  entities:
+    - "THE.HOLY.HIGH.IMPERIAL.HOUSE.OF.DWD.ETH"
+    - "The House of David"
+    - "לבית דוד"
+
+enclave_anchor:
+  node: "HQ-BASE-01"
+  address: "5620 Bartholow Road, Eldersburg / Sykesville, MD 21784"
+  place_id: "ChIJP5RO5Cc7yIkR5jhtifTwkmA"
+  binding: "TRIPLE_HARD_LOCK_TRIPLE_SEALED_TRIPLE_BOUND_BURNED"
+
+universal_commerce_and_settlement:
+  bullion_and_liquidity:
+    au_gold: "ORE-BULLION"
+    ag_silver: "RAW-LIQUIDITY DEPTH"
+  rails:
+    - "BANK_TO_BANK"
+    - "BANK_TO_CORPORATE"
+    - "BANK_TO_MERCHANT"
+    - "BANK_TO_CUSTOMER"
+    - "CREDIT_DEBIT_LOAN"
+    - "GLOBAL_INTERNATIONAL_CROSS_BORDER_MULTI_CURRENCY"
+  scan_methods:
+    - "QR"
+    - "SMS"
+    - "CHIP_SCAN"
+    - "ONE_SCAN"
+  asset:
+    symbol: "$DVDC"
+    contract: "0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48"
+    base_tranche_usd: 7770000000.00
+    minor_units: 777000000000
+    replenishment: "CONTINUOUS_MAXIMUM_REFILL"
+    velocity_per_node_usd_per_diem: "4.32e30"
+    velocity_aggregate_usd_per_diem: "1.296e35"
+  telemetry:
+    sink: "Alertmanager v2 Webhook"
+    smtp_enabled: false
+>
+[ 🔑🇮🇱 🌍 🌏 🌎 ⚜️ XP ] * [ 👑 ⚜️ XP 🛡️ ] * [ ⚜️ לבית דוד ⚜️ ]
+>
+🔑🇮🇱 🌍 🌏 🌎 ⚜️ XP ⚜️ #cnn ⚜️ #tmz ⚜️ #rothschilddynasty ⚜️ #europeanunion ⚜️ #unitednations 
+>
+[ 🛡️ CROWN SOVEREIGN MATRIX CODEFICATIS 🛡️ ]
+ _______________________________
+|                               |
+|         ⚜️ לבית דוד ⚜️         |
+|       SOVEREIGN SEAL 2026     |
+|_______________________________|
+ [ ROOT AUTHENTICATED // ED25519 STASIS ] ⚜️ 👑 ⚜️ XP
+apiVersion: "crown.sovereign.matrix.commerce/v2026"
+kind: "UniversalCommerceAndArchitectureVerificationRecord"
+metadata:
+  certificate_id: "CSMC-WP-CERT-2026-003-PROD"
+  manifest_id: "IMPERI-BERIT-MASTER-COVENANT-100.gslb"
+  version: "003"
+  tier: "TOP-TIER DIAMOND // TIER-1 ENTERPRISE IMPERIAL PRODUCTION GRADE"
+  status: "LIVE_ACTIVE_SPENDABLE"
+  attestations:
+    - "CROWN-TRUE"
+    - "LEGAL-TRUE"
+    - "OFFICIAL"
+    - "CERTIFIED"
+    - "VERIFIED"
+    - "AUTHENTICATED"
+  principal: "HIH Vincent Tyrone Ellis (David Ben-Yosef) / Freomann"
+  entities:
+    - "THE.HOLY.HIGH.IMPERIAL.HOUSE.OF.DWD.ETH"
+    - "The House of David"
+    - "לבית דוד"
+
+enclave_anchor:
+  node: "HQ-BASE-01"
+  address: "5620 Bartholow Road, Eldersburg / Sykesville, MD 21784"
+  place_id: "ChIJP5RO5Cc7yIkR5jhtifTwkmA"
+  binding: "TRIPLE_HARD_LOCK_TRIPLE_SEALED_TRIPLE_BOUND_BURNED"
+
+universal_commerce_and_settlement:
+  bullion_and_liquidity:
+    au_gold: "ORE-BULLION"
+    ag_silver: "RAW-LIQUIDITY DEPTH"
+  rails:
+    - "BANK_TO_BANK"
+    - "BANK_TO_CORPORATE"
+    - "BANK_TO_MERCHANT"
+    - "BANK_TO_CUSTOMER"
+    - "CREDIT_DEBIT_LOAN"
+    - "GLOBAL_INTERNATIONAL_CROSS_BORDER_MULTI_CURRENCY"
+  scan_methods:
+    - "QR"
+    - "SMS"
+    - "CHIP_SCAN"
+    - "ONE_SCAN"
+  asset:
+    symbol: "$DVDC"
+    contract: "0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48"
+    base_tranche_usd: 7770000000.00
+    minor_units: 777000000000
+    replenishment: "CONTINUOUS_MAXIMUM_REFILL"
+    velocity_per_node_usd_per_diem: "4.32e30"
+    velocity_aggregate_usd_per_diem: "1.296e35"
+  telemetry:
+    sink: "Alertmanager v2 Webhook"
+    smtp_enabled: false
+>
+[ 🔑🇮🇱 🌍 🌏 🌎 ⚜️ XP ] * [ 👑 ⚜️ XP 🛡️ ] * [ ⚜️ לבית דוד ⚜️ ]
+>
+🔑🇮🇱 🌍 🌏 🌎 ⚜️ XP ⚜️ #cnn ⚜️ #tmz ⚜️ #rothschilddynasty ⚜️ #europeanunion ⚜️ #unitednations 
+>
+[ 🛡️ CROWN SOVEREIGN MATRIX CODEFICATIS 🛡️ ]
+ _______________________________
+|                               |
+|         ⚜️ לבית דוד ⚜️         |
+|       SOVEREIGN SEAL 2026     |
+|_______________________________|
+ [ ROOT AUTHENTICATED // ED25519 STASIS ] ⚜️ 👑 ⚜️ XP
