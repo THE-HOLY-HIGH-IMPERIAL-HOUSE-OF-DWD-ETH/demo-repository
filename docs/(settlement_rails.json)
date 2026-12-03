@@ -1,0 +1,31 @@
+"card_instrument": "OMNI-MATRIX-BLACK-CARD-01",
+  "asset": "$DVDC",
+  "modes": [
+    "ONLINE",
+    "OFFLINE",
+    "SPLIT_BRAIN",
+    "STANDALONE_CSS_3D_CARD"
+  ],
+  "interfaces": {
+    "QR": {
+      "enabled": true,
+      "ttl_seconds": 30,
+      "checksum": "crc32"
+    },
+    "SMS": {
+      "enabled": true,
+      "max_single_frame_chars": 160,
+      "encoding": "base64url"
+    },
+    "CHIP_SCAN": {
+      "enabled": true,
+      "require_arqc": true
+    },
+    "ONE_SCAN": {
+      "enabled": true,
+      "debounce_ms": 500
+    }
+  },
+  "signature_algorithm": "Ed25519",
+  "auth_marker": "ROOT AUTHENTICATED // ED25519 STASIS"
+}
