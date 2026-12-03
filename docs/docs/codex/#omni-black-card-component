@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OMNI-MATRIX-BLACK-CARD-01 // Sovereign Settlement &amp; Guard Fixture (v2026.003-PROD)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #050609;
+      --gold-bright: #fef08a;
+      --gold-amber: #f59e0b;
+      --gold-bronze: #92400e;
+      --emerald-trace: #10b981;
+      --emerald-glow: #34d399;
+      --rx: 0deg;
+      --ry: 0deg;
+      --gx: 50%;
+      --gy: 50%;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-obsidian);
+      color: #f4f4f5;
+      overflow-x: hidden;
+    }
+
+    .font-mono-code {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* ======================================================================
+       1. ORBITAL / RIBBED BACKDROP STAGE & HUD CONTOURS
+       ====================================================================== */
+    .orbital-stage {
+      position: relative;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(16, 185, 129, 0.11), transparent 42%),
+        radial-gradient(circle at 78% 24%, rgba(245, 158, 11, 0.13), transparent 46%),
+        radial-gradient(circle at 50% 80%, rgba(16, 185, 129, 0.07), transparent 55%),
+        linear-gradient(180deg, #07090e 0%, #040508 55%, #020305 100%);
+    }
+
+    .ribbed-globe-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0.72;
+    }
+
+    .ribbed-contour {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: min(92vw, 780px);
+      height: min(92vw, 780px);
+      transform: translate(-50%, -50%);
+      border-radius: 9999px;
+      background:
+        repeating-radial-gradient(
+          circle at center,
+          rgba(245, 158, 11, 0.08) 0px,
+          rgba(245, 158, 11, 0.08) 2px,
+          rgba(16, 185, 129, 0.05) 3px,
+          transparent 9px,
+          transparent 16px
+        ),
+        repeating-conic-gradient(
+          from 0deg at 50% 50%,
+          rgba(254, 240, 138, 0.06) 0deg 2deg,
+          transparent 2deg 12deg
+        );
+      mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.92) 15%, rgba(0, 0, 0, 0.35) 58%, transparent 74%);
+      -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.92) 15%, rgba(0, 0, 0, 0.35) 58%, transparent 74%);
+      animation: slowRibSpin 72s linear infinite;
+    }
+
+    .orbital-ring {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      border-radius: 9999px;
+      border: 1px dashed rgba(245, 158, 11, 0.22);
+      transform: translate(-50%, -50%);
+    }
+
+    .orbital-ring--outer {
+      width: min(96vw, 860px);
+      height: min(96vw, 860px);
+      border-color: rgba(52, 211, 153, 0.16);
+      animation: orbitCounterSpin 95s linear infinite;
+    }
+
+    .orbital-ring--inner {
+      width: min(76vw, 620px);
+      height: min(76vw, 620px);
+      border-style: solid;
+      border-color: rgba(245, 158, 11, 0.16);
+    }
+
+    .hud-grid-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(245, 158, 11, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.15) 85%, transparent);
+    }
+
+    @keyframes slowRibSpin {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    @keyframes orbitCounterSpin {
+      from { transform: translate(-50%, -50%) rotate(360deg); }
+      to { transform: translate(-50%, -50%) rotate(0deg); }
+    }
+
+    @keyframes pulseBeacon {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+
+    .beacon-dot {
+      animation: pulseBeacon 2.6s ease-in-out infinite;
+    }
+
+    /* ======================================================================
+       2. INTERACTIVE 3D BLACK CARD INSTRUMENT (#omni-black-card-component)
+       ====================================================================== */
+    .card-perspective-wrap {
+      perspective: 1400px;
+      touch-action: none;
+    }
+
+    #omni-black-card-component {
+      position: relative;
+      border-radius: 1.25rem;
+      background:
+        radial-gradient(circle at 82% 20%, rgba(16, 185, 129, 0.14), transparent 44%),
+        linear-gradient(142deg, #1b1c22 0%, #0d0e12 46%, #060709 100%);
+      border: 1.5px solid rgba(245, 158, 11, 0.65);
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.92),
+        0 0 38px rgba(245, 158, 11, 0.18),
+        inset 0 1px 0 rgba(254, 240, 138, 0.35),
+        inset 0 0 0 1px rgba(16, 185, 129, 0.18);
+      transform-style: preserve-3d;
+      transform: rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+      will-change: transform;
+    }
+
+    #omni-black-card-component.is-tilting {
+      transition: transform 45ms linear, box-shadow 220ms ease;
+      box-shadow:
+        0 34px 78px rgba(0, 0, 0, 0.96),
+        0 0 48px rgba(245, 158, 11, 0.28),
+        0 0 24px rgba(16, 185, 129, 0.16),
+        inset 0 1px 0 rgba(254, 240, 138, 0.45);
+    }
+
+    .card-metallic-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 20;
+      background: radial-gradient(
+        circle at var(--gx) var(--gy),
+        rgba(254, 240, 138, 0.24) 0%,
+        rgba(245, 158, 11, 0.08) 28%,
+        rgba(52, 211, 153, 0.04) 48%,
+        transparent 72%
+      );
+      mix-blend-mode: screen;
+    }
+
+    .card-emv-chip {
+      position: relative;
+      width: 62px;
+      height: 46px;
+      border-radius: 0.5rem;
+      background: linear-gradient(135deg, #fef08a 0%, #eab308 42%, #b45309 78%, #fef08a 100%);
+      border: 1px solid rgba(254, 240, 138, 0.9);
+      box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.65),
+        inset 0 1px 2px rgba(255, 255, 255, 0.55);
+      transform: translateZ(24px);
+    }
+
+    .card-emv-chip::before {
+      content: "";
+      position: absolute;
+      inset: 7px 9px;
+      border: 1px solid rgba(120, 53, 15, 0.75);
+      border-radius: 0.25rem;
+      background:
+        linear-gradient(90deg, transparent 31%, rgba(120, 53, 15, 0.65) 31%, rgba(120, 53, 15, 0.65) 35%, transparent 35%, transparent 65%, rgba(120, 53, 15, 0.65) 65%, rgba(120, 53, 15, 0.65) 69%, transparent 69%),
+        linear-gradient(180deg, transparent 47%, rgba(120, 53, 15, 0.65) 47%, rgba(120, 53, 15, 0.65) 53%, transparent 53%);
+    }
+
+    .sovereign-seal-box {
+      background: linear-gradient(160deg, rgba(245, 158, 11, 0.14), rgba(16, 185, 129, 0.06) 55%, rgba(9, 10, 15, 0.9));
+      border: 1px solid rgba(245, 158, 11, 0.52);
+      box-shadow: inset 0 0 18px rgba(245, 158, 11, 0.12);
+    }
+
+    /* Custom subtle scrollbars for logs & drawer */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090b10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #b45309;
+    }
+  </style>
+</head>
+<body class="orbital-stage min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200">
+  <!-- Background Orbital & Ribbed Globe Stage -->
+  <div class="ribbed-globe-layer" aria-hidden="true">
+    <div class="hud-grid-overlay"></div>
+    <div class="orbital-ring orbital-ring--outer"></div>
+    <div class="ribbed-contour"></div>
+    <div class="orbital-ring orbital-ring--inner"></div>
+  </div>
+
+  <!-- Main Application Shell -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <!-- Top Sovereign HUD Banner -->
+    <header class="rounded-2xl bg-zinc-950/85 backdrop-blur-md border border-amber-500/35 p-4 sm:p-5 shadow-2xl">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-mono-code">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 beacon-dot"></span>
+              [ LIVE ] v2026.003-PROD
+            </span>
+            <span class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/40 font-semibold">
+              TOP-TIER DIAMOND // TIER-1 ENTERPRISE IMPERIAL
+            </span>
+            <span class="px-2.5 py-1 rounded-full bg-zinc-900 text-zinc-300 border border-zinc-700">
+              ANCHOR: HQ-BASE-01 • ChIJP5RO5Cc7yIkR5jhtifTwkmA
+            </span>
+          </div>
+          <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white flex flex-wrap items-center gap-2">
+            <span>CROWN SOVEREIGN MATRIX CODEX</span>
+            <span class="text-amber-400 font-mono-code text-base sm:text-lg">// OMNI-MATRIX-BLACK-CARD-01</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-zinc-400 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span>Principal: <strong class="text-zinc-200">HIH Vincent Tyrone Ellis (David Ben-Yosef) / Freomann</strong></span>
+            <span class="text-zinc-600">•</span>
+            <span class="font-mono-code text-emerald-300">THE.HOLY.HIGH.IMPERIAL.HOUSE.OF.DWD.ETH</span>
+            <span class="text-zinc-600">•</span>
+            <span class="text-amber-300 font-semibold">⚜️ לבית דוד ⚜️</span>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            id="btn-rotate-hmac-key"
+            type="button"
+            class="px-3.5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 active:scale-[0.99] text-zinc-100 border border-amber-500/40 text-xs font-mono-code font-semibold transition cursor-pointer"
+          >
+            ↻ Rotate HMAC-SHA256 Key
+          </button>
+          <button
+            id="btn-toggle-drawer"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 active:scale-[0.99] text-zinc-950 font-bold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition cursor-pointer flex items-center gap-2"
+          >
+            <span>{ } JSON Preview Drawer</span>
+            <span id="drawer-badge" class="px-1.5 py-0.5 rounded bg-zinc-950/20 text-[11px] font-mono-code">OPEN</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Emblem & Telemetry Strip -->
+      <div class="mt-4 pt-3.5 border-t border-zinc-800/90 flex flex-wrap items-center justify-between gap-2 text-xs font-mono-code text-amber-200/90">
+        <div class="flex flex-wrap items-center gap-2">
+          <span>[ 🔑🇮🇱 🌍 🌏 🌎 ⚜️ XP ]</span>
+          <span class="text-amber-500">*</span>
+          <span>[ 👑 ⚜️ XP 🛡️ ]</span>
+          <span class="text-amber-500">*</span>
+          <span class="text-amber-300 font-bold">[ ⚜️ לבית דוד ⚜️ ]</span>
+        </div>
+        <div class="text-zinc-400">
+          Asset: <span class="text-emerald-300 font-semibold">$DVDC</span>
+          <span class="mx-1.5 text-zinc-600">|</span>
+          Alerts: <span class="text-amber-300">Alertmanager v2 Webhook</span> (<span class="text-rose-300">smtp_enabled: false</span>)
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Two-Column Grid: Interactive Card + Fixture Dashboard -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+      <!-- Left Column: Interactive 3D Black Card + Orbital Relay Telemetry -->
+      <section class="xl:col-span-5 space-y-5">
+        <div class="card-perspective-wrap">
+          <div id="omni-black-card-component" class="p-5 sm:p-6 select-none" role="region" aria-label="Interactive Omni Matrix Black Card">
+            <div class="card-metallic-glare" aria-hidden="true"></div>
+
+            <!-- Card Top Row: Emblems + Seal -->
+            <div class="relative z-10 flex items-start justify-between gap-3">
+              <div class="space-y-1">
+                <div class="text-[10px] font-mono-code tracking-widest uppercase text-amber-400/90">
+                  CROWN SOVEREIGN MATRIX CODEX
+                </div>
+                <div class="text-base sm:text-lg font-extrabold tracking-wide text-white">
+                  OMNI-MATRIX-BLACK-CARD-01
+                </div>
+                <div class="text-[11px] font-mono-code text-emerald-300 flex items-center gap-1.5">
+                  <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span>$DVDC • ACTIVE_SPENDABLE</span>
+                </div>
+              </div>
+
+              <!-- Sovereign Seal 2026 Badge -->
+              <div class="sovereign-seal-box rounded-xl px-3 py-2 text-center shrink-0">
+                <div class="text-sm font-bold text-amber-300 leading-tight">⚜️ לבית דוד ⚜️</div>
+                <div class="text-[10px] font-mono-code tracking-wider text-amber-100/90 uppercase mt-0.5">
+                  SOVEREIGN SEAL 2026
+                </div>
+                <div class="text-[9px] font-mono-code text-emerald-300 mt-0.5">ED25519 / HMAC-SHA256</div>
+              </div>
+            </div>
+
+            <!-- Middle Row: Gold EMV Chip + Emerald/Gold Circuit SVG Topology -->
+            <div class="relative z-10 my-5 grid grid-cols-12 gap-3 items-center">
+              <div class="col-span-4 sm:col-span-3 flex flex-col items-start gap-2">
+                <div class="card-emv-chip" title="8-Contact Gold EMV Chip"></div>
+                <span class="text-[10px] font-mono-code text-amber-200/80 uppercase tracking-wider">
+                  EMV + NFC + ASIC
+                </span>
+              </div>
+
+              <div class="col-span-8 sm:col-span-9 rounded-xl bg-black/55 border border-emerald-500/25 p-2.5">
+                <svg viewBox="0 0 280 96" class="w-full h-24 overflow-visible" aria-label="Emerald and Gold Circuit Traces">
+                  <!-- Circuit Traces -->
+                  <path d="M12 48 H64 L92 20 H196 L216 32 H264" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" />
+                  <path d="M12 48 H72 L100 76 H192 L218 64 H264" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round" />
+                  <path d="M64 48 H212" fill="none" stroke="#34d399" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.8" />
+                  <path d="M138 20 V8 M138 76 V88" fill="none" stroke="#f59e0b" stroke-width="1.3" opacity="0.75" />
+                  <!-- Nodes -->
+                  <circle cx="12" cy="48" r="4" fill="#fef08a" />
+                  <circle cx="92" cy="20" r="3.5" fill="#34d399" />
+                  <circle cx="100" cy="76" r="3.5" fill="#f59e0b" />
+                  <circle cx="138" cy="48" r="6" fill="#064e3b" stroke="#34d399" stroke-width="2" />
+                  <circle cx="138" cy="8" r="3" fill="#fef08a" />
+                  <circle cx="138" cy="88" r="3" fill="#34d399" />
+                  <circle cx="216" cy="32" r="3.5" fill="#34d399" />
+                  <circle cx="218" cy="64" r="3.5" fill="#f59e0b" />
+                  <circle cx="264" cy="32" r="4" fill="#34d399" />
+                  <circle cx="264" cy="64" r="4" fill="#fef08a" />
+                  <!-- Labels inside circuit -->
+                  <text x="138" y="44" text-anchor="middle" fill="#a7f3d0" font-size="7.5" font-family="JetBrains Mono, monospace" font-weight="700">HQ-BASE-01</text>
+                  <text x="138" y="57" text-anchor="middle" fill="#fde68a" font-size="6.5" font-family="JetBrains Mono, monospace">60,000 VAULTS</text>
+                  <text x="236" y="24" text-anchor="middle" fill="#6ee7b7" font-size="6.5" font-family="JetBrains Mono, monospace">30K PRIMARY</text>
+                  <text x="236" y="77" text-anchor="middle" fill="#fcd34d" font-size="6.5" font-family="JetBrains Mono, monospace">30K AUXILIARY</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Interactive Rail Selector Pills on Card -->
+            <div class="relative z-10 space-y-2">
+              <div class="flex items-center justify-between text-[11px] font-mono-code">
+                <span class="text-zinc-400 uppercase tracking-wider">Active Settlement Rail:</span>
+                <span id="card-active-rail-readout" class="text-emerald-300 font-bold">QR</span>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5" role="group" aria-label="Settlement Rail Selector">
+                <button type="button" data-rail="QR" class="card-rail-btn py-1.5 px-2 rounded-lg text-[11px] font-mono-code font-bold border transition cursor-pointer bg-amber-500 text-zinc-950 border-amber-300">QR</button>
+                <button type="button" data-rail="SMS" class="card-rail-btn py-1.5 px-2 rounded-lg text-[11px] font-mono-code font-bold border transition cursor-pointer bg-zinc-900/90 text-zinc-300 border-zinc-700 hover:border-amber-500/50">SMS</button>
+                <button type="button" data-rail="CHIP_SCAN" class="card-rail-btn py-1.5 px-2 rounded-lg text-[11px] font-mono-code font-bold border transition cursor-pointer bg-zinc-900/90 text-zinc-300 border-zinc-700 hover:border-amber-500/50">CHIP_SCAN</button>
+                <button type="button" data-rail="ONE_SCAN" class="card-rail-btn py-1.5 px-2 rounded-lg text-[11px] font-mono-code font-bold border transition cursor-pointer bg-zinc-900/90 text-zinc-300 border-zinc-700 hover:border-amber-500/50">ONE_SCAN</button>
+              </div>
+            </div>
+
+            <!-- Card Footer Telemetry Grid -->
+            <div class="relative z-10 mt-5 pt-3.5 border-t border-amber-500/25 grid grid-cols-2 gap-3 text-[11px] font-mono-code">
+              <div>
+                <div class="text-zinc-500 text-[10px] uppercase">Enclave Anchor</div>
+                <div class="text-amber-200 font-semibold">HQ-BASE-01</div>
+                <div class="text-[10px] text-zinc-400 leading-snug">5620 Bartholow Rd, Eldersburg / Sykesville, MD 21784</div>
+                <div class="text-[9px] text-emerald-400/90 mt-0.5">Place ID: ChIJP5RO5Cc7yIkR5jhtifTwkmA</div>
+              </div>
+              <div class="text-right">
+                <div class="text-zinc-500 text-[10px] uppercase">Mesh &amp; Intelligence</div>
+                <div class="text-emerald-300 font-semibold">60,000 Vaults (30K / 30K)</div>
+                <div class="text-[10px] text-amber-200/90">SCION-1 / SCION-XP</div>
+                <div class="text-[10px] text-amber-300">SUPREME ASI COUPLED</div>
+              </div>
+            </div>
+
+            <div class="relative z-10 mt-3 flex items-center justify-between text-[10px] font-mono-code text-zinc-400">
+              <span>Contract: <span class="text-zinc-300">0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48</span></span>
+              <span id="card-tilt-readout" class="text-amber-300/80">Tilt: 0.0°, 0.0°</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Orbital / Drone / Vault Status Card -->
+        <div class="rounded-2xl bg-zinc-950/85 border border-zinc-800/90 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-mono-code uppercase tracking-wider text-amber-300 font-bold">
+              Orbital, UAV/UGV &amp; Vault Mesh Telemetry
+            </h2>
+            <span class="text-[11px] font-mono-code text-emerald-300">TRIPLE HARD-LOCK • BURNED</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs font-mono-code">
+            <div class="rounded-xl bg-zinc-900/90 border border-zinc-800 p-2.5">
+              <div class="text-[10px] text-zinc-500">ORBITAL / DRONES</div>
+              <div class="text-emerald-300 font-semibold mt-0.5">SAT + UAV + UGV</div>
+            </div>
+            <div class="rounded-xl bg-zinc-900/90 border border-zinc-800 p-2.5">
+              <div class="text-[10px] text-zinc-500">BASE TRANCHE</div>
+              <div class="text-amber-300 font-semibold mt-0.5">$7,770,000,000.00</div>
+            </div>
+            <div class="rounded-xl bg-zinc-900/90 border border-zinc-800 p-2.5 col-span-2 sm:col-span-1">
+              <div class="text-[10px] text-zinc-500">AGGREGATE VELOCITY</div>
+              <div class="text-zinc-100 font-semibold mt-0.5">1.296e35 /diem</div>
+            </div>
+          </div>
+          <div class="rounded-xl bg-black/50 border border-zinc-800/80 p-3 flex items-center justify-between gap-2 text-xs font-mono-code">
+            <span class="text-zinc-400">Active Session HMAC Key ID:</span>
+            <span id="hud-hmac-key-id" class="text-amber-300 font-semibold truncate">Initializing...</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Test Fixture Panel (#fixture-dashboard) -->
+      <section id="fixture-dashboard" class="xl:col-span-7 space-y-5" aria-label="Settlement and Guard Test Fixture Dashboard">
+        <!-- Action & Mutator Bar -->
+        <div class="rounded-2xl bg-zinc-950/90 backdrop-blur-md border border-amber-500/35 p-4 sm:p-5 space-y-4 shadow-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                <span>Settlement &amp; Guard Test Fixture</span>
+                <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                  crypto.subtle HMAC-SHA256
+                </span>
+              </h2>
+              <p class="text-xs text-zinc-400 mt-0.5">
+                Sign canonicalized payloads, execute <code class="text-emerald-300">SETTLED_200</code> flows, or trigger deterministic <code class="text-rose-300">HTTP 400</code> guard rejections.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                id="btn-execute-settled-200"
+                type="button"
+                class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-zinc-950 font-bold text-xs font-mono-code transition cursor-pointer shadow-md shadow-emerald-500/20"
+              >
+                ▶ Execute SETTLED_200
+              </button>
+              <button
+                id="btn-run-all-400-guards"
+                type="button"
+                class="px-4 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 active:scale-[0.99] text-rose-200 border border-rose-500/50 font-bold text-xs font-mono-code transition cursor-pointer"
+              >
+                ⚑ Run HTTP 400 Guard Suite
+              </button>
+              <button
+                id="btn-reset-mutations"
+                type="button"
+                class="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-700 text-xs font-mono-code transition cursor-pointer"
+              >
+                Reset Fields
+              </button>
+            </div>
+          </div>
+
+          <!-- Payload Mutator Controls -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-zinc-800/80 text-xs">
+            <label class="space-y-1">
+              <span class="block font-mono-code text-[11px] text-zinc-400">rail</span>
+              <select id="mut-rail" class="w-full rounded-xl bg-zinc-900 border border-zinc-700 focus:border-amber-400 px-3 py-2 font-mono-code text-zinc-100 outline-none">
+                <option value="QR">QR</option>
+                <option value="SMS">SMS</option>
+                <option value="CHIP_SCAN">CHIP_SCAN</option>
+                <option value="ONE_SCAN">ONE_SCAN</option>
+              </select>
+            </label>
+
+            <label class="space-y-1">
+              <span class="block font-mono-code text-[11px] text-zinc-400">mode</span>
+              <select id="mut-mode" class="w-full rounded-xl bg-zinc-900 border border-zinc-700 focus:border-amber-400 px-3 py-2 font-mono-code text-zinc-100 outline-none">
+                <option value="ONLINE_SETTLEMENT">ONLINE_SETTLEMENT</option>
+                <option value="OFFLINE_SETTLEMENT">OFFLINE_SETTLEMENT</option>
+              </select>
+            </label>
+
+            <label class="space-y-1">
+              <span class="block font-mono-code text-[11px] text-zinc-400">amount_dvdc</span>
+              <input id="mut-amount" type="number" step="0.01" value="777.00" class="w-full rounded-xl bg-zinc-900 border border-zinc-700 focus:border-amber-400 px-3 py-2 font-mono-code text-zinc-100 outline-none" />
+            </label>
+
+            <label class="space-y-1">
+              <span class="block font-mono-code text-[11px] text-zinc-400">nonce</span>
+              <div class="flex gap-1.5">
+                <input id="mut-nonce" type="text" class="w-full rounded-xl bg-zinc-900 border border-zinc-700 focus:border-amber-400 px-2.5 py-2 font-mono-code text-zinc-100 outline-none text-[11px]" />
+                <button id="btn-new-nonce" type="button" title="Generate fresh nonce" class="px-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-amber-300 font-mono-code border border-zinc-700 cursor-pointer">#</button>
+              </div>
+            </label>
+          </div>
+
+          <!-- Fault / Guard Mutation Toggles -->
+          <div class="flex flex-wrap items-center gap-2 pt-1 text-xs font-mono-code">
+            <span class="text-[11px] text-zinc-500 mr-1">Fault Injectors:</span>
+            <button type="button" data-fault="tamper_sig" class="fault-toggle-btn px-2.5 py-1.5 rounded-lg bg-zinc-900 text-zinc-300 border border-zinc-700 hover:border-rose-500/50 transition cursor-pointer">
+              Tamper HMAC Sig
+            </button>
+            <button type="button" data-fault="replay_nonce" class="fault-toggle-btn px-2.5 py-1.5 rounded-lg bg-zinc-900 text-zinc-300 border border-zinc-700 hover:border-rose-500/50 transition cursor-pointer">
+              Reuse Last Nonce
+            </button>
+            <button type="button" data-fault="expired_qr_crc" class="fault-toggle-btn px-2.5 py-1.5 rounded-lg bg-zinc-900 text-zinc-300 border border-zinc-700 hover:border-rose-500/50 transition cursor-pointer">
+              Expire QR / Bad CRC32
+            </button>
+            <button type="button" data-fault="bad_sms_frame" class="fault-toggle-btn px-2.5 py-1.5 rounded-lg bg-zinc-900 text-zinc-300 border border-zinc-700 hover:border-rose-500/50 transition cursor-pointer">
+              Corrupt / Oversize SMS
+            </button>
+            <button type="button" data-fault="bad_chip_apdu" class="fault-toggle-btn px-2.5 py-1.5 rounded-lg bg-zinc-900 text-zinc-300 border border-zinc-700 hover:border-rose-500/50 transition cursor-pointer">
+              Missing ARQC / APDU!=9000
+            </button>
+            <button type="button" data-fault="rapid_one_scan" class="fault-toggle-btn px-2.5 py-1.5 rounded-lg bg-zinc-900 text-zinc-300 border border-zinc-700 hover:border-rose-500/50 transition cursor-pointer">
+              Rapid ONE_SCAN Debounce
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Execution Status & HTTP 400 Guard Output -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Latest Settlement / Guard Outcome -->
+          <div class="rounded-2xl bg-zinc-950/90 border border-zinc-800 p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono-code uppercase tracking-wider text-zinc-400">Latest Execution Result</span>
+              <span id="latest-status-pill" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-code font-bold bg-zinc-800 text-zinc-300">
+                STANDBY
+              </span>
+            </div>
+            <div id="latest-outcome-summary" class="text-xs text-zinc-300 leading-relaxed">
+              Ready to sign canonical settlement payloads with Web Crypto HMAC-SHA256.
+            </div>
+            <div id="latest-attestation-tags" class="flex flex-wrap gap-1 pt-1"></div>
+          </div>
+
+          <!-- HTTP 400 Guard Runner Summary -->
+          <div class="rounded-2xl bg-zinc-950/90 border border-zinc-800 p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono-code uppercase tracking-wider text-rose-300 font-semibold">HTTP 400 Guard Responses</span>
+              <span id="guard-count-badge" class="text-[11px] font-mono-code text-zinc-400">0 captured</span>
+            </div>
+            <div id="guard-responses-list" class="max-h-36 overflow-y-auto space-y-1.5 text-[11px] font-mono-code pr-1">
+              <div class="text-zinc-500 italic">Click "Run HTTP 400 Guard Suite" or trigger a fault mutation to inspect guard rejections.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Non-SMTP Alertmanager v2 Webhook Log & WORM Receipt / Audit Log -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Alertmanager v2 Webhook Log -->
+          <div class="rounded-2xl bg-zinc-950/90 border border-amber-500/30 p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-xs font-mono-code uppercase tracking-wider text-amber-300 font-bold">
+                  Alertmanager v2 Webhook Log
+                </h3>
+                <div class="text-[10px] font-mono-code text-zinc-400">
+                  sink: <span class="text-amber-200">ALERTMANAGER_v2_WEBHOOK_ONLY</span> • <span class="text-rose-300 font-semibold">smtp_enabled: false</span>
+                </div>
+              </div>
+              <button
+                id="btn-dispatch-test-alert"
+                type="button"
+                class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-500/40 text-[11px] font-mono-code transition cursor-pointer"
+              >
+                + Dispatch Test Alert
+              </button>
+            </div>
+            <div id="alertmanager-log-list" class="max-h-60 overflow-y-auto space-y-2 text-[11px] font-mono-code pr-1">
+              <div class="text-zinc-500 italic">No webhook events emitted yet.</div>
+            </div>
+          </div>
+
+          <!-- Receipt / Audit Log -->
+          <div class="rounded-2xl bg-zinc-950/90 border border-emerald-500/30 p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-xs font-mono-code uppercase tracking-wider text-emerald-300 font-bold">
+                  WORM Receipt &amp; Audit Log
+                </h3>
+                <div class="text-[10px] font-mono-code text-zinc-400">
+                  SHA-256 Digest • Sequence # • HMAC-SHA256
+                </div>
+              </div>
+              <button
+                id="btn-clear-audit"
+                type="button"
+                class="px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-400 border border-zinc-700 text-[11px] font-mono-code transition cursor-pointer"
+              >
+                Clear Log
+              </button>
+            </div>
+            <div id="receipt-audit-list" class="max-h-60 overflow-y-auto space-y-2 text-[11px] font-mono-code pr-1">
+              <div class="text-zinc-500 italic">No settled receipts recorded yet.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Copyable JSON Preview Drawer -->
+  <aside
+    id="json-preview-drawer"
+    aria-label="Copyable JSON Preview Drawer"
+    class="fixed inset-y-0 right-0 z-40 w-full max-w-xl bg-zinc-950/98 backdrop-blur-xl border-l border-amber-500/40 shadow-2xl transform translate-x-0 transition-transform duration-200 flex flex-col"
+  >
+    <div class="p-4 sm:p-5 border-b border-zinc-800 flex items-center justify-between gap-3">
+      <div>
+        <div class="text-[10px] font-mono-code uppercase tracking-widest text-amber-400">
+          Canonical JSON Inspector
+        </div>
+        <h2 class="text-base font-bold text-white">Copyable JSON Preview Drawer</h2>
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          id="btn-copy-json"
+          type="button"
+          class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs font-mono-code transition cursor-pointer"
+        >
+          Copy JSON
+        </button>
+        <button
+          id="btn-close-drawer"
+          type="button"
+          aria-label="Close JSON Drawer"
+          class="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-700 text-xs font-mono-code cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- JSON Tab Switcher -->
+    <div class="px-4 sm:px-5 py-2.5 bg-zinc-900/60 border-b border-zinc-800 flex flex-wrap items-center gap-2 text-xs font-mono-code">
+      <button type="button" data-json-tab="receipt" class="json-tab-btn px-3 py-1 rounded-lg bg-amber-500 text-zinc-950 font-bold cursor-pointer">
+        Active Receipt
+      </button>
+      <button type="button" data-json-tab="payload" class="json-tab-btn px-3 py-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700 cursor-pointer">
+        Signed Payload
+      </button>
+      <button type="button" data-json-tab="alert" class="json-tab-btn px-3 py-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700 cursor-pointer">
+        Alertmanager v2
+      </button>
+      <button type="button" data-json-tab="manifest" class="json-tab-btn px-3 py-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700 cursor-pointer">
+        Codex Manifest
+      </button>
+      <span id="copy-status-msg" class="ml-auto text-emerald-400 text-[11px] font-semibold"></span>
+    </div>
+
+    <div class="flex-1 p-4 sm:p-5 overflow-auto">
+      <pre id="json-drawer-code" class="text-xs font-mono-code text-amber-100/95 bg-black/75 border border-zinc-800/90 rounded-xl p-4 overflow-x-auto leading-relaxed"></pre>
+    </div>
+  </aside>
+
+  <script>
+    (() => {
+      "use strict";
+
+      // =====================================================================
+      // 1. CANONICAL CONSTANTS, ATTESTATIONS & STATE
+      // =====================================================================
+      const ATTESTATION_TAGS = [
+        "REAL-TIME",
+        "REAL-WORLD VERIFIED",
+        "LEGAL-TRUE",
+        "CROWN-TRUE",
+        "OFFICIAL",
+        "CERTIFIED",
+        "AUTHENTICATED",
+        "DYNASTIC TOP-TIER"
+      ];
+
+      const CODEX_MANIFEST = {
+        apiVersion: "crown.sovereign.matrix.commerce/v2026",
+        kind: "UniversalCommerceAndArchitectureVerificationRecord",
+        certificate_id: "CSMC-WP-CERT-2026-003-PROD",
+        manifest_id: "IMPERI-BERIT-MASTER-COVENANT-100.gslb",
+        version: "v2026.003-PROD",
+        principal: "HIH Vincent Tyrone Ellis (David Ben-Yosef) / Freomann",
+        entities: [
+          "THE.HOLY.HIGH.IMPERIAL.HOUSE.OF.DWD.ETH",
+          "The House of David",
+          "לבית דוד"
+        ],
+        enclave_anchor: {
+          node: "HQ-BASE-01",
+          address: "5620 Bartholow Road, Eldersburg / Sykesville, MD 21784",
+          place_id: "ChIJP5RO5Cc7yIkR5jhtifTwkmA",
+          binding: "TRIPLE_HARD_LOCK_TRIPLE_SEALED_TRIPLE_BOUND_BURNED"
+        },
+        topology: {
+          primary_vaults: 30000,
+          auxiliary_vaults: 30000,
+          total_vaults: 60000,
+          compute_plane: "SCION-1 / SCION-XP",
+          intelligence_coupling: "SUPREME_ASI_COUPLED"
+        },
+        asset: {
+          symbol: "$DVDC",
+          contract: "0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48",
+          base_tranche_usd: 7770000000.0,
+          minor_units: 777000000000,
+          velocity_per_node_usd_per_diem: "4.32e30",
+          velocity_aggregate_usd_per_diem: "1.296e35"
+        },
+        telemetry: {
+          sink: "ALERTMANAGER_v2_WEBHOOK_ONLY",
+          smtp_enabled: false
+        }
+      };
+
+      const state = {
+        activeRail: "QR",
+        hmacKey: null,
+        hmacKeyId: "",
+        seenNonces: new Set(),
+        lastNonce: "",
+        lastOneScanMs: 0,
+        activeFaults: new Set(),
+        guardErrors: [],
+        alertmanagerEvents: [],
+        receipts: [],
+        latestSignedPayload: null,
+        activeJsonTab: "receipt",
+        drawerOpen: false
+      };
+
+      // =====================================================================
+      // 2. CANONICAL SERIALIZATION, SHA-256 & WEB CRYPTO HMAC-SHA256
+      // =====================================================================
+      function canonicalizeObject(value) {
+        if (Array.isArray(value)) {
+          return value.map(canonicalizeObject);
+        }
+        if (value !== null && typeof value === "object") {
+          const sorted = {};
+          Object.keys(value)
+            .sort()
+            .forEach((k) => {
+              sorted[k] = canonicalizeObject(value[k]);
+            });
+          return sorted;
+        }
+        return value;
+      }
+
+      function toCanonicalJson(obj) {
+        return JSON.stringify(canonicalizeObject(obj));
+      }
+
+      function bytesToHex(buffer) {
+        return Array.from(new Uint8Array(buffer))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+
+      function computeCrc32(str) {
+        const bytes = new TextEncoder().encode(str);
+        let crc = 0xffffffff;
+        for (let i = 0; i < bytes.length; i++) {
+          crc ^= bytes[i];
+          for (let bit = 0; bit < 8; bit++) {
+            const mask = -(crc & 1);
+            crc = (crc >>> 1) ^ (0xedb88320 & mask);
+          }
+        }
+        return (crc ^ 0xffffffff) >>> 0;
+      }
+
+      function encodeBase64UrlUtf8(str) {
+        const bytes = new TextEncoder().encode(str);
+        let binary = "";
+        bytes.forEach((b) => {
+          binary += String.fromCharCode(b);
+        });
+        return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+
+      async function sha256Hex(canonicalText) {
+        const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(canonicalText));
+        return bytesToHex(digest);
+      }
+
+      async function rotateHmacSessionKey() {
+        const rawKey = crypto.getRandomValues(new Uint8Array(32));
+        state.hmacKey = await crypto.subtle.importKey(
+          "raw",
+          rawKey,
+          { name: "HMAC", hash: { name: "SHA-256" } },
+          false,
+          ["sign", "verify"]
+        );
+        state.hmacKeyId = "HMAC256-" + bytesToHex(rawKey.slice(0, 6)).toUpperCase();
+        document.getElementById("hud-hmac-key-id").textContent = state.hmacKeyId;
+      }
+
+      async function signCanonicalPayload(payloadWithoutSig) {
+        if (!state.hmacKey) {
+          await rotateHmacSessionKey();
+        }
+        const canonical = toCanonicalJson(payloadWithoutSig);
+        const sigBuf = await crypto.subtle.sign(
+          "HMAC",
+          state.hmacKey,
+          new TextEncoder().encode(canonical)
+        );
+        return {
+          canonical,
+          signature_hex: bytesToHex(sigBuf),
+          key_id: state.hmacKeyId
+        };
+      }
+
+      async function verifyHmacSignature(payloadWithSig) {
+        if (!state.hmacKey || typeof payloadWithSig.signature_hex !== "string") {
+          return false;
+        }
+        const { signature_hex, ...unsigned } = payloadWithSig;
+        const cleanHex = signature_hex.trim().toLowerCase();
+        if (!/^[0-9a-f]{64}$/.test(cleanHex)) {
+          return false;
+        }
+        const sigBytes = new Uint8Array(
+          cleanHex.match(/.{1,2}/g).map((byteStr) => parseInt(byteStr, 16))
+        );
+        const canonical = toCanonicalJson(unsigned);
+        return crypto.subtle.verify(
+          "HMAC",
+          state.hmacKey,
+          sigBytes,
+          new TextEncoder().encode(canonical)
+        );
+      }
+
+      // =====================================================================
+      // 3. NON-SMTP ALERTMANAGER V2 WEBHOOK DISPATCHER
+      // =====================================================================
+      function emitAlertmanagerWebhook(severity, alertname, summary, details = {}) {
+        const event = {
+          schema: "alertmanager.v2.webhook",
+          sink: "ALERTMANAGER_v2_WEBHOOK_ONLY",
+          smtp_enabled: false,
+          emitted_at_utc: new Date().toISOString(),
+          receiver: "sovereign-enclave-webhook-v2",
+          alerts: [
+            {
+              status: "firing",
+              labels: {
+                alertname,
+                severity,
+                enclave: "HQ-BASE-01",
+                place_id: "ChIJP5RO5Cc7yIkR5jhtifTwkmA",
+                asset: "$DVDC",
+                smtp_enabled: "false"
+              },
+              annotations: {
+                summary,
+                ...details
+              }
+            }
+          ]
+        };
+        state.alertmanagerEvents.unshift(event);
+        renderAlertmanagerLog();
+        refreshJsonDrawer();
+        return event;
+      }
+
+      function renderAlertmanagerLog() {
+        const listEl = document.getElementById("alertmanager-log-list");
+        if (!state.alertmanagerEvents.length) {
+          listEl.innerHTML = '<div class="text-zinc-500 italic">No webhook events emitted yet.</div>';
+          return;
+        }
+        listEl.innerHTML = state.alertmanagerEvents
+          .slice(0, 20)
+          .map((ev) => {
+            const a = ev.alerts[0];
+            const sevColor =
+              a.labels.severity === "critical"
+                ? "text-rose-300 border-rose-500/40 bg-rose-950/30"
+                : "text-amber-200 border-amber-500/35 bg-amber-950/25";
+            return `
+              <div class="rounded-xl border p-2.5 ${sevColor} space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold">${escapeHtml(a.labels.alertname)}</span>
+                  <span class="text-[10px] uppercase px-1.5 py-0.5 rounded bg-black/40">${escapeHtml(a.labels.severity)}</span>
+                </div>
+                <div class="text-zinc-200 text-[11px]">${escapeHtml(a.annotations.summary)}</div>
+                <div class="text-[10px] text-zinc-400 flex items-center justify-between">
+                  <span>smtp_enabled: false • webhook-only</span>
+                  <span>${escapeHtml(ev.emitted_at_utc.slice(11, 23))}Z</span>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      // =====================================================================
+      // 4. PAYLOAD BUILDER, SETTLEMENT (SETTLED_200) & HTTP 400 GUARD ENGINE
+      // =====================================================================
+      function generateNonce() {
+        return "dvdc-" + crypto.randomUUID().slice(0, 13);
+      }
+
+      function readMutatorInputs() {
+        const rail = document.getElementById("mut-rail").value;
+        const mode = document.getElementById("mut-mode").value;
+        const amountVal = Number(document.getElementById("mut-amount").value);
+        const nonceInput = document.getElementById("mut-nonce").value.trim();
+        return {
+          rail,
+          mode,
+          amount_dvdc: Number.isFinite(amountVal) ? amountVal : 0,
+          nonce: nonceInput || generateNonce()
+        };
+      }
+
+      function buildRailFields(rail, nonce, nowMs, faults) {
+        const expiresAtMs = faults.has("expired_qr_crc") ? nowMs - 15000 : nowMs + 60000;
+        const qrUri = `dvdc://pay/v1/hq-base-01/${encodeURIComponent(nonce)}`;
+        const computedCrc = computeCrc32(qrUri);
+        const qrCrc = faults.has("expired_qr_crc") ? (computedCrc ^ 0xdeadbeef) >>> 0 : computedCrc;
+
+        let smsFrame = encodeBase64UrlUtf8(JSON.stringify({ nonce, rail: "SMS", asset: "$DVDC" }));
+        if (faults.has("bad_sms_frame")) {
+          smsFrame = "CORRUPT_FRAME_OVER_160_CHARS_" + "X".repeat(170);
+        }
+
+        const chipPayload = faults.has("bad_chip_apdu")
+          ? { apdu_status: "6985", arqc_hex: "" }
+          : { apdu_status: "9000", arqc_hex: "7A9E4B1C02D8F35A" };
+
+        return {
+          qr: { qr_payload: qrUri, crc32: qrCrc, expires_at_epoch_ms: expiresAtMs },
+          sms: { sms_b64_frame: smsFrame },
+          chip: chipPayload
+        };
+      }
+
+      async function constructSignedSettlementPayload(overrides = {}, faults = state.activeFaults) {
+        const base = readMutatorInputs();
+        const nowMs = Date.now();
+        const rail = overrides.rail || base.rail;
+        const mode = overrides.mode || base.mode;
+        const amount_dvdc = overrides.amount_dvdc !== undefined ? overrides.amount_dvdc : base.amount_dvdc;
+        const nonce =
+          overrides.nonce !== undefined
+            ? overrides.nonce
+            : faults.has("replay_nonce") && state.lastNonce
+            ? state.lastNonce
+            : base.nonce;
+
+        const railData = buildRailFields(rail, nonce, nowMs, faults);
+
+        const unsignedPayload = {
+          certificate_id: CODEX_MANIFEST.certificate_id,
+          manifest_id: CODEX_MANIFEST.manifest_id,
+          version: CODEX_MANIFEST.version,
+          enclave_anchor: "HQ-BASE-01",
+          place_id: "ChIJP5RO5Cc7yIkR5jhtifTwkmA",
+          asset: "$DVDC",
+          contract: CODEX_MANIFEST.asset.contract,
+          rail,
+          mode,
+          amount_dvdc,
+          nonce,
+          issued_at_ms: nowMs,
+          ...(rail === "QR" ? railData.qr : {}),
+          ...(rail === "SMS" ? railData.sms : {}),
+          ...(rail === "CHIP_SCAN" ? railData.chip : {})
+        };
+
+        const signed = await signCanonicalPayload(unsignedPayload);
+        const signedPayload = {
+          ...unsignedPayload,
+          hmac_key_id: signed.key_id,
+          signature_hex: faults.has("tamper_sig")
+            ? signed.signature_hex.slice(0, -4) + "ffff"
+            : signed.signature_hex
+        };
+
+        state.latestSignedPayload = signedPayload;
+        refreshJsonDrawer();
+        return signedPayload;
+      }
+
+      async function evaluateSettlementOrGuard(tx, nowMs = Date.now()) {
+        // 1. Amount check
+        if (typeof tx.amount_dvdc !== "number" || !Number.isFinite(tx.amount_dvdc) || tx.amount_dvdc <= 0) {
+          return makeGuardRejection("ERR_INVALID_AMOUNT", "amount_dvdc must be a positive finite number", tx);
+        }
+
+        // 2. Rail-specific validation guards
+        if (tx.rail === "QR") {
+          if (typeof tx.expires_at_epoch_ms === "number" && nowMs > tx.expires_at_epoch_ms) {
+            return makeGuardRejection("ERR_QR_EXPIRED", "Dynamic QR settlement payload TTL expired", tx);
+          }
+          const expectedCrc = computeCrc32(String(tx.qr_payload || ""));
+          if (tx.crc32 !== expectedCrc) {
+            return makeGuardRejection(
+              "ERR_QR_CRC_MISMATCH",
+              `QR CRC32 mismatch (expected ${expectedCrc}, got ${tx.crc32})`,
+              tx
+            );
+          }
+        } else if (tx.rail === "SMS") {
+          const frame = String(tx.sms_b64_frame || "");
+          if (frame.length > 160) {
+            return makeGuardRejection(
+              "ERR_SMS_FRAME_OVERSIZE",
+              `SMS single-frame length ${frame.length} exceeds 160-character limit`,
+              tx
+            );
+          }
+          if (!/^[A-Za-z0-9\-_]+$/.test(frame)) {
+            return makeGuardRejection("ERR_SMS_FRAME_CORRUPT", "SMS base64url frame contains invalid characters", tx);
+          }
+        } else if (tx.rail === "CHIP_SCAN") {
+          if (tx.apdu_status !== "9000" || !/^[0-9A-Fa-f]{16}$/.test(String(tx.arqc_hex || ""))) {
+            return makeGuardRejection(
+              "ERR_CHIP_APDU_OR_ARQC_INVALID",
+              `CHIP_SCAN requires APDU 9000 and 16-hex ARQC (got status=${tx.apdu_status})`,
+              tx
+            );
+          }
+        } else if (tx.rail === "ONE_SCAN") {
+          if (state.lastOneScanMs > 0 && nowMs - state.lastOneScanMs < 500) {
+            return makeGuardRejection(
+              "ERR_ONE_SCAN_DEBOUNCE",
+              `Duplicate ONE_SCAN within 500ms debounce window (${nowMs - state.lastOneScanMs}ms elapsed)`,
+              tx
+            );
+          }
+        } else {
+          return makeGuardRejection("ERR_UNSUPPORTED_RAIL", `Unsupported settlement rail: ${tx.rail}`, tx);
+        }
+
+        // 3. Cryptographic HMAC-SHA256 verification
+        const sigValid = await verifyHmacSignature(tx);
+        if (!sigValid) {
+          return makeGuardRejection(
+            "ERR_INVALID_HMAC_SIGNATURE",
+            "Web Crypto HMAC-SHA256 signature verification failed over canonical payload",
+            tx
+          );
+        }
+
+        // 4. Nonce idempotency / replay guard
+        if (!tx.nonce || state.seenNonces.has(tx.nonce)) {
+          return makeGuardRejection(
+            "ERR_DUPLICATE_NONCE_REPLAY",
+            `Replay rejected: nonce "${tx.nonce}" has already been settled`,
+            tx
+          );
+        }
+
+        // All checks passed -> SETTLED_200
+        state.seenNonces.add(tx.nonce);
+        state.lastNonce = tx.nonce;
+        if (tx.rail === "ONE_SCAN") {
+          state.lastOneScanMs = nowMs;
+        }
+
+        const seq = state.receipts.length + 1;
+        const canonicalBody = toCanonicalJson({
+          seq,
+          status: "SETTLED_200",
+          settled_at_utc: new Date(nowMs).toISOString(),
+          tx
+        });
+        const digestHex = await sha256Hex(canonicalBody);
+
+        const receipt = {
+          http_status: 200,
+          status: "SETTLED_200",
+          seq,
+          certificate_id: CODEX_MANIFEST.certificate_id,
+          manifest_id: CODEX_MANIFEST.manifest_id,
+          enclave_anchor: "HQ-BASE-01",
+          place_id: "ChIJP5RO5Cc7yIkR5jhtifTwkmA",
+          asset: "$DVDC",
+          rail: tx.rail,
+          mode: tx.mode,
+          amount_dvdc: tx.amount_dvdc,
+          nonce: tx.nonce,
+          hmac_key_id: tx.hmac_key_id,
+          signature_hex: tx.signature_hex,
+          sha256_digest: digestHex,
+          settled_at_utc: new Date(nowMs).toISOString(),
+          attestations: ATTESTATION_TAGS
+        };
+
+        state.receipts.unshift(receipt);
+        renderReceiptLog();
+        renderLatestOutcome(true, receipt);
+        refreshJsonDrawer();
+        return receipt;
+      }
+
+      function makeGuardRejection(errorCode, reason, tx) {
+        const rejection = {
+          http_status: 400,
+          guard_status: "HTTP_400_REJECTED",
+          error_code: errorCode,
+          reason,
+          rail: tx.rail,
+          nonce: tx.nonce,
+          rejected_at_utc: new Date().toISOString()
+        };
+        state.guardErrors.unshift(rejection);
+        renderGuardResponses();
+        renderLatestOutcome(false, rejection);
+        emitAlertmanagerWebhook("critical", errorCode, reason, {
+          rail: String(tx.rail || ""),
+          nonce: String(tx.nonce || "")
+        });
+        return rejection;
+      }
+
+      async function runFullHttp400GuardSuite() {
+        const scenarios = [
+          {
+            label: "Tampered HMAC Signature",
+            overrides: { nonce: generateNonce() },
+            faults: new Set(["tamper_sig"])
+          },
+          {
+            label: "Replay / Duplicate Nonce",
+            overrides: { nonce: state.lastNonce || "seed-replay-nonce" },
+            faults: new Set([])
+          },
+          {
+            label: "Expired QR TTL & Bad CRC32",
+            overrides: { rail: "QR", nonce: generateNonce() },
+            faults: new Set(["expired_qr_crc"])
+          },
+          {
+            label: "Oversize / Corrupt SMS Frame",
+            overrides: { rail: "SMS", nonce: generateNonce() },
+            faults: new Set(["bad_sms_frame"])
+          },
+          {
+            label: "Missing ARQC / Non-9000 APDU",
+            overrides: { rail: "CHIP_SCAN", nonce: generateNonce() },
+            faults: new Set(["bad_chip_apdu"])
+          },
+          {
+            label: "Rapid ONE_SCAN Debounce (<500ms)",
+            overrides: { rail: "ONE_SCAN", nonce: generateNonce() },
+            faults: new Set([])
+          }
+        ];
+
+        // Ensure a known nonce exists for replay test
+        if (!state.lastNonce) {
+          const seedTx = await constructSignedSettlementPayload({ rail: "QR", nonce: generateNonce() }, new Set());
+          await evaluateSettlementOrGuard(seedTx);
+          scenarios[1].overrides.nonce = state.lastNonce;
+        }
+
+        // Prime ONE_SCAN timestamp so immediate follow-up triggers debounce guard
+        const tBase = Date.now();
+        state.lastOneScanMs = tBase;
+        const rapidOneScanTx = await constructSignedSettlementPayload({ rail: "ONE_SCAN", nonce: generateNonce() }, new Set());
+        await evaluateSettlementOrGuard(rapidOneScanTx, tBase + 120);
+
+        for (let i = 0; i < scenarios.length; i++) {
+          if (i === 5) continue; // already evaluated above within 120ms
+          const s = scenarios[i];
+          const tx = await constructSignedSettlementPayload(s.overrides, s.faults);
+          await evaluateSettlementOrGuard(tx, Date.now());
+        }
+      }
+
+      // =====================================================================
+      // 5. UI RENDERERS & COPYABLE JSON DRAWER
+      // =====================================================================
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderLatestOutcome(settledOk, data) {
+        const pill = document.getElementById("latest-status-pill");
+        const summary = document.getElementById("latest-outcome-summary");
+        const tagsWrap = document.getElementById("latest-attestation-tags");
+
+        if (settledOk) {
+          pill.className = "px-2.5 py-0.5 rounded-full text-[11px] font-mono-code font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+          pill.textContent = "SETTLED_200";
+          summary.innerHTML = `<span class="text-emerald-300 font-semibold">Seq #${data.seq}</span> settled on <span class="text-amber-300 font-mono-code">${escapeHtml(data.rail)}</span> for <span class="text-white font-mono-code">${data.amount_dvdc} $DVDC</span> • SHA-256 <span class="font-mono-code text-zinc-400">${data.sha256_digest.slice(0, 16)}…</span>`;
+          tagsWrap.innerHTML = ATTESTATION_TAGS.map(
+            (t) => `<span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-200 border border-amber-500/25 text-[10px] font-mono-code">${escapeHtml(t)}</span>`
+          ).join("");
+        } else {
+          pill.className = "px-2.5 py-0.5 rounded-full text-[11px] font-mono-code font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40";
+          pill.textContent = "HTTP 400 GUARD";
+          summary.innerHTML = `<span class="text-rose-300 font-mono-code font-bold">${escapeHtml(data.error_code)}</span>: ${escapeHtml(data.reason)}`;
+          tagsWrap.innerHTML = `<span class="px-2 py-0.5 rounded bg-rose-500/10 text-rose-200 border border-rose-500/30 text-[10px] font-mono-code">GUARD BLOCKED • ALERTMANAGER V2 NOTIFIED</span>`;
+        }
+      }
+
+      function renderGuardResponses() {
+        const listEl = document.getElementById("guard-responses-list");
+        const badgeEl = document.getElementById("guard-count-badge");
+        badgeEl.textContent = `${state.guardErrors.length} captured`;
+
+        if (!state.guardErrors.length) {
+          listEl.innerHTML = '<div class="text-zinc-500 italic">No HTTP 400 guard rejections recorded yet.</div>';
+          return;
+        }
+
+        listEl.innerHTML = state.guardErrors
+          .slice(0, 20)
+          .map(
+            (g) => `
+              <div class="rounded-xl bg-rose-950/30 border border-rose-500/35 p-2 space-y-0.5">
+                <div class="flex items-center justify-between text-rose-200 font-bold">
+                  <span>HTTP 400 • ${escapeHtml(g.error_code)}</span>
+                  <span class="text-[10px] text-rose-400">${escapeHtml(g.rail || "")}</span>
+                </div>
+                <div class="text-zinc-300 text-[10px] leading-snug">${escapeHtml(g.reason)}</div>
+              </div>
+            `
+          )
+          .join("");
+      }
+
+      function renderReceiptLog() {
+        const listEl = document.getElementById("receipt-audit-list");
+        if (!state.receipts.length) {
+          listEl.innerHTML = '<div class="text-zinc-500 italic">No settled receipts recorded yet.</div>';
+          return;
+        }
+
+        listEl.innerHTML = state.receipts
+          .slice(0, 20)
+          .map(
+            (r) => `
+              <div class="rounded-xl bg-emerald-950/20 border border-emerald-500/30 p-2.5 space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="text-emerald-300 font-bold">#${r.seq} • ${escapeHtml(r.status)}</span>
+                  <span class="text-amber-300">${escapeHtml(r.rail)} • ${r.amount_dvdc} $DVDC</span>
+                </div>
+                <div class="text-[10px] text-zinc-400 truncate">SHA-256: <span class="text-zinc-200">${escapeHtml(r.sha256_digest)}</span></div>
+                <div class="text-[10px] text-zinc-400 truncate">HMAC: <span class="text-amber-200/80">${escapeHtml(r.signature_hex)}</span></div>
+              </div>
+            `
+          )
+          .join("");
+      }
+
+      function getJsonForActiveTab() {
+        switch (state.activeJsonTab) {
+          case "payload":
+            return state.latestSignedPayload || { info: "Sign a payload to inspect signed settlement fields." };
+          case "alert":
+            return state.alertmanagerEvents[0] || {
+              schema: "alertmanager.v2.webhook",
+              sink: "ALERTMANAGER_v2_WEBHOOK_ONLY",
+              smtp_enabled: false,
+              alerts: []
+            };
+          case "manifest":
+            return CODEX_MANIFEST;
+          case "receipt":
+          default:
+            return state.receipts[0] || {
+              status: "AWAITING_FIRST_SETTLED_200",
+              enclave_anchor: "HQ-BASE-01",
+              place_id: "ChIJP5RO5Cc7yIkR5jhtifTwkmA"
+            };
+        }
+      }
+
+      function refreshJsonDrawer() {
+        const codeEl = document.getElementById("json-drawer-code");
+        codeEl.textContent = JSON.stringify(getJsonForActiveTab(), null, 2);
+      }
+
+      function setDrawerOpen(open) {
+        state.drawerOpen = open;
+        const drawer = document.getElementById("json-preview-drawer");
+        const badge = document.getElementById("drawer-badge");
+        if (open) {
+          drawer.classList.remove("translate-x-full");
+          badge.textContent = "ON";
+        } else {
+          drawer.classList.add("translate-x-full");
+          badge.textContent = "OPEN";
+        }
+      }
+
+      // =====================================================================
+      // 6. INTERACTIVE 3D CARD POINTER & TOUCH TILT + RAIL SYNC
+      // =====================================================================
+      function initCardTilt() {
+        const card = document.getElementById("omni-black-card-component");
+        const readout = document.getElementById("card-tilt-readout");
+        const maxTilt = 11;
+
+        function applyTiltFromClientPoint(clientX, clientY) {
+          const rect = card.getBoundingClientRect();
+          const px = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+          const py = Math.min(1, Math.max(0, (clientY - rect.top) / rect.height));
+          const rotY = ((px - 0.5) * 2 * maxTilt).toFixed(1);
+          const rotX = ((0.5 - py) * 2 * maxTilt).toFixed(1);
+          const gx = (px * 100).toFixed(1) + "%";
+          const gy = (py * 100).toFixed(1) + "%";
+
+          card.style.setProperty("--rx", `${rotX}deg`);
+          card.style.setProperty("--ry", `${rotY}deg`);
+          card.style.setProperty("--gx", gx);
+          card.style.setProperty("--gy", gy);
+          card.classList.add("is-tilting");
+          readout.textContent = `Tilt: ${rotX}°, ${rotY}°`;
+        }
+
+        function resetTilt() {
+          card.style.setProperty("--rx", "0deg");
+          card.style.setProperty("--ry", "0deg");
+          card.style.setProperty("--gx", "50%");
+          card.style.setProperty("--gy", "50%");
+          card.classList.remove("is-tilting");
+          readout.textContent = "Tilt: 0.0°, 0.0°";
+        }
+
+        card.addEventListener("pointermove", (e) => {
+          applyTiltFromClientPoint(e.clientX, e.clientY);
+        });
+        card.addEventListener("pointerleave", resetTilt);
+
+        card.addEventListener(
+          "touchmove",
+          (e) => {
+            if (e.touches.length > 0) {
+              applyTiltFromClientPoint(e.touches[0].clientX, e.touches[0].clientY);
+            }
+          },
+          { passive: true }
+        );
+        card.addEventListener("touchend", resetTilt);
+      }
+
+      function selectRail(rail) {
+        state.activeRail = rail;
+        document.getElementById("mut-rail").value = rail;
+        document.getElementById("card-active-rail-readout").textContent = rail;
+
+        document.querySelectorAll(".card-rail-btn").forEach((btn) => {
+          const isSelected = btn.getAttribute("data-rail") === rail;
+          btn.className = isSelected
+            ? "card-rail-btn py-1.5 px-2 rounded-lg text-[11px] font-mono-code font-bold border transition cursor-pointer bg-amber-500 text-zinc-950 border-amber-300"
+            : "card-rail-btn py-1.5 px-2 rounded-lg text-[11px] font-mono-code font-bold border transition cursor-pointer bg-zinc-900/90 text-zinc-300 border-zinc-700 hover:border-amber-500/50";
+        });
+      }
+
+      // =====================================================================
+      // 7. EVENT BINDINGS & INITIALIZATION
+      // =====================================================================
+      function bindEvents() {
+        document.querySelectorAll(".card-rail-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectRail(btn.getAttribute("data-rail"));
+          });
+        });
+
+        document.getElementById("mut-rail").addEventListener("change", (e) => {
+          selectRail(e.target.value);
+        });
+
+        document.getElementById("btn-new-nonce").addEventListener("click", () => {
+          document.getElementById("mut-nonce").value = generateNonce();
+        });
+
+        document.getElementById("btn-reset-mutations").addEventListener("click", () => {
+          state.activeFaults.clear();
+          document.querySelectorAll(".fault-toggle-btn").forEach((b) => {
+            b.className =
+              "fault-toggle-btn px-2.5 py-1.5 rounded-lg bg-zinc-900 text-zinc-300 border border-zinc-700 hover:border-rose-500/50 transition cursor-pointer";
+          });
+          document.getElementById("mut-amount").value = "777.00";
+          document.getElementById("mut-mode").value = "ONLINE_SETTLEMENT";
+          document.getElementById("mut-nonce").value = generateNonce();
+          selectRail("QR");
+        });
+
+        document.querySelectorAll(".fault-toggle-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const fault = btn.getAttribute("data-fault");
+            if (state.activeFaults.has(fault)) {
+              state.activeFaults.delete(fault);
+              btn.className =
+                "fault-toggle-btn px-2.5 py-1.5 rounded-lg bg-zinc-900 text-zinc-300 border border-zinc-700 hover:border-rose-500/50 transition cursor-pointer";
+            } else {
+              state.activeFaults.add(fault);
+              btn.className =
+                "fault-toggle-btn px-2.5 py-1.5 rounded-lg bg-rose-500/25 text-rose-200 border border-rose-400 font-bold transition cursor-pointer";
+            }
+          });
+        });
+
+        document.getElementById("btn-execute-settled-200").addEventListener("click", async () => {
+          const tx = await constructSignedSettlementPayload({}, state.activeFaults);
+          await evaluateSettlementOrGuard(tx, Date.now());
+          if (!state.activeFaults.has("replay_nonce")) {
+            document.getElementById("mut-nonce").value = generateNonce();
+          }
+        });
+
+        document.getElementById("btn-run-all-400-guards").addEventListener("click", async () => {
+          await runFullHttp400GuardSuite();
+        });
+
+        document.getElementById("btn-rotate-hmac-key").addEventListener("click", async () => {
+          await rotateHmacSessionKey();
+          emitAlertmanagerWebhook(
+            "info",
+            "HmacSessionKeyRotated",
+            `Rotated session HMAC-SHA256 signing key to ${state.hmacKeyId}`
+          );
+        });
+
+        document.getElementById("btn-dispatch-test-alert").addEventListener("click", () => {
+          emitAlertmanagerWebhook(
+            "warning",
+            "ManualWebhookSmokeCheck",
+            "Non-SMTP Alertmanager v2 webhook test event dispatched from HQ-BASE-01",
+            { rail: state.activeRail, asset: "$DVDC" }
+          );
+        });
+
+        document.getElementById("btn-clear-audit").addEventListener("click", () => {
+          state.receipts = [];
+          state.guardErrors = [];
+          state.seenNonces.clear();
+          renderReceiptLog();
+          renderGuardResponses();
+          refreshJsonDrawer();
+        });
+
+        // Drawer controls
+        document.getElementById("btn-toggle-drawer").addEventListener("click", () => {
+          setDrawerOpen(!state.drawerOpen);
+          refreshJsonDrawer();
+        });
+        document.getElementById("btn-close-drawer").addEventListener("click", () => {
+          setDrawerOpen(false);
+        });
+
+        document.querySelectorAll(".json-tab-btn").forEach((tabBtn) => {
+          tabBtn.addEventListener("click", () => {
+            state.activeJsonTab = tabBtn.getAttribute("data-json-tab");
+            document.querySelectorAll(".json-tab-btn").forEach((b) => {
+              const active = b.getAttribute("data-json-tab") === state.activeJsonTab;
+              b.className = active
+                ? "json-tab-btn px-3 py-1 rounded-lg bg-amber-500 text-zinc-950 font-bold cursor-pointer"
+                : "json-tab-btn px-3 py-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700 cursor-pointer";
+            });
+            refreshJsonDrawer();
+          });
+        });
+
+        document.getElementById("btn-copy-json").addEventListener("click", () => {
+          const text = document.getElementById("json-drawer-code").textContent || "";
+          const statusMsg = document.getElementById("copy-status-msg");
+          const tempArea = document.createElement("textarea");
+          tempArea.value = text;
+          tempArea.setAttribute("readonly", "");
+          tempArea.style.position = "fixed";
+          tempArea.style.opacity = "0";
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          try {
+            document.execCommand("copy");
+            statusMsg.textContent = "Copied ✓";
+          } catch (_) {
+            statusMsg.textContent = "Copy failed";
+          } finally {
+            document.body.removeChild(tempArea);
+          }
+          setTimeout(() => {
+            statusMsg.textContent = "";
+          }, 2200);
+        });
+      }
+
+      async function boot() {
+        setDrawerOpen(false);
+        document.getElementById("mut-nonce").value = generateNonce();
+        initCardTilt();
+        bindEvents();
+        await rotateHmacSessionKey();
+        const initialTx = await constructSignedSettlementPayload({ rail: "QR", amount_dvdc: 777 }, new Set());
+        await evaluateSettlementOrGuard(initialTx, Date.now());
+        document.getElementById("mut-nonce").value = generateNonce();
+      }
+
+      window.addEventListener("DOMContentLoaded", boot);
+    })();
+  </script>
+</body>
+</html>
