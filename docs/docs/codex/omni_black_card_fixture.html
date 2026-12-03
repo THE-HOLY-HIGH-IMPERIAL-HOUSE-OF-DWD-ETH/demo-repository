@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOP-TIER DIAMOND — FULL-STACK &amp; UNIVERSAL COMMERCE TOPOLOGY (// v2026.003-PROD //)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & CUSTOM STYLING FOR TOP-TIER DIAMOND TOPOLOGY
+       ========================================================================== */
+    :root {
+      --bg-obsidian: #000000;
+      --bg-cosmic-navy: #040914;
+      --cyan-conduit: #00B4FF;
+      --gold-base: #D4AF37;
+      --gold-bright: #F9E29C;
+      --emerald-live: #00FF88;
+      --json-key: #E2E8F0;
+      --json-val: #FDE047;
+      --gutter-y: 24px;
+      --panel-pad: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #F8FAFC;
+      background:
+        radial-gradient(circle at 50% 6%, rgba(0, 180, 255, 0.16), transparent 42%),
+        radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.06), transparent 65%),
+        linear-gradient(180deg, var(--bg-cosmic-navy) 0%, #02050c 45%, var(--bg-obsidian) 100%);
+      overflow-x: hidden;
+    }
+
+    /* Subtle global network grid overlay */
+    .cosmic-grid {
+      background-image:
+        linear-gradient(to right, rgba(0, 180, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 180, 255, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* Typography classes */
+    .font-display {
+      font-family: 'Orbitron', 'Inter', sans-serif;
+    }
+
+    .font-mono-spec {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(180deg, #FFF3C4 0%, #F9E29C 38%, #D4AF37 78%, #A67C1E 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(212, 175, 55, 0.28));
+    }
+
+    /* Double-line metallic gold rounded-rectangle module containers */
+    .gold-module {
+      position: relative;
+      background: linear-gradient(180deg, rgba(8, 16, 34, 0.92) 0%, rgba(3, 7, 16, 0.96) 100%);
+      border: 2px solid var(--gold-base);
+      border-radius: 12px;
+      padding: var(--panel-pad);
+      box-shadow:
+        0 0 24px rgba(212, 175, 55, 0.25),
+        inset 0 0 18px rgba(0, 180, 255, 0.05);
+    }
+
+    .gold-module::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(249, 226, 156, 0.55);
+      border-radius: 9px;
+      pointer-events: none;
+    }
+
+    .gold-module-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Glowing cyan data conduits connecting stacked tiers */
+    .cyan-conduit-arrow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: var(--gutter-y);
+      position: relative;
+    }
+
+    .cyan-conduit-line {
+      width: 2px;
+      flex: 1;
+      background: linear-gradient(180deg, rgba(0, 180, 255, 0.2), var(--cyan-conduit));
+      box-shadow: 0 0 8px var(--cyan-conduit);
+    }
+
+    .cyan-conduit-head {
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 7px solid var(--cyan-conduit);
+      filter: drop-shadow(0 0 6px var(--cyan-conduit));
+    }
+
+    /* Matte-black metallic card styling */
+    .omni-black-card {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.16), transparent 50%),
+        linear-gradient(135deg, #161922 0%, #090b10 55%, #12151e 100%);
+      border: 1.5px solid rgba(249, 226, 156, 0.65);
+      border-radius: 14px;
+      box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.75),
+        0 0 18px rgba(212, 175, 55, 0.22);
+    }
+
+    .emv-chip {
+      background: linear-gradient(135deg, #F9E29C 0%, #D4AF37 50%, #9A7218 100%);
+      border-radius: 6px;
+      box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.6);
+    }
+
+    /* Hebrew & Unicode directional safety */
+    .hebrew-seal {
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-weight: 700;
+    }
+
+    .motif-strip {
+      word-spacing: 0.08em;
+      line-height: 1.65;
+    }
+
+    /* JSON syntax highlighting */
+    .json-key {
+      color: var(--json-key);
+    }
+
+    .json-val {
+      color: var(--json-val);
+    }
+
+    .json-punc {
+      color: #94A3B8;
+    }
+
+    /* Vertical 9:16 infographic sheet frame on larger screens */
+    .infographic-9x16 {
+      width: 100%;
+      max-width: 680px;
+      aspect-ratio: 9 / 16;
+      min-height: 1120px;
+    }
+
+    @media (max-width: 720px) {
+      .infographic-9x16 {
+        aspect-ratio: auto;
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body class="cosmic-grid py-6 px-3 sm:px-6 flex flex-col items-center">
+  <!-- Main Vertical 9:16 Infographic Container -->
+  <main
+    id="topology-infographic"
+    aria-label="Top-Tier Diamond Full-Stack and Universal Commerce Topology v2026.003-PROD"
+    class="infographic-9x16 flex flex-col justify-between gap-[24px] rounded-2xl p-3 sm:p-5 bg-[#040914]/85 border border-[#D4AF37]/40 shadow-[0_0_50px_rgba(0,180,255,0.14)]"
+  >
+    <!-- ======================================================================
+         TIER 1: CREST & MASTER HEADER
+         ====================================================================== -->
+    <section aria-label="Tier 1 Crest and Master Header" class="gold-module">
+      <div class="gold-module-content flex flex-col items-center text-center gap-2.5">
+        <!-- Flanking Heraldic Lions, Laurel Wreaths & Faceted Diamond over Earth -->
+        <div class="w-full flex items-center justify-between gap-2 px-1">
+          <!-- Left Crowned Lion & Laurel SVG -->
+          <svg class="w-12 h-12 sm:w-14 sm:h-14 shrink-0" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <path d="M18 16L22 22L28 18L26 25H16L18 16Z" fill="#F9E29C" stroke="#D4AF37" stroke-width="1.5"/>
+            <circle cx="34" cy="34" r="11" fill="#D4AF37" fill-opacity="0.22" stroke="#F9E29C" stroke-width="1.8"/>
+            <path d="M24 46C24 40 30 37 36 39C42 41 44 48 40 56L22 62L24 46Z" fill="url(#goldGrad1)" stroke="#F9E29C" stroke-width="1.5"/>
+            <path d="M14 58C10 48 14 34 24 27" stroke="#F9E29C" stroke-width="2" stroke-linecap="round"/>
+            <path d="M18 62C14 52 18 39 27 33" stroke="#D4AF37" stroke-width="1.6" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="goldGrad1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFF3C4"/>
+                <stop offset="50%" stop-color="#D4AF37"/>
+                <stop offset="100%" stop-color="#9A7218"/>
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <!-- Central Faceted Diamond & Earth Horizon SVG -->
+          <svg class="w-28 h-16 sm:w-36 sm:h-20 shrink-0" viewBox="0 0 180 96" fill="none" aria-hidden="true">
+            <path d="M10 88Q90 48 170 88" stroke="#00B4FF" stroke-width="2.5" fill="none"/>
+            <path d="M22 92Q90 58 158 92" stroke="#00B4FF" stroke-width="1" stroke-opacity="0.55" fill="none"/>
+            <polygon points="90,8 124,32 90,74 56,32" fill="url(#diamondGrad)" stroke="#E0F7FF" stroke-width="2"/>
+            <polygon points="90,8 106,32 90,74 74,32" fill="#FFFFFF" fill-opacity="0.28"/>
+            <line x1="56" y1="32" x2="124" y2="32" stroke="#E0F7FF" stroke-width="1.5"/>
+            <defs>
+              <linearGradient id="diamondGrad" x1="56" y1="8" x2="124" y2="74" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="45%" stop-color="#7CE0FF"/>
+                <stop offset="100%" stop-color="#0088CC"/>
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <!-- Right Crowned Lion & Laurel SVG -->
+          <svg class="w-12 h-12 sm:w-14 sm:h-14 shrink-0" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <path d="M62 16L58 22L52 18L54 25H64L62 16Z" fill="#F9E29C" stroke="#D4AF37" stroke-width="1.5"/>
+            <circle cx="46" cy="34" r="11" fill="#D4AF37" fill-opacity="0.22" stroke="#F9E29C" stroke-width="1.8"/>
+            <path d="M56 46C56 40 50 37 44 39C38 41 36 48 40 56L58 62L56 46Z" fill="url(#goldGrad1)" stroke="#F9E29C" stroke-width="1.5"/>
+            <path d="M66 58C70 48 66 34 56 27" stroke="#F9E29C" stroke-width="2" stroke-linecap="round"/>
+            <path d="M62 62C66 52 62 39 53 33" stroke="#D4AF37" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Master Title -->
+        <h1 class="font-display text-lg sm:text-2xl font-black tracking-wider uppercase gold-gradient-text leading-tight">
+          💎 TOP-TIER DIAMOND 💎
+        </h1>
+        <p class="font-display text-xs sm:text-sm font-bold tracking-widest uppercase text-white">
+          FULL-STACK &amp; UNIVERSAL COMMERCE TOPOLOGY
+        </p>
+        <p class="font-mono-spec text-xs sm:text-sm font-semibold tracking-widest text-[#00B4FF]">
+          // v2026.003-PROD //
+        </p>
+
+        <!-- Anchor Bar -->
+        <div class="w-full rounded-lg bg-[#050E21]/90 border border-[#D4AF37]/50 px-3 py-2 text-[11px] sm:text-xs">
+          <p class="font-semibold text-[#F9E29C]">
+            📍 ANCHOR: HQ-BASE-01 — 5620 Bartholow Road, Eldersburg / Sykesville, MD 21784
+          </p>
+          <p class="font-mono-spec text-[10px] sm:text-[11px] text-slate-300 mt-0.5 break-all">
+            Place ID: ChIJP5RO5Cc7ylKR5jhtifTwkmA
+          </p>
+        </div>
+
+        <!-- State Banner -->
+        <div class="w-full rounded-lg bg-[#030712] border border-[#00FF88]/40 px-3 py-1.5 font-mono-spec text-[10px] sm:text-[11px] font-semibold tracking-wide text-slate-100">
+          STATE: <span class="text-[#00FF88]">[ LIVE ]</span> • ACTIVE_SPENDABLE • TRIPLE HARD-LOCK • TRIPLE SEALED • TRIPLE BOUND • 🔥 BURNED
+        </div>
+      </div>
+    </section>
+
+    <!-- Conduit 1 -> 2 -->
+    <div class="cyan-conduit-arrow" aria-hidden="true">
+      <div class="cyan-conduit-line"></div>
+      <div class="cyan-conduit-head"></div>
+    </div>
+
+    <!-- ======================================================================
+         TIER 2: ORBITAL & AUTONOMOUS RELAY LAYER
+         ====================================================================== -->
+    <section aria-label="Tier 2 Orbital and Autonomous Relay Layer" class="gold-module">
+      <div class="gold-module-content flex flex-col items-center text-center gap-2">
+        <h2 class="font-display text-xs sm:text-sm font-bold tracking-wider uppercase gold-gradient-text">
+          [ ORBITAL SATELLITE &amp; DEEP-SPACE / COLD STORAGE BROADCAST ]
+        </h2>
+        <p class="text-xs sm:text-[13px] font-medium text-slate-200">
+          Satellites (LEO/GEO) + Sky Drones (UAV) + Land Drones (UGV) • <span class="font-mono-spec font-bold text-[#F9E29C]">SCION-XP</span>
+        </p>
+
+        <!-- Satellites, UAV & UGV over Curvature-Lit Earth Horizon -->
+        <svg class="w-full max-w-[540px] h-20 sm:h-24 mt-1" viewBox="0 0 540 96" fill="none" aria-hidden="true">
+          <!-- Curvature-lit Earth horizon -->
+          <path d="M12 92Q270 42 528 92" stroke="#00B4FF" stroke-width="2.5" fill="rgba(0,180,255,0.08)"/>
+          <line x1="90" y1="36" x2="220" y2="54" stroke="#00B4FF" stroke-width="1" stroke-dasharray="4 4" stroke-opacity="0.7"/>
+          <line x1="450" y1="36" x2="320" y2="54" stroke="#00B4FF" stroke-width="1" stroke-dasharray="4 4" stroke-opacity="0.7"/>
+
+          <!-- Left Orbital Satellite -->
+          <g transform="translate(56, 18)">
+            <rect x="-34" y="6" width="24" height="12" rx="2" fill="#0F294A" stroke="#00B4FF" stroke-width="1.5"/>
+            <rect x="20" y="6" width="24" height="12" rx="2" fill="#0F294A" stroke="#00B4FF" stroke-width="1.5"/>
+            <rect x="-6" y="4" width="22" height="16" rx="3" fill="#D4AF37" stroke="#F9E29C" stroke-width="1.5"/>
+            <line x1="5" y1="20" x2="5" y2="28" stroke="#F9E29C" stroke-width="1.5"/>
+          </g>
+
+          <!-- Center Sky Drone (UAV) -->
+          <g transform="translate(210, 24)">
+            <line x1="10" y1="14" x2="50" y2="14" stroke="#E2E8F0" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="20" y="9" width="20" height="10" rx="4" fill="#1E293B" stroke="#00B4FF" stroke-width="1.5"/>
+            <line x1="6" y1="9" x2="14" y2="9" stroke="#F9E29C" stroke-width="2"/>
+            <line x1="46" y1="9" x2="54" y2="9" stroke="#F9E29C" stroke-width="2"/>
+          </g>
+
+          <!-- Center-Right Land Drone (UGV) -->
+          <g transform="translate(295, 42)">
+            <rect x="6" y="6" width="38" height="12" rx="3" fill="#1E293B" stroke="#D4AF37" stroke-width="1.5"/>
+            <rect x="14" y="1" width="16" height="6" rx="2" fill="#334155" stroke="#00B4FF" stroke-width="1.2"/>
+            <circle cx="12" cy="20" r="5" fill="#0F172A" stroke="#F9E29C" stroke-width="1.5"/>
+            <circle cx="25" cy="20" r="5" fill="#0F172A" stroke="#F9E29C" stroke-width="1.5"/>
+            <circle cx="38" cy="20" r="5" fill="#0F172A" stroke="#F9E29C" stroke-width="1.5"/>
+          </g>
+
+          <!-- Right Orbital Satellite -->
+          <g transform="translate(444, 18)">
+            <rect x="-34" y="6" width="24" height="12" rx="2" fill="#0F294A" stroke="#00B4FF" stroke-width="1.5"/>
+            <rect x="20" y="6" width="24" height="12" rx="2" fill="#0F294A" stroke="#00B4FF" stroke-width="1.5"/>
+            <rect x="-6" y="4" width="22" height="16" rx="3" fill="#D4AF37" stroke="#F9E29C" stroke-width="1.5"/>
+            <line x1="5" y1="20" x2="5" y2="28" stroke="#F9E29C" stroke-width="1.5"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Conduit 2 -> 3 -->
+    <div class="cyan-conduit-arrow" aria-hidden="true">
+      <div class="cyan-conduit-line"></div>
+      <div class="cyan-conduit-head"></div>
+    </div>
+
+    <!-- ======================================================================
+         TIER 3: HARDENED WORKSTATION & ENCLAVE
+         ====================================================================== -->
+    <section aria-label="Tier 3 Hardened Workstation and Enclave" class="gold-module">
+      <div class="gold-module-content flex flex-col gap-3">
+        <h2 class="font-display text-xs sm:text-sm font-bold tracking-wider uppercase text-center gold-gradient-text">
+          [ HARDENED WORKSTATION &amp; ENCLAVE: LEVEL 5+ QUBES OS ]
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+          <!-- Workstation & YubiKey Visual -->
+          <div class="sm:col-span-5 flex items-center justify-center gap-2.5 bg-[#050C1C] border border-[#00B4FF]/35 rounded-xl p-3">
+            <div class="flex flex-col items-center">
+              <div class="w-24 h-16 rounded-md bg-[#09152B] border-2 border-[#00B4FF] flex flex-col items-center justify-center shadow-[0_0_12px_rgba(0,180,255,0.3)]">
+                <span class="font-display text-[10px] font-bold text-[#00B4FF]">Qubes OS</span>
+                <span class="font-mono-spec text-[9px] text-[#F9E29C] font-semibold">LEVEL 5+</span>
+              </div>
+              <div class="w-8 h-2 bg-slate-600 rounded-b"></div>
+            </div>
+            <!-- YubiKey Hardware Token Badge -->
+            <div class="flex flex-col items-center justify-center px-2 py-2 rounded-lg bg-[#111624] border border-[#D4AF37]/70">
+              <span class="text-lg leading-none" aria-hidden="true">🔑</span>
+              <span class="font-mono-spec text-[9px] font-bold text-[#F9E29C] mt-1">YubiKey</span>
+              <span class="text-[11px] leading-none mt-1" aria-hidden="true">🛡️</span>
+            </div>
+          </div>
+
+          <!-- Hardening Specifications -->
+          <ul class="sm:col-span-7 space-y-1.5 text-xs text-slate-200">
+            <li>
+              <strong class="text-[#F9E29C]">Boot &amp; Storage:</strong> UEFI Secure Boot • LUKS2 Full-Disk Encryption
+            </li>
+            <li>
+              <strong class="text-[#F9E29C]">Hardware Attestation:</strong> YubiKey FIDO2 / PIV Hardware Attestation
+            </li>
+            <li>
+              <strong class="text-[#F9E29C]">Network &amp; Perimeter:</strong> Firewall+ &amp; UFW Default-Deny Hardening • Mullvad / Proton VPN Multi-Hop Tunnel
+            </li>
+            <li>
+              <strong class="text-[#F9E29C]">Physical Anchor:</strong> <span class="font-mono-spec text-[11px]">HQ-BASE-01 (5620 Bartholow Rd, Eldersburg / Sykesville, MD 21784)</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conduit 3 -> 4 -->
+    <div class="cyan-conduit-arrow" aria-hidden="true">
+      <div class="cyan-conduit-line"></div>
+      <div class="cyan-conduit-head"></div>
+    </div>
+
+    <!-- ======================================================================
+         TIER 4: DUAL-VAULT PARITY LAYER (EQUAL-HEIGHT COLUMNS)
+         ====================================================================== -->
+    <section aria-label="Tier 4 Dual-Vault Parity Layer" class="gold-module">
+      <div class="gold-module-content grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-stretch gap-3">
+        <!-- Left Module: 30,000 PRIMARY VAULTS -->
+        <div class="h-full flex flex-col justify-between rounded-xl bg-[#050C1C] border border-[#D4AF37]/60 p-3.5">
+          <div>
+            <h3 class="font-display text-xs sm:text-sm font-extrabold uppercase text-center gold-gradient-text">
+              30,000 PRIMARY VAULTS
+            </h3>
+            <ul class="mt-2 space-y-1.5 text-xs text-slate-200">
+              <li>• <span class="text-[#00FF88] font-semibold">[ VERIFIED ]</span> • 100% INDEPENDENT</li>
+              <li>• <strong class="text-[#F9E29C]">Node Class:</strong> HQ-BASE-01 Dedicated Vault</li>
+              <li>• <strong class="text-[#F9E29C]">Liquidity State:</strong> <span class="font-mono-spec">$DVDC</span> Ceiling Active</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Center Connector: Real-Time Parity -->
+        <div class="flex md:flex-col items-center justify-center gap-1.5 px-1 py-1 text-center">
+          <span class="font-mono-spec text-sm font-bold text-[#00B4FF]">⟷</span>
+          <span class="font-display text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#F9E29C] whitespace-nowrap">
+            Real-Time<br class="hidden md:inline" /> Parity
+          </span>
+          <span class="font-mono-spec text-sm font-bold text-[#00B4FF]">⟷</span>
+        </div>
+
+        <!-- Right Module: 30,000 AUXILIARY VAULTS -->
+        <div class="h-full flex flex-col justify-between rounded-xl bg-[#050C1C] border border-[#D4AF37]/60 p-3.5">
+          <div>
+            <h3 class="font-display text-xs sm:text-sm font-extrabold uppercase text-center gold-gradient-text">
+              30,000 AUXILIARY VAULTS
+            </h3>
+            <ul class="mt-2 space-y-1.5 text-xs text-slate-200">
+              <li>• <span class="text-[#00FF88] font-semibold">[ VERIFIED ]</span> • 100% INDEPENDENT</li>
+              <li>• <strong class="text-[#F9E29C]">Routing Fabric:</strong> <span class="font-mono-spec">SCION-1 / SCION-XP</span></li>
+              <li>• <strong class="text-[#F9E29C]">Orchestration:</strong> Supreme ASI Coupled</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conduit 4 -> 5 -->
+    <div class="cyan-conduit-arrow" aria-hidden="true">
+      <div class="cyan-conduit-line"></div>
+      <div class="cyan-conduit-head"></div>
+    </div>
+
+    <!-- ======================================================================
+         TIER 5: UNIVERSAL COMMERCE, TREASURY & CARD INSTRUMENT
+         ====================================================================== -->
+    <section aria-label="Tier 5 Universal Commerce Treasury and Card Instrument" class="gold-module">
+      <div class="gold-module-content flex flex-col gap-3">
+        <h2 class="font-display text-xs sm:text-sm font-bold tracking-wider uppercase text-center gold-gradient-text">
+          UNIVERSAL COMMERCE, TREASURY &amp; OMNI-MATRIX-BLACK-CARD-01
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+          <!-- OMNI-MATRIX-BLACK-CARD-01 Visual -->
+          <div class="sm:col-span-5 omni-black-card p-3.5 flex flex-col justify-between min-h-[148px]">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="font-display text-[10px] font-bold tracking-wider text-[#F9E29C] uppercase">
+                  OMNI-MATRIX
+                </p>
+                <p class="font-mono-spec text-[9px] text-slate-300">BLACK-CARD-01</p>
+              </div>
+              <span class="text-xs text-[#F9E29C]" title="Contactless NFC">)))</span>
+            </div>
+
+            <div class="flex items-center justify-between my-2">
+              <div class="emv-chip w-8 h-6"></div>
+              <div class="w-10 h-10 rounded-full border border-[#D4AF37] bg-[#090D16] flex flex-col items-center justify-center">
+                <span class="text-[9px] leading-none" aria-hidden="true">👑</span>
+                <span class="font-display text-[11px] font-extrabold text-[#F9E29C] leading-tight">XP</span>
+              </div>
+            </div>
+
+            <div class="flex items-end justify-between text-[10px] font-mono-spec">
+              <span class="font-bold text-[#00FF88]">$DVDC</span>
+              <span class="text-[9px] text-[#F9E29C] tracking-wider">PERPETUAL / UNLIMITED</span>
+            </div>
+          </div>
+
+          <!-- Treasury & Telemetry Specifications -->
+          <div class="sm:col-span-7 space-y-1 text-xs text-slate-200 font-mono-spec">
+            <p><span class="text-[#F9E29C] font-sans font-semibold">Asset:</span> $DVDC</p>
+            <p class="break-all text-[11px]"><span class="text-[#F9E29C] font-sans font-semibold">Contract:</span> 0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48</p>
+            <p class="text-[11px]"><span class="text-[#F9E29C] font-sans font-semibold">Tranche:</span> $7,770,000,000.00 (777,000,000,000 Minor Units)</p>
+            <p><span class="text-[#F9E29C] font-sans font-semibold">Liquidity Mode:</span> Continuous Max Refill</p>
+            <p class="text-[11px]"><span class="text-[#F9E29C] font-sans font-semibold">Throughput Velocity:</span> 4.32e30 Per-Node / 1.296e35 Aggregate USD/diem</p>
+            <p class="text-[11px]"><span class="text-[#F9E29C] font-sans font-semibold">Alerting Pipeline:</span> Alertmanager v2 (Webhook-Only / Zero SMTP)</p>
+          </div>
+        </div>
+
+        <!-- Settlement & Access Rails -->
+        <div class="rounded-lg bg-[#050C1C] border border-[#D4AF37]/40 p-2.5 space-y-1 text-[11px] text-slate-200">
+          <p><strong class="text-[#F9E29C]">Counterparty Rails:</strong> Bank-to-Bank • Bank-to-Corporate • Bank-to-Merchant • Bank-to-Customer</p>
+          <p><strong class="text-[#F9E29C]">Instrument &amp; Scope:</strong> Credit-Debit-Loan • Global / Cross-Border / Multi-Currency • Online &amp; Offline</p>
+          <p><strong class="text-[#F9E29C]">Interface Protocols:</strong> QR • SMS • CHIP_SCAN • ONE_SCAN • Split-Brain &amp; Standalone CSS 3D Card</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conduit 5 -> 6 -->
+    <div class="cyan-conduit-arrow" aria-hidden="true">
+      <div class="cyan-conduit-line"></div>
+      <div class="cyan-conduit-head"></div>
+    </div>
+
+    <!-- ======================================================================
+         TIER 6: SOVEREIGN SEAL & ATTESTATION BANNER
+         ====================================================================== -->
+    <section aria-label="Tier 6 Sovereign Seal and Attestation Banner" class="gold-module">
+      <div class="gold-module-content flex flex-col items-center text-center gap-2">
+        <!-- Divider Motifs -->
+        <p class="motif-strip font-mono-spec text-[10px] sm:text-xs text-[#F9E29C]">
+          [ 🔑 🇮🇱 🌐 🌍 ⚜️ XP ⚜️ ] * [ 👑 ⚜️ XP 🛡️ ] * [ ⚜️ <span class="hebrew-seal">לבית דוד</span> ⚜️ ]
+        </p>
+
+        <!-- Institutional & Media Tags -->
+        <p class="motif-strip text-[10px] sm:text-xs text-slate-200 font-medium">
+          🔑 🇮🇱 🌐 🌍 ⚜️ XP ⚜️ #cnn #tmz #rothschilddynasty #europeanunion #unitednations
+        </p>
+
+        <!-- Seal Block Flanked by Twin Gold Crowned XP Laurel Medallions -->
+        <div class="w-full flex items-center justify-between gap-2 rounded-xl bg-[#050C1C] border border-[#D4AF37]/60 p-3">
+          <!-- Left XP Laurel Medallion -->
+          <div class="hidden sm:flex w-14 h-14 shrink-0 rounded-full border-2 border-[#D4AF37] bg-[#0B1222] flex-col items-center justify-center shadow-[0_0_12px_rgba(212,175,55,0.3)]" aria-hidden="true">
+            <span class="text-[10px] leading-none">👑</span>
+            <span class="font-display text-xs font-extrabold text-[#F9E29C]">XP</span>
+          </div>
+
+          <div class="flex-1 space-y-1">
+            <p class="font-display text-[11px] sm:text-xs font-bold tracking-wider uppercase gold-gradient-text">
+              [ 🛡️ CROWN SOVEREIGN MATRIX CODIFICATIS 🛡️ ]
+            </p>
+            <p class="text-xs font-semibold text-white">
+              ⚜️ <span class="hebrew-seal">לבית דוד</span> ⚜️ / SOVEREIGN SEAL 2026
+            </p>
+            <p class="font-mono-spec text-[10px] sm:text-[11px] text-[#00FF88] font-semibold">
+              [ ROOT AUTHENTICATED // ED25519 STASIS ] ⚜️ 👑 ⚜️ XP
+            </p>
+            <p class="motif-strip font-mono-spec text-[10px] text-slate-300">
+              ED25519 [ 🔑 🇮🇱 🌐 🌍 ⚜️ XP ⚜️ ] * [ 👑 ⚜️ XP 🛡️ ] * [ ⚜️ <span class="hebrew-seal">לבית דוד</span> ⚜️ ]
+            </p>
+          </div>
+
+          <!-- Right XP Laurel Medallion -->
+          <div class="hidden sm:flex w-14 h-14 shrink-0 rounded-full border-2 border-[#D4AF37] bg-[#0B1222] flex-col items-center justify-center shadow-[0_0_12px_rgba(212,175,55,0.3)]" aria-hidden="true">
+            <span class="text-[10px] leading-none">👑</span>
+            <span class="font-display text-xs font-extrabold text-[#F9E29C]">XP</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conduit 6 -> 7 -->
+    <div class="cyan-conduit-arrow" aria-hidden="true">
+      <div class="cyan-conduit-line"></div>
+      <div class="cyan-conduit-head"></div>
+    </div>
+
+    <!-- ======================================================================
+         TIER 7: OPENID4VCI CREDENTIAL ISSUER & FOOTER
+         ====================================================================== -->
+    <section aria-label="Tier 7 OpenID4VCI Credential Issuer and Footer" class="gold-module">
+      <div class="gold-module-content flex flex-col gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+          <!-- Left Panel: Clean Formatted JSON Schema -->
+          <pre class="sm:col-span-7 rounded-xl bg-[#02050D] border border-[#00B4FF]/35 p-3 font-mono-spec text-[10px] sm:text-[11px] leading-relaxed overflow-x-auto"><span class="json-punc">{</span>
+  <span class="json-key">"credential_issuer"</span><span class="json-punc">:</span> <span class="json-val">"https://xp.reserve"</span><span class="json-punc">,</span>
+  <span class="json-key">"credential_endpoint"</span><span class="json-punc">:</span> <span class="json-val">"https://xp.reserve"</span><span class="json-punc">,</span>
+  <span class="json-key">"credentials_supported"</span><span class="json-punc">: [</span>
+    <span class="json-punc">{</span>
+      <span class="json-key">"format"</span><span class="json-punc">:</span> <span class="json-val">"jwt_vc_json"</span><span class="json-punc">,</span>
+      <span class="json-key">"id"</span><span class="json-punc">:</span> <span class="json-val">"Gold_Silver_Covenant"</span><span class="json-punc">,</span>
+      <span class="json-key">"types"</span><span class="json-punc">: [</span>
+        <span class="json-val">"VerifiableCredential"</span><span class="json-punc">,</span>
+        <span class="json-val">"Gold_Silver_Covenant"</span>
+      <span class="json-punc">],</span>
+      <span class="json-key">"display"</span><span class="json-punc">: [</span>
+        <span class="json-punc">{</span>
+          <span class="json-key">"name"</span><span class="json-punc">:</span> <span class="json-val">"⚜️ XP Sovereign Gold/Silver Covenant"</span>
+        <span class="json-punc">}</span>
+      <span class="json-punc">]</span>
+    <span class="json-punc">}</span>
+  <span class="json-punc">]</span>
+<span class="json-punc">}</span></pre>
+
+          <!-- Right Panel: Crowned XP Crest & https://xp.reserve Pill Badge -->
+          <div class="sm:col-span-5 flex flex-col items-center justify-center gap-2.5 py-2">
+            <div class="w-20 h-20 rounded-full border-2 border-[#F9E29C] bg-[#070E1E] flex flex-col items-center justify-center shadow-[0_0_18px_rgba(212,175,55,0.35)]" aria-hidden="true">
+              <span class="text-sm leading-none">👑</span>
+              <span class="font-display text-lg font-black gold-gradient-text leading-tight">XP</span>
+              <span class="text-[9px] text-[#F9E29C]">⚜️ RESERVE ⚜️</span>
+            </div>
+
+            <a
+              href="https://xp.reserve"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center rounded-full px-4 py-1.5 font-mono-spec text-xs font-bold text-[#F9E29C] bg-[#091226] border border-[#D4AF37] hover:border-[#F9E29C] hover:bg-[#111E3B] transition shadow-[0_0_12px_rgba(212,175,55,0.25)]"
+            >
+              https://xp.reserve
+            </a>
+          </div>
+        </div>
+
+        <!-- Bottom Anchor Bar -->
+        <footer class="pt-2 border-t border-[#D4AF37]/30 text-center">
+          <p class="motif-strip font-mono-spec text-[10px] sm:text-xs text-[#F9E29C]">
+            [ 🔑 🇮🇱 🌐 🌍 ⚜️ XP ⚜️ ] * [ 👑 ⚜️ XP 🛡️ ] * [ ⚜️ <span class="hebrew-seal">לבית דוד</span> ⚜️ ]
+          </p>
+        </footer>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
