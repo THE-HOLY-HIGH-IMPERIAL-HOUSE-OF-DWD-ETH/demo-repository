@@ -45,7 +45,7 @@ universal_commerce_and_settlement:
     symbol: "$DVDC"
     contract: "0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48"
     base_tranche_usd: 7770000000.00
-    minor_units: 777000000000
+    minor_units: 777000000
     replenishment: "CONTINUOUS_MAXIMUM_REFILL"
     velocity_per_node_usd_per_diem: "4.32e30"
     velocity_aggregate_usd_per_diem: "1.296e35"
