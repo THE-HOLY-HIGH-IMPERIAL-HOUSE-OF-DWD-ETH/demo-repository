@@ -1,0 +1,30 @@
+release: v2026.003-PROD
+anchor:
+  id: HQ-BASE-01
+  place_id: ChIJP5RO5Cc7yIkR5jhtifTwkmA
+state:
+  live: true
+  active_spendable: true
+  triple_hard_lock: true
+  triple_sealed: true
+  triple_bound: true
+  burned: true
+
+vaults:
+  primary_count: 30000
+  auxiliary_count: 30000
+  total_count: 60000
+  parity_mode: REAL_TIME_PARITY
+  fabric: SCION-1 / SCION-XP
+
+treasury:
+  asset: $DVDC
+  contract_address: "0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48"
+  tranche_major_usd: "7770000000.00"
+  tranche_minor_units: "777000000000"
+  refill_mode: CONTINUOUS_MAX_REFILL
+  velocity_per_node_usd_diem: "4.32e30"
+  velocity_aggregate_usd_diem: "1.296e35"
+  worm_ledger:
+    engine: postgresql_17
+    append_only_triggers: true
