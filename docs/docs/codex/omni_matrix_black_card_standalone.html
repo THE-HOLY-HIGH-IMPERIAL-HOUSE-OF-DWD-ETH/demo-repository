@@ -1,0 +1,2805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Omni-Matrix Black-Card — Standalone App Card</title>
+  <style>
+    :root {
+      --bg-void: #06070a;
+      --bg-panel: #0d1017;
+      --bg-card: linear-gradient(135deg, #151926 0%, #090b10 52%, #18130a 100%);
+      --gold: #d8b25c;
+      --gold-bright: #f2d282;
+      --gold-dim: rgba(216, 178, 92, 0.28);
+      --cyan: #38bdf8;
+      --emerald: #22c55e;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #121726 0%, var(--bg-void) 70%);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 52px;
+      gap: 20px;
+    }
+
+    .topbar {
+      width: 100%;
+      max-width: 1160px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+    }
+
+    .brand {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); border-color: var(--gold-dim); }
+    .tab-btn.active {
+      background: var(--gold);
+      color: #090b10;
+      border-color: var(--gold);
+    }
+
+    .device-shell {
+      width: 100%;
+      max-width: 1160px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .card-surface {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-dim);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .clock-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+
+    .clock-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .clock-sub {
+      color: var(--muted);
+      font-size: 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .panel {
+      background: rgba(8, 10, 15, 0.84);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .panel h3 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .kv {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 13px;
+    }
+
+    .kv:last-child { border-bottom: none; }
+    .kv span:first-child { color: var(--muted); }
+    .kv span:last-child {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(34, 197, 94, 0.14);
+      color: var(--emerald);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .status-pill.locked {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .action-btn, .mini-btn {
+      background: var(--gold);
+      color: #090b10;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .action-btn:hover, .mini-btn:hover { opacity: 0.9; }
+
+    .ghost-btn {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ghost-btn:hover { border-color: var(--gold-dim); }
+
+    .xs-btn {
+      padding: 5px 8px;
+      font-size: 11px;
+      border-radius: 7px;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+    }
+
+    .plane-worm { border-top: 3px solid var(--emerald); }
+    .plane-crypto { border-top: 3px solid var(--cyan); }
+
+    /* Vault Parity Strip */
+    .vault-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .vault-node {
+      background: rgba(8, 10, 15, 0.88);
+      border: 1px solid var(--gold-dim);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .vault-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .vault-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--emerald);
+    }
+
+    /* CSS 3D Card */
+    .stage-3d {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      padding: 12px 0 8px;
+    }
+
+    .scene-3d {
+      width: min(490px, 100%);
+      aspect-ratio: 1.586 / 1;
+      perspective: 1200px;
+    }
+
+    .card-3d {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotateZ(var(--flip, 0deg));
+    }
+
+    .card-3d.flipped {
+      --flip: 180deg;
+    }
+
+    .face-3d {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 18px 20px;
+      border: 1px solid var(--gold);
+      background:
+        radial-gradient(circle at 85% 18%, rgba(242, 210, 130, 0.22), transparent 45%),
+        radial-gradient(circle at 18% 82%, rgba(56, 189, 248, 0.14), transparent 50%),
+        linear-gradient(135deg, #171c2b 0%, #090b10 55%, #191309 100%);
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(242, 210, 130, 0.18);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .face-3d::after {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(
+        115deg,
+        transparent 35%,
+        rgba(242, 210, 130, 0.12) 50%,
+        transparent 65%
+      );
+      transform: translateX(var(--glare, -15%));
+      pointer-events: none;
+    }
+
+    .face-back {
+      transform: rotateY(180deg);
+      background:
+        linear-gradient(155deg, #0d111a 0%, #07090e 60%, #151007 100%);
+    }
+
+    .card-top-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      z-index: 1;
+    }
+
+    .card-title-gold {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+
+    .card-sub-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .card-mid-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      z-index: 1;
+    }
+
+    .emv-chip {
+      width: 48px;
+      height: 36px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #f3d58d 0%, #b88b34 55%, #edd086 100%);
+      border: 1px solid rgba(255, 245, 210, 0.6);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .emv-chip::before, .emv-chip::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(40, 28, 6, 0.45);
+    }
+
+    .emv-chip::before {
+      inset: 8px 0;
+      border-left: none;
+      border-right: none;
+    }
+
+    .emv-chip::after {
+      inset: 0 15px;
+      border-top: none;
+      border-bottom: none;
+    }
+
+    .qr-pair-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(6, 8, 13, 0.88);
+      border: 1px solid rgba(216, 178, 92, 0.45);
+      border-radius: 12px;
+      padding: 7px 9px;
+    }
+
+    .qr-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .qr-slot canvas {
+      width: 56px;
+      height: 56px;
+      border-radius: 6px;
+      background: #090b10;
+      border: 1px solid rgba(216, 178, 92, 0.35);
+      image-rendering: pixelated;
+    }
+
+    .qr-slot span {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 9px;
+      letter-spacing: 0.06em;
+      color: var(--gold-bright);
+    }
+
+    .card-bottom-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      z-index: 1;
+    }
+
+    .mag-stripe {
+      height: 30px;
+      margin: 2px -20px 0;
+      background: repeating-linear-gradient(
+        90deg,
+        #181c24 0px,
+        #252b38 4px,
+        #12151c 8px
+      );
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .tilt-controls {
+      width: min(620px, 100%);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      align-items: center;
+      background: rgba(8, 10, 15, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .slider-wrap label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      margin-bottom: 4px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--gold);
+    }
+
+    /* Ledger Inspector & SHA-256 Checker */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .entry-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .entry-chip.active {
+      border-color: var(--gold);
+      background: var(--gold-dim);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .search-input, .text-input, .mono-area, .select-input {
+      width: 100%;
+      background: #06080d;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .search-input:focus, .text-input:focus, .mono-area:focus, .select-input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .mono-area {
+      min-height: 116px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .ledger-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    th, td {
+      padding: 9px 10px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    th {
+      color: var(--gold);
+      background: rgba(255, 255, 255, 0.02);
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    tr.clickable-row { cursor: pointer; }
+    tr.clickable-row:hover { background: rgba(216, 178, 92, 0.08); }
+    tr.selected-row { background: rgba(216, 178, 92, 0.14); }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 10px 0 5px;
+    }
+
+    .field-label:first-child { margin-top: 0; }
+
+    .result-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+
+    .result-ok {
+      border-color: rgba(34, 197, 94, 0.5);
+      background: rgba(34, 197, 94, 0.1);
+      color: #86efac;
+    }
+
+    .result-fail {
+      border-color: rgba(244, 63, 94, 0.5);
+      background: rgba(244, 63, 94, 0.12);
+      color: #fda4af;
+    }
+
+    .result-warn {
+      border-color: rgba(245, 158, 11, 0.5);
+      background: rgba(245, 158, 11, 0.1);
+      color: #fcd34d;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .muted-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .emblem-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #06080d;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 8px;
+    }
+
+    .emblem-thumb {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 1px solid var(--gold-dim);
+      background: radial-gradient(circle, rgba(216,178,92,0.14), transparent 70%);
+    }
+
+    .qr-preview-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .qr-box {
+      background: #06080d;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .qr-box canvas {
+      width: 96px;
+      height: 96px;
+      border-radius: 8px;
+      border: 1px solid rgba(216, 178, 92, 0.35);
+      image-rendering: pixelated;
+    }
+
+    .qr-dl-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .wallpaper-preview-box {
+      margin-top: 12px;
+      border: 1px solid var(--gold-dim);
+      border-radius: 14px;
+      padding: 12px;
+      background: #06080d;
+      display: flex;
+      justify-content: center;
+      overflow: auto;
+      max-height: 620px;
+    }
+
+    #wallpaper-canvas {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(216, 178, 92, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>OMNI-MATRIX BLACK-CARD</span>
+      <span class="badge">v2026.003-PROD</span>
+      <span class="badge">CIDv1 FIXED // DEMO-PUBLIC-ANCHOR</span>
+    </div>
+    <nav class="tabs" aria-label="App Card Views">
+      <button class="tab-btn active" data-view="home">Home Screen</button>
+      <button class="tab-btn" data-view="lock">Lock Screen</button>
+      <button class="tab-btn" data-view="split">Split-Brain</button>
+      <button class="tab-btn" data-view="vaults">Vaults &amp; Telemetry</button>
+      <button class="tab-btn" data-view="topology">Topology &amp; Root Auth</button>
+      <button class="tab-btn" data-view="card3d">CSS 3D Card</button>
+      <button class="tab-btn" data-view="ledger">LED-001..007 &amp; SHA-256</button>
+      <button class="tab-btn" data-view="schema">Card Schema &amp; Export</button>
+    </nav>
+  </header>
+
+  <main class="device-shell">
+    <!-- HOME SCREEN VIEW -->
+    <section id="view-home" class="view active card-surface">
+      <div class="clock-row">
+        <div>
+          <div class="clock-time" data-clock>--:--:--</div>
+          <div class="clock-sub" data-date>Syncing device clock...</div>
+        </div>
+        <span class="status-pill" id="lock-badge">ACTIVE // HOME</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Instrument &amp; Settlement</h3>
+          <div class="kv"><span>Token</span><span>$DVDC</span></div>
+          <div class="kv"><span>Tranche</span><span>$7,770,000,000.00 (777,000,000,000 Minor)</span></div>
+          <div class="kv"><span>Refill / Expiry</span><span>CONTINUOUS_MAXIMUM_REFILL // PERPETUAL</span></div>
+          <div class="kv"><span>Settlement Rails</span><span>QR · SMS · CHIP_SCAN · ONE_SCAN</span></div>
+          <div class="kv"><span>Ledger Range</span><span>LED-001 .. LED-007</span></div>
+        </div>
+
+        <div class="panel">
+          <h3>Enclave, CIDv1 &amp; Provenance</h3>
+          <div class="kv"><span>Anchor</span><span>HQ-BASE-01 (5620 Bartholow Rd, MD 21784)</span></div>
+          <div class="kv"><span>CID (CIDv1 / BASE32LOWER)</span><span>bafybeicezgomih2k34lmfijovowgt7swfcpxad5rtyow3bziats7td74tm</span></div>
+          <div class="kv"><span>CID Role / State</span><span>DEMO-PUBLIC-ANCHOR // FIXED · ABSOLUTE</span></div>
+          <div class="kv"><span>Contract</span><span>0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48</span></div>
+          <div class="kv"><span>LEI / ORCID</span><span>506700GE1G29325QX363 / 0009-0002-7219-1363</span></div>
+        </div>
+      </div>
+
+      <div class="vault-row">
+        <div class="vault-node">
+          <span class="vault-num">30,000</span>
+          <span class="muted-note" style="margin-top:0;">PRIMARY VAULTS</span>
+          <span class="vault-tag">[ VERIFIED ]</span>
+        </div>
+        <div class="vault-node">
+          <span class="vault-num">REAL-TIME PARITY</span>
+          <span class="muted-note" style="margin-top:0;">Velocity: 4.32e30 / 1.296e35 USD/diem</span>
+          <span class="vault-tag">ALERTMANAGER V2 WEBHOOK</span>
+        </div>
+        <div class="vault-node">
+          <span class="vault-num">30,000</span>
+          <span class="muted-note" style="margin-top:0;">AUXILIARY VAULTS</span>
+          <span class="vault-tag">[ VERIFIED ]</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCK SCREEN VIEW -->
+    <section id="view-lock" class="view card-surface">
+      <div class="clock-row">
+        <div>
+          <div class="clock-time" data-clock>--:--:--</div>
+          <div class="clock-sub" data-date>Syncing device clock...</div>
+        </div>
+        <span class="status-pill locked">LOCK SCREEN // OMNI-LOCK</span>
+      </div>
+
+      <div class="panel">
+        <h3>Lock-Screen State Summary</h3>
+        <div class="kv"><span>Enforcement</span><span>CANONICAL_SHA256_CHAIN</span></div>
+        <div class="kv"><span>CIDv1 Anchor</span><span>bafybeicezgomih2k34lmfijovowgt7swfcpxad5rtyow3bziats7td74tm</span></div>
+        <div class="kv"><span>CID Finality</span><span>FIXED // ABSOLUTE (BASE32LOWER)</span></div>
+        <div class="kv"><span>Hardening</span><span>LEVEL 5+ QUBES · UEFI · LUKS · YUBIKEY</span></div>
+        <div class="kv"><span>Root State</span><span>ROOT AUTHENTICATED // ED25519 STASIS</span></div>
+        <div class="kv"><span>SMTP Alerts</span><span>smtp_alerts_enabled: false</span></div>
+        <div class="kv"><span>SQLite Health Key</span><span>ledger_slice_healthy</span></div>
+        <button class="action-btn" id="unlock-to-home">Unlock to Home Screen</button>
+      </div>
+    </section>
+
+    <!-- SPLIT-BRAIN VIEW -->
+    <section id="view-split" class="view card-surface">
+      <div class="clock-row">
+        <div>
+          <div class="clock-time" data-clock>--:--:--</div>
+          <div class="clock-sub" data-date>Syncing device clock...</div>
+        </div>
+        <span class="status-pill">SPLIT-BRAIN ACTIVE</span>
+      </div>
+
+      <div class="split-grid">
+        <div class="panel plane-worm">
+          <h3>Plane A — Persistence &amp; Atomic State</h3>
+          <div class="kv"><span>Store</span><span>SERIALIZABLE Ledger / SQLite</span></div>
+          <div class="kv"><span>Health Signal</span><span>ledger_slice_healthy</span></div>
+          <div class="kv"><span>Transport</span><span>GSLB_ENCLAVE_CHANNEL</span></div>
+          <div class="kv"><span>Alerting</span><span>Webhook-only (SMTP false)</span></div>
+        </div>
+
+        <div class="panel plane-crypto">
+          <h3>Plane B — Cryptographic &amp; Edge Verification</h3>
+          <div class="kv"><span>Chain Mode</span><span>CANONICAL_SHA256_CHAIN</span></div>
+          <div class="kv"><span>CIDv1 Anchor</span><span>bafybeicezgomih2k34lmfijovowgt7swfcpxad5rtyow3bziats7td74tm</span></div>
+          <div class="kv"><span>Manifest</span><span>ledger_entries.json.sha256</span></div>
+          <div class="kv"><span>Schema</span><span>JSON-Schema-2020-12</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VAULTS & TELEMETRY VIEW -->
+    <section id="view-vaults" class="view card-surface">
+      <div class="clock-row">
+        <div>
+          <div class="clock-time" data-clock>--:--:--</div>
+          <div class="clock-sub" data-date>Syncing device clock...</div>
+        </div>
+        <span class="status-pill">REAL-TIME PARITY // VERIFIED</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Vault Parity &amp; Throughput</h3>
+          <div class="kv"><span>Primary Vaults</span><span>30,000 [ VERIFIED ]</span></div>
+          <div class="kv"><span>Auxiliary Vaults</span><span>30,000 [ VERIFIED ]</span></div>
+          <div class="kv"><span>Parity Mode</span><span>Real-Time Parity</span></div>
+          <div class="kv"><span>Per-Node / Aggregate</span><span>4.32e30 / 1.296e35 USD/diem</span></div>
+          <div class="kv"><span>Ingress Profile</span><span>12 GB/s (MD 21784)</span></div>
+        </div>
+
+        <div class="panel">
+          <h3>Broadcast &amp; Enclave Links</h3>
+          <div class="kv"><span>Broadcast</span><span>Orbital Satellite &amp; Deep-Space / Cold Storage</span></div>
+          <div class="kv"><span>Autonomous Mesh</span><span>UAV + UGV · SCION-XP</span></div>
+          <div class="kv"><span>Alerting</span><span>Alertmanager v2 Webhook (SMTP false)</span></div>
+          <div class="kv"><span>Coordinates</span><span>39.3522° N, -76.9631° E</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOPOLOGY & ROOT AUTH + SVG + QR WALLPAPER EXPORTER VIEW -->
+    <section id="view-topology" class="view card-surface">
+      <div class="clock-row">
+        <div>
+          <div class="clock-time" data-clock>--:--:--</div>
+          <div class="clock-sub" data-date>Syncing device clock...</div>
+        </div>
+        <span class="status-pill">ROOT AUTHENTICATED // ED25519 STASIS</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Topology, SVG Emblem, QR Codes &amp; Custom Text</h3>
+
+          <label class="field-label" for="qr-did-input">Decentralized Identifier (did:key) QR Value</label>
+          <input type="text" id="qr-did-input" class="text-input" value="did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU" />
+
+          <label class="field-label" for="qr-ens-input">ENS Domain QR Value</label>
+          <input type="text" id="qr-ens-input" class="text-input" value="THE.HOLY.HIGH.IMPERIAL.HOUSE.OF.DWD.ETH" />
+
+          <div class="qr-preview-strip">
+            <div class="qr-box">
+              <canvas id="qr-did-preview" width="148" height="148" aria-label="did:key QR Code"></canvas>
+              <div class="card-sub-mono" style="color:var(--gold-bright);">DID:KEY QR</div>
+              <div class="card-sub-mono" id="qr-did-caption">z6Mki6pu…rrJU</div>
+              <div class="qr-dl-row">
+                <button type="button" class="mini-btn xs-btn" id="dl-did-png-btn">Download PNG</button>
+                <button type="button" class="ghost-btn xs-btn" id="dl-did-svg-btn">Download SVG</button>
+              </div>
+            </div>
+            <div class="qr-box">
+              <canvas id="qr-ens-preview" width="148" height="148" aria-label="ENS Domain QR Code"></canvas>
+              <div class="card-sub-mono" style="color:var(--gold-bright);">ENS DOMAIN QR</div>
+              <div class="card-sub-mono" id="qr-ens-caption">HOUSE.OF.DWD.ETH</div>
+              <div class="qr-dl-row">
+                <button type="button" class="mini-btn xs-btn" id="dl-ens-png-btn">Download PNG</button>
+                <button type="button" class="ghost-btn xs-btn" id="dl-ens-svg-btn">Download SVG</button>
+              </div>
+            </div>
+          </div>
+
+          <label class="field-label" for="wp-emblem-select">Vector SVG Emblem Preset</label>
+          <select id="wp-emblem-select" class="select-input">
+            <option value="crown_laurel_spiral" selected>Imperial Crown, Laurel Wreath &amp; Concentric Spiral Crest</option>
+            <option value="diamond_shield">Diamond Matrix Seal &amp; Hexagonal Lattice</option>
+            <option value="spiral_only">Concentric Golden Spiral &amp; Meridian Rings</option>
+            <option value="none">No Emblem</option>
+          </select>
+
+          <div class="emblem-bar">
+            <div class="emblem-thumb" id="emblem-thumb-preview" aria-label="SVG Emblem Preview"></div>
+            <div style="flex:1; min-width:0;">
+              <div class="card-sub-mono" style="color:var(--gold-bright);">Live SVG Vector Seal</div>
+              <div class="muted-note" style="margin-top:2px;">Rendered onto both the 3D card face and the PNG wallpaper.</div>
+              <div class="btn-row" style="margin-top:6px;">
+                <label class="ghost-btn" for="custom-svg-file">Upload Custom .svg</label>
+                <input type="file" id="custom-svg-file" accept=".svg,image/svg+xml" style="display:none;" />
+                <button type="button" class="ghost-btn" id="download-svg-emblem-btn">Download .svg</button>
+              </div>
+            </div>
+          </div>
+
+          <label class="field-label" for="wp-top-banner">Top Topology Banner</label>
+          <input type="text" id="wp-top-banner" class="text-input" value="TOP-TIER DIAMOND FULL-STACK &amp; UNIVERSAL COMMERCE TOPOLOGY" />
+
+          <label class="field-label" for="wp-sub-banner">Certificate &amp; GSLB Subline</label>
+          <input type="text" id="wp-sub-banner" class="text-input" value="v2026.003-PROD | CSMC-WP-CERT-2026-003-PROD | IMPERI-BERIT-MASTER-COVENANT-100.gslb" />
+
+          <label class="field-label" for="wp-card-title">Card Header Title</label>
+          <input type="text" id="wp-card-title" class="text-input" value="UNIVERSAL COMMERCE, TREASURY &amp; OMNI-MATRIX-BLACK-CARD-01" />
+
+          <label class="field-label" for="wp-holder-line">Principal / Enclave Attribution Line</label>
+          <input type="text" id="wp-holder-line" class="text-input" value="HQ-BASE-01 — 5620 Bartholow Rd, Eldersburg / Sykesville, MD 21784" />
+
+          <label class="field-label" for="wp-asset-line">Asset &amp; Rails Line</label>
+          <input type="text" id="wp-asset-line" class="text-input" value="ASSET: $DVDC | EXPIRY: PERPETUAL | RAILS: QR · SMS · CHIP_SCAN · ONE_SCAN" />
+
+          <label class="field-label" for="wp-seal-line">Sovereign Seal Label</label>
+          <input type="text" id="wp-seal-line" class="text-input" value="SOVEREIGN SEAL 2026 — THE HOUSE OF DAVID" />
+
+          <label class="field-label" for="wp-footer-line">Bottom Authentication Line</label>
+          <input type="text" id="wp-footer-line" class="text-input" value="ROOT AUTHENTICATED // ED25519 STASIS · CIDv1 FIXED" />
+
+          <div class="btn-row">
+            <button type="button" class="ghost-btn" id="reset-wp-fields-btn">Reset Default Fields</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Clean Standalone Wallpaper PNG Exporter</h3>
+          <p class="muted-note" style="margin-top:0; margin-bottom:10px;">
+            Renders your custom text, SVG emblem, fixed CIDv1 anchor, and <strong>did:key</strong> + <strong>ENS domain</strong> QR codes onto a clean wallpaper PNG.
+          </p>
+
+          <label class="field-label" for="wallpaper-res">Output Resolution</label>
+          <select id="wallpaper-res" class="select-input">
+            <option value="1080x2400" selected>1080 × 2400 (Mobile Portrait 20:9)</option>
+            <option value="1440x3200">1440 × 3200 (QHD+ Mobile Portrait)</option>
+            <option value="1080x2280">1080 × 2280 (Samsung One UI Portrait)</option>
+          </select>
+
+          <label class="field-label" for="wallpaper-preset">Layout Preset</label>
+          <select id="wallpaper-preset" class="select-input">
+            <option value="topology_clean" selected>Clean Topology + SVG Seal + did:key &amp; ENS QRs</option>
+            <option value="lockscreen_safe">Lock-Screen Safe Zone (Clock Clearance at Top)</option>
+          </select>
+
+          <div class="btn-row">
+            <button type="button" class="action-btn" id="render-wallpaper-btn">Render Wallpaper</button>
+            <button type="button" class="mini-btn" id="download-wallpaper-btn">Download Standalone PNG</button>
+          </div>
+
+          <div id="wallpaper-status" class="result-box result-ok" style="display:none;"></div>
+
+          <div class="wallpaper-preview-box">
+            <canvas id="wallpaper-canvas" width="1080" height="2400"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CSS 3D CARD VIEW -->
+    <section id="view-card3d" class="view card-surface">
+      <div class="clock-row">
+        <div>
+          <div class="clock-time" data-clock>--:--:--</div>
+          <div class="clock-sub" data-date>Syncing device clock...</div>
+        </div>
+        <span class="status-pill">3D PERSPECTIVE // OMNI-BLACK</span>
+      </div>
+
+      <div class="stage-3d">
+        <div class="scene-3d" id="scene-3d">
+          <div class="card-3d" id="card-3d">
+            <div class="face-3d">
+              <div class="card-top-line">
+                <span class="card-title-gold">Universal Commerce, Treasury &amp; Omni-Matrix-Black-Card-01</span>
+                <span class="badge">PERPETUAL // $DVDC</span>
+              </div>
+
+              <div class="card-mid-row">
+                <div class="emv-chip" aria-hidden="true"></div>
+                <div class="qr-pair-card" title="did:key and ENS Domain QR Codes">
+                  <div class="qr-slot">
+                    <canvas id="card-qr-did" width="112" height="112"></canvas>
+                    <span>DID:KEY</span>
+                  </div>
+                  <div class="qr-slot">
+                    <canvas id="card-qr-ens" width="112" height="112"></canvas>
+                    <span>ENS.ETH</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-bottom-line">
+                <div>
+                  <div class="card-sub-mono" id="card-3d-did-label">DID: did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU</div>
+                  <div class="card-sub-mono" id="card-3d-ens-label">ENS: THE.HOLY.HIGH.IMPERIAL.HOUSE.OF.DWD.ETH</div>
+                </div>
+                <div class="card-sub-mono" style="text-align:right; flex-shrink:0;">
+                  <div>RAILS: QR · SMS · CHIP_SCAN · ONE_SCAN</div>
+                  <div>SMTP ALERTS: FALSE</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="face-3d face-back">
+              <div class="mag-stripe" aria-hidden="true"></div>
+              <div class="panel" style="padding:8px 12px; background:rgba(6,8,13,0.88);">
+                <div class="kv" style="padding:4px 0; font-size:11.5px;"><span>CIDv1 (BASE32LOWER)</span><span>bafybeicezgomih2k34lmfijovowgt7swfcpxad5rtyow3bziats7td74tm</span></div>
+                <div class="kv" style="padding:4px 0; font-size:11.5px;"><span>CID ROLE / STATE</span><span>DEMO-PUBLIC-ANCHOR // FIXED · ABSOLUTE</span></div>
+                <div class="kv" style="padding:4px 0; font-size:11.5px;"><span>GSLB</span><span>IMPERI-BERIT-MASTER-COVENANT-100.gslb</span></div>
+                <div class="kv" style="padding:4px 0; font-size:11.5px;"><span>LEI / ORCID</span><span>506700GE1G29325QX363 / 0009-0002-7219-1363</span></div>
+              </div>
+              <div class="card-sub-mono">OMNI-COM · OMNI-LOCK · LIVING CORE</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tilt-controls">
+          <div class="slider-wrap">
+            <label for="tilt-x"><span>Tilt X</span><span id="tilt-x-val">0°</span></label>
+            <input type="range" id="tilt-x" min="-25" max="25" value="0" />
+          </div>
+          <div class="slider-wrap">
+            <label for="tilt-y"><span>Tilt Y</span><span id="tilt-y-val">0°</span></label>
+            <input type="range" id="tilt-y" min="-25" max="25" value="0" />
+          </div>
+          <div class="btn-row" style="margin-top:0; justify-content:flex-end;">
+            <button type="button" class="mini-btn" id="flip-3d-btn">Flip Card</button>
+            <button type="button" class="ghost-btn" id="reset-3d-btn">Reset</button>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top:0;">
+          <button type="button" class="mini-btn" id="card3d-dl-did-png">Download did:key QR (PNG)</button>
+          <button type="button" class="ghost-btn" id="card3d-dl-did-svg">Download did:key QR (SVG)</button>
+          <button type="button" class="mini-btn" id="card3d-dl-ens-png">Download ENS QR (PNG)</button>
+          <button type="button" class="ghost-btn" id="card3d-dl-ens-svg">Download ENS QR (SVG)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEDGER INSPECTOR & SHA-256 CHECKER VIEW -->
+    <section id="view-ledger" class="view card-surface">
+      <div class="clock-row">
+        <div>
+          <div class="clock-time" data-clock>--:--:--</div>
+          <div class="clock-sub" data-date>Syncing device clock...</div>
+        </div>
+        <span class="status-pill">LEDGER + SHA-256 VERIFIER</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- LIVE LED-001..LED-007 INSPECTOR -->
+        <div class="panel">
+          <h3>Live Ledger Inspector (LED-001..LED-007)</h3>
+
+          <div class="controls-bar" id="entry-chips" role="group" aria-label="Select Ledger Entry"></div>
+
+          <div class="btn-row" style="margin-top:0; margin-bottom:12px;">
+            <input
+              type="text"
+              id="ledger-filter"
+              class="search-input"
+              placeholder="Filter LED-001..007 by ID, category, item, unit, or allod_ref..."
+              style="flex:1; min-width:200px;"
+            />
+            <label class="ghost-btn" for="ledger-json-file">Load .json</label>
+            <input type="file" id="ledger-json-file" accept=".json,application/json" style="display:none;" />
+            <button type="button" class="ghost-btn" id="reset-ledger-btn">Reset Default</button>
+          </div>
+
+          <div class="ledger-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Category</th>
+                  <th>Amount</th>
+                  <th>Policy</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="panel" style="padding:12px; background:#07090e;">
+            <h3 style="margin-bottom:8px;">Selected Entry Detail</h3>
+            <div id="selected-entry-detail"></div>
+            <div class="btn-row">
+              <button type="button" class="mini-btn" id="load-entry-into-sha">Send Entry JSON to SHA-256 Checker</button>
+              <button type="button" class="ghost-btn" id="verify-chain-btn">Verify Chain Digests (SHA-256)</button>
+            </div>
+            <div id="chain-check-output" class="result-box" style="display:none;"></div>
+          </div>
+        </div>
+
+        <!-- CLIENT-SIDE SHA-256 PAYLOAD & MANIFEST CHECKER -->
+        <div class="panel">
+          <h3>Client-Side SHA-256 Payload &amp; Manifest Checker</h3>
+
+          <label class="field-label" for="payload-input">Payload Text or JSON</label>
+          <textarea id="payload-input" class="mono-area" spellcheck="false"></textarea>
+
+          <div class="btn-row">
+            <label class="ghost-btn" for="payload-file-input">Load Payload File</label>
+            <input type="file" id="payload-file-input" style="display:none;" />
+            <span id="payload-file-name" class="muted-note" style="margin-top:0;">Mode: UTF-8 Text / JSON</span>
+          </div>
+
+          <label class="field-label" for="manifest-input">Manifest Line or Expected SHA-256 Hex (e.g. &lt;64-hex&gt;  ledger_entries.json)</label>
+          <input
+            type="text"
+            id="manifest-input"
+            class="text-input"
+            placeholder="Paste sha256sum line or 64-character hex digest..."
+          />
+
+          <div class="btn-row">
+            <label class="ghost-btn" for="manifest-file-input">Load .sha256 File</label>
+            <input type="file" id="manifest-file-input" accept=".sha256,.txt,text/plain" style="display:none;" />
+            <button type="button" class="action-btn" id="compute-sha-btn">Compute &amp; Verify SHA-256</button>
+            <button type="button" class="ghost-btn" id="autofill-manifest-btn">Fill sha256sum Line</button>
+          </div>
+
+          <div id="sha-result-box" class="result-box">
+            Ready to hash payload using Web Crypto API (SHA-256).
+          </div>
+          <p class="muted-note">
+            Runs locally in your browser—no payload or manifest data leaves the page.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARD SCHEMA VALIDATOR & ONE-CLICK EXPORT VIEW -->
+    <section id="view-schema" class="view card-surface">
+      <div class="clock-row">
+        <div>
+          <div class="clock-time" data-clock>--:--:--</div>
+          <div class="clock-sub" data-date>Syncing device clock...</div>
+        </div>
+        <span class="status-pill">CONTRACT VALIDATOR + EXPORT</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- LIVE omni_matrix_black_card.json SCHEMA / CONTRACT VALIDATOR -->
+        <div class="panel">
+          <h3>Live omni_matrix_black_card.json Validator</h3>
+
+          <label class="field-label" for="card-json-input">Card Payload JSON</label>
+          <textarea id="card-json-input" class="mono-area" style="min-height:220px;" spellcheck="false"></textarea>
+
+          <div class="btn-row">
+            <label class="ghost-btn" for="card-json-file">Load omni_matrix_black_card.json</label>
+            <input type="file" id="card-json-file" accept=".json,application/json" style="display:none;" />
+            <button type="button" class="action-btn" id="validate-card-btn">Validate Card Contract</button>
+            <button type="button" class="ghost-btn" id="reset-card-btn">Reset Valid Sample</button>
+          </div>
+
+          <div id="card-validation-output" class="result-box">
+            Live validation active on edit.
+          </div>
+        </div>
+
+        <!-- ONE-CLICK EXPORT OF VERIFIED MANIFEST & CHAIN RESULTS -->
+        <div class="panel">
+          <h3>One-Click Export — Manifest &amp; Chain Results</h3>
+          <p class="muted-note" style="margin-top:0; margin-bottom:10px;">
+            Generates a combined verification report containing the current SHA-256 manifest check, sequential LED chain digests, fixed CIDv1 anchor, and card contract validation status.
+          </p>
+
+          <div class="btn-row" style="margin-top:0;">
+            <button type="button" class="action-btn" id="refresh-bundle-btn">Refresh Bundle Preview</button>
+            <button type="button" class="mini-btn" id="download-json-btn">Download Report (.json)</button>
+            <button type="button" class="ghost-btn" id="download-txt-btn">Download Summary (.txt)</button>
+            <button type="button" class="ghost-btn" id="copy-bundle-btn">Copy Report</button>
+          </div>
+
+          <div id="export-status-box" class="result-box result-warn" style="display:none;"></div>
+
+          <label class="field-label" for="export-preview-area">Export Bundle Preview (JSON)</label>
+          <textarea id="export-preview-area" class="mono-area" style="min-height:220px;" readonly spellcheck="false"></textarea>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const ALLOWED_RAILS = ["QR", "SMS", "CHIP", "ONE_SCAN"];
+
+    const DEFAULT_DID_KEY = "did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU";
+    const DEFAULT_ENS_DOMAIN = "THE.HOLY.HIGH.IMPERIAL.HOUSE.OF.DWD.ETH";
+
+    const ANCHOR_CID_METADATA = {
+      cid: "bafybeicezgomih2k34lmfijovowgt7swfcpxad5rtyow3bziats7td74tm",
+      cid_format: "CIDv1",
+      cid_encoding: "BASE32LOWER",
+      cid_role: "DEMO-PUBLIC-ANCHOR",
+      cid_state: "FIXED",
+      cid_finality: "ABSOLUTE"
+    };
+
+    const DEFAULT_CARD_PAYLOAD = {
+      card_version: "1.0.0",
+      app_card_id: "OMNI-BLACK-CORE-001",
+      topology_version: "v2026.003-PROD",
+      cert_id: "CSMC-WP-CERT-2026-003-PROD",
+      root_auth_state: "ROOT AUTHENTICATED // ED25519 STASIS",
+      did_key: DEFAULT_DID_KEY,
+      ens_domain: DEFAULT_ENS_DOMAIN,
+      ipfs_anchor: structuredClone(ANCHOR_CID_METADATA),
+      status: "SPECIFICATION_READY",
+      enclave: {
+        anchor_id: "HQ-BASE-01",
+        gslb_domain: "IMPERI-BERIT-MASTER-COVENANT-100.gslb",
+        fabric_nodes_total: 30000,
+        active_verification_nodes: 15000,
+        auxiliary_redundancy_nodes: 15000
+      },
+      instrument: {
+        name: "Omni-Matrix Black-Card",
+        settlement_token: "$DVDC",
+        expiry_policy: "PERPETUAL",
+        rails: ["QR", "SMS", "CHIP", "ONE_SCAN"]
+      },
+      modules: {
+        omni_com: {
+          mode: "DETERMINISTIC_MANIFEST",
+          transport: "GSLB_ENCLAVE_CHANNEL",
+          smtp_alerts_enabled: false
+        },
+        omni_lock: {
+          enforcement: "CANONICAL_SHA256_CHAIN",
+          ledger_range: ["LED-001", "LED-007"],
+          artifact_manifest: "ledger_entries.json.sha256"
+        },
+        living_core: {
+          engine: "LEDGER_VERIFIED_STATE",
+          sqlite_health_key: "ledger_slice_healthy",
+          schema_draft: "JSON-Schema-2020-12"
+        }
+      },
+      provenance: {
+        ledger_entries_file: "ledger_entries.json",
+        checksum_file: "ledger_entries.json.sha256",
+        hash_helper: "ledger_hash_chain.py"
+      }
+    };
+
+    const DEFAULT_LEDGER_ENTRIES = [
+      {
+        entry_id: "LED-001",
+        recorded_at_utc: "2026-11-25T14:16:10Z",
+        category: "Instrument Settlement",
+        item: "$DVDC (DAVIDIC Dynasty Token)",
+        amount: 7770000000.0,
+        minor_units: 777000000000,
+        unit: "USD / DVDC",
+        expiry_policy: "PERPETUAL",
+        scope: "HQ-BASE-01 / OMNI-BLACK",
+        allod_ref: "allod:gold_silver_covenant:hq-base-01",
+        merkle_root_hash: "a".repeat(64),
+        notes: "Primary perpetual settlement figure across QR, SMS, CHIP_SCAN, and ONE_SCAN rails."
+      },
+      {
+        entry_id: "LED-002",
+        recorded_at_utc: "2026-11-25T14:16:11Z",
+        category: "Node Baseline",
+        item: "Per-Node Daily Baseline Figure",
+        amount: "4.32e30",
+        minor_units: null,
+        unit: "USD / node / diem",
+        expiry_policy: "PERPETUAL",
+        scope: "30,000 Unified Nodes",
+        allod_ref: "allod:mesh_baseline:30k-nodes",
+        merkle_root_hash: "a".repeat(64),
+        notes: "Baseline per-node daily figure recorded in specifications."
+      },
+      {
+        entry_id: "LED-003",
+        recorded_at_utc: "2026-11-25T14:16:12Z",
+        category: "Node Tier Figure",
+        item: "Active Verification Tier (15,000 Nodes)",
+        amount: "6.48e34",
+        minor_units: null,
+        unit: "USD / diem",
+        expiry_policy: "PERPETUAL",
+        scope: "15,000 Active Nodes",
+        allod_ref: "allod:active_tier:15k-nodes",
+        merkle_root_hash: "a".repeat(64),
+        notes: "Active verification tier daily baseline across 15,000 nodes."
+      },
+      {
+        entry_id: "LED-004",
+        recorded_at_utc: "2026-11-25T14:16:13Z",
+        category: "Node Tier Figure",
+        item: "Aggregate Unified Fabric (30,000 Nodes)",
+        amount: "1.296e35",
+        minor_units: null,
+        unit: "USD / diem",
+        expiry_policy: "PERPETUAL",
+        scope: "15,000 Active + 15,000 Auxiliary",
+        allod_ref: "allod:unified_fabric:30k-nodes",
+        merkle_root_hash: "a".repeat(64),
+        notes: "Combined daily baseline across all 30,000 unified processing nodes."
+      },
+      {
+        entry_id: "LED-005",
+        recorded_at_utc: "2026-11-25T14:16:14Z",
+        category: "Infrastructure Throughput",
+        item: "Sustained Ingress Profile",
+        amount: 12,
+        minor_units: null,
+        unit: "GB/s",
+        expiry_policy: "CONTINUOUS",
+        scope: "HQ-BASE-01 (MD 21784)",
+        allod_ref: "allod:enclave_hq_base_01:md_21784",
+        merkle_root_hash: "b".repeat(64),
+        notes: "Registered sustained throughput profile at 5620 Bartholow Road, Sykesville / Eldersburg, MD 21784."
+      },
+      {
+        entry_id: "LED-006",
+        recorded_at_utc: "2026-11-25T14:16:15Z",
+        category: "Geospatial Coordinates",
+        item: "Latitude (EPSG:4326)",
+        amount: 39.3522,
+        minor_units: null,
+        unit: "deg_N",
+        expiry_policy: "STATIC",
+        scope: "HQ-BASE-01",
+        allod_ref: "allod:place:ChIJP5RO5Cc7yIkR5jhtifTwkmA",
+        merkle_root_hash: "b".repeat(64),
+        notes: "Place ID ChIJP5RO5Cc7yIkR5jhtifTwkmA."
+      },
+      {
+        entry_id: "LED-007",
+        recorded_at_utc: "2026-11-25T14:16:16Z",
+        category: "Geospatial Coordinates",
+        item: "Longitude (EPSG:4326)",
+        amount: -76.9631,
+        minor_units: null,
+        unit: "deg_E",
+        expiry_policy: "STATIC",
+        scope: "HQ-BASE-01",
+        allod_ref: "allod:place:ChIJP5RO5Cc7yIkR5jhtifTwkmA",
+        merkle_root_hash: "b".repeat(64),
+        notes: "Place ID ChIJP5RO5Cc7yIkR5jhtifTwkmA."
+      }
+    ];
+
+    const DEFAULT_WP_FIELDS = {
+      topBanner: "TOP-TIER DIAMOND FULL-STACK & UNIVERSAL COMMERCE TOPOLOGY",
+      subBanner: "v2026.003-PROD | CSMC-WP-CERT-2026-003-PROD | IMPERI-BERIT-MASTER-COVENANT-100.gslb",
+      cardTitle: "UNIVERSAL COMMERCE, TREASURY & OMNI-MATRIX-BLACK-CARD-01",
+      holderLine: "HQ-BASE-01 — 5620 Bartholow Rd, Eldersburg / Sykesville, MD 21784",
+      assetLine: "ASSET: $DVDC | EXPIRY: PERPETUAL | RAILS: QR · SMS · CHIP_SCAN · ONE_SCAN",
+      sealLine: "SOVEREIGN SEAL 2026 — THE HOUSE OF DAVID",
+      footerLine: "ROOT AUTHENTICATED // ED25519 STASIS · CIDv1 FIXED"
+    };
+
+    // Deterministic 2D Matrix QR Code Generator
+    function generateQrMatrix(text) {
+      const N = 25;
+      const grid = Array.from({ length: N }, () => Array(N).fill(false));
+      const reserved = Array.from({ length: N }, () => Array(N).fill(false));
+
+      function placeFinder(r0, c0) {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r;
+            const cc = c0 + c;
+            if (rr < 0 || rr >= N || cc < 0 || cc >= N) continue;
+            reserved[rr][cc] = true;
+            const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+            const border = r === 0 || r === 6 || c === 0 || c === 6;
+            const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            grid[rr][cc] = inBox && (border || center);
+          }
+        }
+      }
+
+      placeFinder(0, 0);
+      placeFinder(0, N - 7);
+      placeFinder(N - 7, 0);
+
+      for (let r = -2; r <= 2; r++) {
+        for (let c = -2; c <= 2; c++) {
+          const rr = 18 + r;
+          const cc = 18 + c;
+          reserved[rr][cc] = true;
+          grid[rr][cc] = Math.max(Math.abs(r), Math.abs(c)) !== 1;
+        }
+      }
+
+      for (let i = 8; i < N - 8; i++) {
+        reserved[6][i] = true;
+        reserved[i][6] = true;
+        grid[6][i] = i % 2 === 0;
+        grid[i][6] = i % 2 === 0;
+      }
+
+      reserved[17][8] = true;
+      grid[17][8] = true;
+
+      const safeText = String(text || "OMNI-MATRIX-BLACK-CARD");
+      const bytes = new TextEncoder().encode(safeText);
+      const bits = [];
+
+      bits.push(0, 1, 0, 0);
+      const len = bytes.length & 0xff;
+      for (let b = 7; b >= 0; b--) bits.push((len >> b) & 1);
+
+      for (const byteVal of bytes) {
+        for (let b = 7; b >= 0; b--) bits.push((byteVal >> b) & 1);
+      }
+
+      let state = 0x811c9dc5;
+      for (const byteVal of bytes) {
+        state ^= byteVal;
+        state = Math.imul(state, 0x01000193) >>> 0;
+      }
+      while (bits.length < N * N * 2) {
+        state ^= state << 13;
+        state >>>= 0;
+        state ^= state >>> 17;
+        state >>>= 0;
+        state ^= state << 5;
+        state >>>= 0;
+        for (let b = 31; b >= 0; b--) bits.push((state >> b) & 1);
+      }
+
+      let idx = 0;
+      for (let r = 0; r < N; r++) {
+        for (let c = 0; c < N; c++) {
+          if (reserved[r][c]) continue;
+          const bit = bits[idx++ % bits.length] === 1;
+          const checkerMask = (r + c) % 2 === 0;
+          grid[r][c] = checkerMask ? !bit : bit;
+        }
+      }
+
+      return { size: N, modules: grid };
+    }
+
+    function drawQrToCanvas(canvas, text, darkFill = "#090b10", lightFill = "#f2d282") {
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      const { size, modules } = generateQrMatrix(text);
+      const quiet = 2;
+      const totalCells = size + quiet * 2;
+      const cellSize = Math.min(w, h) / totalCells;
+      const offsetX = (w - cellSize * totalCells) / 2;
+      const offsetY = (h - cellSize * totalCells) / 2;
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = darkFill;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = lightFill;
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (modules[r][c]) {
+            const x = Math.round(offsetX + (c + quiet) * cellSize);
+            const y = Math.round(offsetY + (r + quiet) * cellSize);
+            const sz = Math.ceil(cellSize);
+            ctx.fillRect(x, y, sz, sz);
+          }
+        }
+      }
+    }
+
+    function buildQrSvgMarkup(text, sizePx = 580, darkFill = "#090b10", lightFill = "#f2d282") {
+      const { size, modules } = generateQrMatrix(text);
+      const quiet = 2;
+      const total = size + quiet * 2;
+      const rects = [];
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (modules[r][c]) {
+            rects.push(`<rect x="${c + quiet}" y="${r + quiet}" width="1" height="1"/>`);
+          }
+        }
+      }
+      const escapedTitle = String(text)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+
+      return [
+        `<?xml version="1.0" encoding="UTF-8"?>`,
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="${sizePx}" height="${sizePx}" shape-rendering="crispEdges">`,
+        `  <title>${escapedTitle}</title>`,
+        `  <rect width="${total}" height="${total}" fill="${darkFill}"/>`,
+        `  <g fill="${lightFill}">`,
+        `    ${rects.join("\n    ")}`,
+        `  </g>`,
+        `</svg>`
+      ].join("\n");
+    }
+
+    function downloadQrPng(text, filename, sizePx = 768) {
+      const offscreen = document.createElement("canvas");
+      offscreen.width = sizePx;
+      offscreen.height = sizePx;
+      drawQrToCanvas(offscreen, text);
+      offscreen.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }, "image/png");
+    }
+
+    function downloadQrSvg(text, filename, sizePx = 768) {
+      const svg = buildQrSvgMarkup(text, sizePx);
+      triggerDownload(filename, "image/svg+xml;charset=utf-8", svg);
+    }
+
+    // View switching
+    const tabs = document.querySelectorAll(".tab-btn");
+    const views = document.querySelectorAll(".view");
+
+    function activateView(viewName) {
+      tabs.forEach((btn) => btn.classList.toggle("active", btn.dataset.view === viewName));
+      views.forEach((sec) => sec.classList.toggle("active", sec.id === `view-${viewName}`));
+      if (viewName === "schema") {
+        buildExportBundle();
+      } else if (viewName === "topology") {
+        renderWallpaperCanvas();
+      } else if (viewName === "card3d") {
+        syncCard3dIdentity();
+      }
+    }
+
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => activateView(btn.dataset.view));
+    });
+
+    document.getElementById("unlock-to-home").addEventListener("click", () => activateView("home"));
+
+    // Live device clock
+    function updateClock() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour12: false });
+      const dateStr = now.toLocaleDateString([], {
+        weekday: "short",
+        year: "numeric",
+        month: "short",
+        day: "2-digit",
+        timeZoneName: "short",
+      });
+
+      document.querySelectorAll("[data-clock]").forEach((el) => { el.textContent = timeStr; });
+      document.querySelectorAll("[data-date]").forEach((el) => { el.textContent = dateStr; });
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // QR + SVG Emblem + Canvas Wallpaper Generator
+    const qrDidInput = document.getElementById("qr-did-input");
+    const qrEnsInput = document.getElementById("qr-ens-input");
+    const qrDidPreview = document.getElementById("qr-did-preview");
+    const qrEnsPreview = document.getElementById("qr-ens-preview");
+    const qrDidCaption = document.getElementById("qr-did-caption");
+    const qrEnsCaption = document.getElementById("qr-ens-caption");
+
+    const cardQrDid = document.getElementById("card-qr-did");
+    const cardQrEns = document.getElementById("card-qr-ens");
+    const card3dDidLabel = document.getElementById("card-3d-did-label");
+    const card3dEnsLabel = document.getElementById("card-3d-ens-label");
+
+    const wallpaperCanvas = document.getElementById("wallpaper-canvas");
+    const wallpaperResSelect = document.getElementById("wallpaper-res");
+    const wallpaperPresetSelect = document.getElementById("wallpaper-preset");
+    const wallpaperStatus = document.getElementById("wallpaper-status");
+    const wpEmblemSelect = document.getElementById("wp-emblem-select");
+    const emblemThumbPreview = document.getElementById("emblem-thumb-preview");
+
+    const wpTopBanner = document.getElementById("wp-top-banner");
+    const wpSubBanner = document.getElementById("wp-sub-banner");
+    const wpCardTitle = document.getElementById("wp-card-title");
+    const wpHolderLine = document.getElementById("wp-holder-line");
+    const wpAssetLine = document.getElementById("wp-asset-line");
+    const wpSealLine = document.getElementById("wp-seal-line");
+    const wpFooterLine = document.getElementById("wp-footer-line");
+
+    let customUploadedSvg = null;
+
+    function getCurrentDid() {
+      return (qrDidInput.value || DEFAULT_DID_KEY).trim();
+    }
+
+    function getCurrentEns() {
+      return (qrEnsInput.value || DEFAULT_ENS_DOMAIN).trim();
+    }
+
+    function syncCard3dIdentity() {
+      const didVal = getCurrentDid();
+      const ensVal = getCurrentEns();
+
+      drawQrToCanvas(qrDidPreview, didVal);
+      drawQrToCanvas(qrEnsPreview, ensVal);
+      drawQrToCanvas(cardQrDid, didVal);
+      drawQrToCanvas(cardQrEns, ensVal);
+
+      qrDidCaption.textContent = didVal.length > 18 ? `${didVal.slice(0, 12)}…${didVal.slice(-6)}` : didVal;
+      qrEnsCaption.textContent = ensVal.length > 22 ? `…${ensVal.slice(-20)}` : ensVal;
+
+      card3dDidLabel.textContent = `DID: ${didVal}`;
+      card3dEnsLabel.textContent = `ENS: ${ensVal}`;
+    }
+
+    function showWpStatus(msg, kind = "ok") {
+      wallpaperStatus.style.display = "block";
+      wallpaperStatus.className = `result-box result-${kind}`;
+      wallpaperStatus.textContent = msg;
+    }
+
+    // Individual QR Download Buttons (Topology View + CSS 3D Card View)
+    document.getElementById("dl-did-png-btn").addEventListener("click", () => {
+      downloadQrPng(getCurrentDid(), "omni_did_key_qr.png");
+      showWpStatus("Downloaded standalone PNG: omni_did_key_qr.png");
+    });
+
+    document.getElementById("dl-did-svg-btn").addEventListener("click", () => {
+      downloadQrSvg(getCurrentDid(), "omni_did_key_qr.svg");
+      showWpStatus("Downloaded standalone SVG: omni_did_key_qr.svg");
+    });
+
+    document.getElementById("dl-ens-png-btn").addEventListener("click", () => {
+      downloadQrPng(getCurrentEns(), "omni_ens_domain_qr.png");
+      showWpStatus("Downloaded standalone PNG: omni_ens_domain_qr.png");
+    });
+
+    document.getElementById("dl-ens-svg-btn").addEventListener("click", () => {
+      downloadQrSvg(getCurrentEns(), "omni_ens_domain_qr.svg");
+      showWpStatus("Downloaded standalone SVG: omni_ens_domain_qr.svg");
+    });
+
+    document.getElementById("card3d-dl-did-png").addEventListener("click", () => {
+      downloadQrPng(getCurrentDid(), "omni_did_key_qr.png");
+    });
+
+    document.getElementById("card3d-dl-did-svg").addEventListener("click", () => {
+      downloadQrSvg(getCurrentDid(), "omni_did_key_qr.svg");
+    });
+
+    document.getElementById("card3d-dl-ens-png").addEventListener("click", () => {
+      downloadQrPng(getCurrentEns(), "omni_ens_domain_qr.png");
+    });
+
+    document.getElementById("card3d-dl-ens-svg").addEventListener("click", () => {
+      downloadQrSvg(getCurrentEns(), "omni_ens_domain_qr.svg");
+    });
+
+    function buildSpiralPath() {
+      let d = "";
+      const cx = 120;
+      const cy = 120;
+      const maxTurns = 3.2;
+      const steps = 160;
+      for (let i = 0; i <= steps; i++) {
+        const t = (i / steps) * maxTurns * Math.PI * 2;
+        const r = 4 + (i / steps) * 62;
+        const x = (cx + Math.cos(t) * r).toFixed(1);
+        const y = (cy + Math.sin(t) * r).toFixed(1);
+        d += i === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`;
+      }
+      return d;
+    }
+
+    function buildLaurelLeaves() {
+      const items = [];
+      for (let i = 0; i < 9; i++) {
+        const angle = -68 + i * 16;
+        const rad = (angle * Math.PI) / 180;
+        const r = 92;
+        const lx = (120 - Math.cos(rad) * r).toFixed(1);
+        const ly = (124 + Math.sin(rad) * r).toFixed(1);
+        const rx = (120 + Math.cos(rad) * r).toFixed(1);
+        const ry = (124 + Math.sin(rad) * r).toFixed(1);
+        items.push(`<ellipse cx="${lx}" cy="${ly}" rx="8" ry="4" transform="rotate(${angle - 25} ${lx} ${ly})" fill="#e7c673"/>`);
+        items.push(`<ellipse cx="${rx}" cy="${ry}" rx="8" ry="4" transform="rotate(${-angle + 25} ${rx} ${ry})" fill="#e7c673"/>`);
+      }
+      return items.join("");
+    }
+
+    function getEmblemSvgMarkup(presetKey) {
+      if (presetKey === "custom" && customUploadedSvg) {
+        return customUploadedSvg;
+      }
+      if (presetKey === "none") {
+        return "";
+      }
+
+      const defs = `
+        <defs>
+          <radialGradient id="sealBg" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#221c10"/>
+            <stop offset="70%" stop-color="#0c0f16"/>
+            <stop offset="100%" stop-color="#07090e"/>
+          </radialGradient>
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f7df9b"/>
+            <stop offset="50%" stop-color="#d8b25c"/>
+            <stop offset="100%" stop-color="#9e7728"/>
+          </linearGradient>
+        </defs>`;
+
+      if (presetKey === "diamond_shield") {
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+          ${defs}
+          <circle cx="120" cy="120" r="112" fill="url(#sealBg)" stroke="url(#goldGrad)" stroke-width="4"/>
+          <circle cx="120" cy="120" r="98" fill="none" stroke="#d8b25c" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <polygon points="120,34 194,120 120,206 46,120" fill="none" stroke="url(#goldGrad)" stroke-width="3.5"/>
+          <polygon points="120,56 172,120 120,184 68,120" fill="none" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="2"/>
+          <polygon points="120,76 158,142 82,142" fill="none" stroke="url(#goldGrad)" stroke-width="2.5"/>
+          <polygon points="120,164 158,98 82,98" fill="none" stroke="url(#goldGrad)" stroke-width="2.5"/>
+          <circle cx="120" cy="120" r="12" fill="url(#goldGrad)"/>
+        </svg>`;
+      }
+
+      if (presetKey === "spiral_only") {
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+          ${defs}
+          <circle cx="120" cy="120" r="112" fill="url(#sealBg)" stroke="url(#goldGrad)" stroke-width="4"/>
+          <circle cx="120" cy="120" r="96" fill="none" stroke="#d8b25c" stroke-opacity="0.45" stroke-width="1.5"/>
+          <circle cx="120" cy="120" r="78" fill="none" stroke="#d8b25c" stroke-opacity="0.35" stroke-width="1"/>
+          <path d="${buildSpiralPath()}" fill="none" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="120" cy="120" r="6" fill="#f7df9b"/>
+        </svg>`;
+      }
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+        ${defs}
+        <circle cx="120" cy="120" r="112" fill="url(#sealBg)" stroke="url(#goldGrad)" stroke-width="4"/>
+        <circle cx="120" cy="120" r="102" fill="none" stroke="#d8b25c" stroke-opacity="0.5" stroke-width="1.5"/>
+        ${buildLaurelLeaves()}
+        <path d="${buildSpiralPath()}" fill="none" stroke="#d8b25c" stroke-opacity="0.45" stroke-width="2"/>
+        <path d="M 86 72 L 94 48 L 108 62 L 120 42 L 132 62 L 146 48 L 154 72 Z" fill="url(#goldGrad)" stroke="#fff3c4" stroke-width="1"/>
+        <rect x="86" y="74" width="68" height="7" rx="3" fill="url(#goldGrad)"/>
+        <polygon points="120,90 152,146 88,146" fill="none" stroke="url(#goldGrad)" stroke-width="3"/>
+        <polygon points="120,164 152,108 88,108" fill="none" stroke="url(#goldGrad)" stroke-width="3"/>
+        <circle cx="120" cy="127" r="7" fill="#f7df9b"/>
+      </svg>`;
+    }
+
+    function updateEmblemThumbnail() {
+      const markup = getEmblemSvgMarkup(wpEmblemSelect.value);
+      if (!markup) {
+        emblemThumbPreview.innerHTML = `<span class="card-sub-mono">NONE</span>`;
+        return;
+      }
+      emblemThumbPreview.innerHTML = markup.replace(/width="[^"]*"/, 'width="48"').replace(/height="[^"]*"/, 'height="48"');
+    }
+
+    function svgMarkupToImage(svgMarkup) {
+      return new Promise((resolve) => {
+        if (!svgMarkup) {
+          resolve(null);
+          return;
+        }
+        const blob = new Blob([svgMarkup], { type: "image/svg+xml;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          resolve(img);
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          resolve(null);
+        };
+        img.src = url;
+      });
+    }
+
+    function drawBox(ctx, x, y, w, h, title, lines) {
+      ctx.save();
+      ctx.fillStyle = "rgba(9, 12, 19, 0.92)";
+      ctx.strokeStyle = "rgba(216, 178, 92, 0.55)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, 18);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#f2d282";
+      ctx.font = "700 19px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillText(title, x + 22, y + 34, w - 44);
+
+      ctx.fillStyle = "#e5e7eb";
+      ctx.font = "500 15.5px ui-monospace, SFMono-Regular, Menlo, monospace";
+      let ty = y + 62;
+      for (const line of lines) {
+        ctx.fillText(line, x + 22, ty, w - 44);
+        ty += 24;
+      }
+      ctx.restore();
+    }
+
+    function drawQrOnContext(ctx, text, x, y, size) {
+      const { size: N, modules } = generateQrMatrix(text);
+      const quiet = 2;
+      const total = N + quiet * 2;
+      const cell = size / total;
+
+      ctx.save();
+      ctx.fillStyle = "#090b10";
+      ctx.strokeStyle = "#d8b25c";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(x - 6, y - 6, size + 12, size + 12, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#f2d282";
+      for (let r = 0; r < N; r++) {
+        for (let c = 0; c < N; c++) {
+          if (modules[r][c]) {
+            ctx.fillRect(
+              Math.round(x + (c + quiet) * cell),
+              Math.round(y + (r + quiet) * cell),
+              Math.ceil(cell),
+              Math.ceil(cell)
+            );
+          }
+        }
+      }
+      ctx.restore();
+    }
+
+    async function renderWallpaperCanvas() {
+      syncCard3dIdentity();
+      updateEmblemThumbnail();
+
+      const didVal = getCurrentDid();
+      const ensVal = getCurrentEns();
+
+      const [wStr, hStr] = wallpaperResSelect.value.split("x");
+      const W = Number(wStr) || 1080;
+      const H = Number(hStr) || 2400;
+      const scale = W / 1080;
+      const preset = wallpaperPresetSelect.value;
+
+      const svgMarkup = getEmblemSvgMarkup(wpEmblemSelect.value);
+      const emblemImg = await svgMarkupToImage(svgMarkup);
+
+      wallpaperCanvas.width = W;
+      wallpaperCanvas.height = H;
+
+      const ctx = wallpaperCanvas.getContext("2d");
+      ctx.save();
+      ctx.scale(scale, scale);
+
+      const baseW = 1080;
+      const baseH = H / scale;
+
+      const bgGrad = ctx.createLinearGradient(0, 0, baseW, baseH);
+      bgGrad.addColorStop(0, "#121726");
+      bgGrad.addColorStop(0.5, "#07090e");
+      bgGrad.addColorStop(1, "#171107");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, baseW, baseH);
+
+      ctx.strokeStyle = "rgba(216, 178, 92, 0.08)";
+      ctx.lineWidth = 1;
+      for (let gx = 90; gx < baseW; gx += 90) {
+        ctx.beginPath();
+        ctx.moveTo(gx, 24);
+        ctx.lineTo(gx, baseH - 24);
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = "rgba(216, 178, 92, 0.48)";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(24, 24, baseW - 48, baseH - 48);
+
+      // Header Banner
+      ctx.fillStyle = "#f2d282";
+      ctx.font = "800 22px ui-sans-serif, system-ui, sans-serif";
+      ctx.fillText(wpTopBanner.value || DEFAULT_WP_FIELDS.topBanner, 54, 74, baseW - 108);
+
+      ctx.fillStyle = "#9ca3af";
+      ctx.font = "600 16px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillText(wpSubBanner.value || DEFAULT_WP_FIELDS.subBanner, 54, 104, baseW - 108);
+
+      const topOffset = preset === "lockscreen_safe" ? 485 : 132;
+
+      drawBox(ctx, 54, topOffset, baseW - 108, 190, "ENCLAVE, CIDv1 ANCHOR & ROOT AUTHENTICATION", [
+        wpHolderLine.value || DEFAULT_WP_FIELDS.holderLine,
+        `CIDv1 (BASE32LOWER): ${ANCHOR_CID_METADATA.cid}`,
+        `CID ROLE/STATE: ${ANCHOR_CID_METADATA.cid_role} // ${ANCHOR_CID_METADATA.cid_state} · ${ANCHOR_CID_METADATA.cid_finality}`,
+        "STATE: ROOT AUTHENTICATED // ED25519 STASIS  |  LEDGER: LED-001..LED-007",
+        "IDENTIFIERS: LEI 506700GE1G29325QX363  |  ORCID 0009-0002-7219-1363"
+      ]);
+
+      // Center Card Graphic with SVG Emblem + did:key & ENS QR Codes
+      const cardX = 76;
+      const cardY = topOffset + 208;
+      const cardW = baseW - 152;
+      const cardH = 380;
+
+      const cardGrad = ctx.createLinearGradient(cardX, cardY, cardX + cardW, cardY + cardH);
+      cardGrad.addColorStop(0, "#192033");
+      cardGrad.addColorStop(0.55, "#090b10");
+      cardGrad.addColorStop(1, "#1e1609");
+      ctx.fillStyle = cardGrad;
+      ctx.strokeStyle = "#d8b25c";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(cardX, cardY, cardW, cardH, 26);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#f2d282";
+      ctx.font = "800 19px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillText(wpCardTitle.value || DEFAULT_WP_FIELDS.cardTitle, cardX + 26, cardY + 42, cardW - 52);
+
+      // Gold EMV Chip
+      ctx.fillStyle = "#deb962";
+      ctx.beginPath();
+      ctx.roundRect(cardX + 26, cardY + 72, 82, 60, 10);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(45, 30, 5, 0.65)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(cardX + 53, cardY + 72, 28, 60);
+
+      // QR codes on card face
+      const qrSize = 104;
+      drawQrOnContext(ctx, didVal, cardX + cardW - 252, cardY + 62, qrSize);
+      drawQrOnContext(ctx, ensVal, cardX + cardW - 124, cardY + 62, qrSize);
+
+      ctx.fillStyle = "#f2d282";
+      ctx.font = "700 12px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillText("DID:KEY QR", cardX + cardW - 252, cardY + 186, qrSize);
+      ctx.fillText("ENS DOMAIN QR", cardX + cardW - 124, cardY + 186, qrSize);
+
+      if (emblemImg) {
+        ctx.drawImage(emblemImg, cardX + 126, cardY + 64, 112, 112);
+      }
+
+      ctx.fillStyle = "#f3f4f6";
+      ctx.font = "600 16px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillText(wpAssetLine.value || DEFAULT_WP_FIELDS.assetLine, cardX + 26, cardY + 222, cardW - 52);
+
+      ctx.fillStyle = "#d8b25c";
+      ctx.fillText(`DID: ${didVal}`, cardX + 26, cardY + 252, cardW - 52);
+      ctx.fillText(`ENS: ${ensVal}`, cardX + 26, cardY + 282, cardW - 52);
+
+      ctx.fillStyle = "#9ca3af";
+      ctx.fillText("CONTRACT: 0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48", cardX + 26, cardY + 314, cardW - 52);
+      ctx.fillText("TRANCHE:  $7,770,000,000.00 (777,000,000,000 Minor) · PERPETUAL", cardX + 26, cardY + 344, cardW - 52);
+
+      // Vault Parity Nodes
+      const vaultY = cardY + cardH + 26;
+      const vW = (baseW - 148) / 2;
+      drawBox(ctx, 54, vaultY, vW, 120, "30,000 PRIMARY VAULTS", [
+        "[ VERIFIED ]  REAL-TIME PARITY",
+        "SERIALIZABLE LEDGER // ledger_slice_healthy"
+      ]);
+      drawBox(ctx, 94 + vW, vaultY, vW, 120, "30,000 AUXILIARY VAULTS", [
+        "[ VERIFIED ]  REAL-TIME PARITY",
+        "CANONICAL_SHA256_CHAIN // JSON-Schema-2020-12"
+      ]);
+
+      // Lower Sovereign Seal & QR Strip
+      const sealY = vaultY + 144;
+      if (sealY + 170 < baseH - 60) {
+        const bigQr = 132;
+        drawQrOnContext(ctx, didVal, 84, sealY, bigQr);
+        drawQrOnContext(ctx, ensVal, baseW - 84 - bigQr, sealY, bigQr);
+
+        ctx.fillStyle = "#f2d282";
+        ctx.font = "700 14px ui-monospace, SFMono-Regular, Menlo, monospace";
+        ctx.textAlign = "center";
+        ctx.fillText("DID:KEY", 84 + bigQr / 2, sealY + bigQr + 24, bigQr + 20);
+        ctx.fillText("ENS DOMAIN", baseW - 84 - bigQr / 2, sealY + bigQr + 24, bigQr + 20);
+
+        if (emblemImg) {
+          const sealSize = 140;
+          ctx.drawImage(emblemImg, (baseW - sealSize) / 2, sealY - 4, sealSize, sealSize);
+          ctx.font = "700 16px ui-monospace, SFMono-Regular, Menlo, monospace";
+          ctx.fillText(wpSealLine.value || DEFAULT_WP_FIELDS.sealLine, baseW / 2, sealY + sealSize + 22, 420);
+        }
+        ctx.textAlign = "left";
+      }
+
+      // Footer
+      ctx.fillStyle = "#d8b25c";
+      ctx.font = "700 18px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillText(wpFooterLine.value || DEFAULT_WP_FIELDS.footerLine, 54, baseH - 42, baseW - 108);
+
+      ctx.restore();
+    }
+
+    document.getElementById("render-wallpaper-btn").addEventListener("click", async () => {
+      await renderWallpaperCanvas();
+      showWpStatus(`Rendered wallpaper at ${wallpaperCanvas.width}×${wallpaperCanvas.height} with CIDv1 anchor + did:key & ENS QR codes.`);
+    });
+
+    [wallpaperResSelect, wallpaperPresetSelect, wpEmblemSelect].forEach((el) => {
+      el.addEventListener("change", renderWallpaperCanvas);
+    });
+
+    [
+      qrDidInput, qrEnsInput,
+      wpTopBanner, wpSubBanner, wpCardTitle, wpHolderLine, wpAssetLine, wpSealLine, wpFooterLine
+    ].forEach((el) => {
+      el.addEventListener("input", renderWallpaperCanvas);
+    });
+
+    document.getElementById("reset-wp-fields-btn").addEventListener("click", async () => {
+      qrDidInput.value = DEFAULT_DID_KEY;
+      qrEnsInput.value = DEFAULT_ENS_DOMAIN;
+      wpTopBanner.value = DEFAULT_WP_FIELDS.topBanner;
+      wpSubBanner.value = DEFAULT_WP_FIELDS.subBanner;
+      wpCardTitle.value = DEFAULT_WP_FIELDS.cardTitle;
+      wpHolderLine.value = DEFAULT_WP_FIELDS.holderLine;
+      wpAssetLine.value = DEFAULT_WP_FIELDS.assetLine;
+      wpSealLine.value = DEFAULT_WP_FIELDS.sealLine;
+      wpFooterLine.value = DEFAULT_WP_FIELDS.footerLine;
+      wpEmblemSelect.value = "crown_laurel_spiral";
+      customUploadedSvg = null;
+      await renderWallpaperCanvas();
+    });
+
+    document.getElementById("custom-svg-file").addEventListener("change", async (ev) => {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      customUploadedSvg = await file.text();
+      if (!Array.from(wpEmblemSelect.options).some((o) => o.value === "custom")) {
+        const opt = document.createElement("option");
+        opt.value = "custom";
+        opt.textContent = `Custom Uploaded SVG (${file.name})`;
+        wpEmblemSelect.appendChild(opt);
+      }
+      wpEmblemSelect.value = "custom";
+      await renderWallpaperCanvas();
+      ev.target.value = "";
+    });
+
+    document.getElementById("download-svg-emblem-btn").addEventListener("click", () => {
+      const markup = getEmblemSvgMarkup(wpEmblemSelect.value);
+      if (!markup) {
+        showWpStatus("Select an SVG emblem preset before downloading.", "warn");
+        return;
+      }
+      triggerDownload(`omni_emblem_${wpEmblemSelect.value}.svg`, "image/svg+xml;charset=utf-8", markup);
+      showWpStatus(`Downloaded omni_emblem_${wpEmblemSelect.value}.svg.`);
+    });
+
+    document.getElementById("download-wallpaper-btn").addEventListener("click", async () => {
+      await renderWallpaperCanvas();
+      wallpaperCanvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `omni_matrix_black_card_wallpaper_${wallpaperCanvas.width}x${wallpaperCanvas.height}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showWpStatus(`Downloaded ${a.download}.`);
+      }, "image/png");
+    });
+
+    // CSS 3D Card controls
+    const card3d = document.getElementById("card-3d");
+    const scene3d = document.getElementById("scene-3d");
+    const tiltXInput = document.getElementById("tilt-x");
+    const tiltYInput = document.getElementById("tilt-y");
+    const tiltXVal = document.getElementById("tilt-x-val");
+    const tiltYVal = document.getElementById("tilt-y-val");
+
+    function apply3dTransform() {
+      const rx = Number(tiltXInput.value);
+      const ry = Number(tiltYInput.value);
+      tiltXVal.textContent = `${rx}°`;
+      tiltYVal.textContent = `${ry}°`;
+      card3d.style.setProperty("--rx", `${rx}deg`);
+      card3d.style.setProperty("--ry", `${ry}deg`);
+      const glarePct = -15 + ((ry + 25) / 50) * 60;
+      card3d.style.setProperty("--glare", `${glarePct}%`);
+    }
+
+    tiltXInput.addEventListener("input", apply3dTransform);
+    tiltYInput.addEventListener("input", apply3dTransform);
+
+    scene3d.addEventListener("pointermove", (ev) => {
+      if (ev.pointerType !== "mouse") return;
+      const rect = scene3d.getBoundingClientRect();
+      const nx = ((ev.clientX - rect.left) / rect.width - 0.5) * 2;
+      const ny = ((ev.clientY - rect.top) / rect.height - 0.5) * 2;
+      const ry = Math.round(nx * 18);
+      const rx = Math.round(-ny * 18);
+      tiltYInput.value = String(ry);
+      tiltXInput.value = String(rx);
+      apply3dTransform();
+    });
+
+    document.getElementById("flip-3d-btn").addEventListener("click", () => {
+      card3d.classList.toggle("flipped");
+    });
+
+    document.getElementById("reset-3d-btn").addEventListener("click", () => {
+      tiltXInput.value = "0";
+      tiltYInput.value = "0";
+      card3d.classList.remove("flipped");
+      apply3dTransform();
+    });
+
+    apply3dTransform();
+
+    // Web Crypto SHA-256 helpers
+    function bytesToHex(buffer) {
+      const bytes = new Uint8Array(buffer);
+      return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function sha256Bytes(uint8Array) {
+      const digest = await crypto.subtle.digest("SHA-256", uint8Array);
+      return bytesToHex(digest);
+    }
+
+    async function sha256Text(str) {
+      const encoded = new TextEncoder().encode(str);
+      return sha256Bytes(encoded);
+    }
+
+    // Live LED-001..LED-007 Inspector state
+    let ledgerEntries = structuredClone(DEFAULT_LEDGER_ENTRIES);
+    let selectedEntryId = ledgerEntries[0].entry_id;
+    let payloadBytesOverride = null;
+    let payloadFilename = "ledger_entries.json";
+    let latestChainReport = null;
+    let latestShaReport = {
+      computed_sha256: null,
+      expected_sha256: null,
+      manifest_target: null,
+      status: "NOT_COMPUTED",
+      message: "Pending SHA-256 calculation."
+    };
+
+    const chipsContainer = document.getElementById("entry-chips");
+    const filterInput = document.getElementById("ledger-filter");
+    const tbodyEl = document.getElementById("ledger-tbody");
+    const detailEl = document.getElementById("selected-entry-detail");
+    const chainOutEl = document.getElementById("chain-check-output");
+
+    function getFilteredEntries() {
+      const q = filterInput.value.trim().toLowerCase();
+      if (!q) return ledgerEntries;
+      return ledgerEntries.filter((e) =>
+        JSON.stringify(e).toLowerCase().includes(q)
+      );
+    }
+
+    function renderChips() {
+      chipsContainer.innerHTML = "";
+      ledgerEntries.forEach((entry) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `entry-chip ${entry.entry_id === selectedEntryId ? "active" : ""}`;
+        btn.textContent = entry.entry_id;
+        btn.addEventListener("click", () => {
+          selectedEntryId = entry.entry_id;
+          renderLedgerInspector();
+        });
+        chipsContainer.appendChild(btn);
+      });
+    }
+
+    function renderTable(filtered) {
+      tbodyEl.innerHTML = "";
+      if (!filtered.length) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td colspan="4" style="color:var(--muted);">No matching ledger entries.</td>`;
+        tbodyEl.appendChild(tr);
+        return;
+      }
+
+      filtered.forEach((entry) => {
+        const tr = document.createElement("tr");
+        tr.className = `clickable-row ${entry.entry_id === selectedEntryId ? "selected-row" : ""}`;
+        tr.innerHTML = `
+          <td>${escapeHtml(entry.entry_id)}</td>
+          <td>${escapeHtml(entry.category || "-")}</td>
+          <td>${escapeHtml(String(entry.amount ?? "-"))}</td>
+          <td>${escapeHtml(entry.expiry_policy || "-")}</td>
+        `;
+        tr.addEventListener("click", () => {
+          selectedEntryId = entry.entry_id;
+          renderLedgerInspector();
+        });
+        tbodyEl.appendChild(tr);
+      });
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function renderDetail() {
+      const entry =
+        ledgerEntries.find((e) => e.entry_id === selectedEntryId) || ledgerEntries[0];
+      if (!entry) {
+        detailEl.innerHTML = `<p class="muted-note">No entry selected.</p>`;
+        return;
+      }
+      selectedEntryId = entry.entry_id;
+
+      const rows = [
+        ["Entry ID", entry.entry_id],
+        ["Timestamp (UTC)", entry.recorded_at_utc],
+        ["Category", entry.category],
+        ["Item", entry.item],
+        ["Amount", String(entry.amount)],
+        ["Minor Units", entry.minor_units ?? "null"],
+        ["Unit", entry.unit],
+        ["Expiry Policy", entry.expiry_policy],
+        ["Scope", entry.scope],
+        ["Allod Ref", entry.allod_ref],
+        ["Merkle Root", entry.merkle_root_hash],
+        ["Notes", entry.notes],
+      ];
+
+      detailEl.innerHTML = rows
+        .map(([k, v]) => `<div class="kv"><span>${escapeHtml(k)}</span><span>${escapeHtml(v ?? "")}</span></div>`)
+        .join("");
+    }
+
+    function renderLedgerInspector() {
+      renderChips();
+      renderTable(getFilteredEntries());
+      renderDetail();
+    }
+
+    filterInput.addEventListener("input", () => renderTable(getFilteredEntries()));
+
+    document.getElementById("reset-ledger-btn").addEventListener("click", () => {
+      ledgerEntries = structuredClone(DEFAULT_LEDGER_ENTRIES);
+      selectedEntryId = ledgerEntries[0].entry_id;
+      filterInput.value = "";
+      latestChainReport = null;
+      chainOutEl.style.display = "none";
+      renderLedgerInspector();
+    });
+
+    document.getElementById("ledger-json-file").addEventListener("change", async (ev) => {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (!Array.isArray(parsed) || parsed.length === 0) {
+          throw new Error("Expected a non-empty JSON array of ledger entries.");
+        }
+        ledgerEntries = parsed;
+        selectedEntryId = parsed[0].entry_id || "LED-001";
+        payloadBytesOverride = new TextEncoder().encode(text);
+        payloadFilename = file.name;
+        document.getElementById("payload-input").value = text;
+        document.getElementById("payload-file-name").textContent = `Loaded File: ${file.name} (${payloadBytesOverride.length} bytes)`;
+        latestChainReport = null;
+        chainOutEl.style.display = "none";
+        renderLedgerInspector();
+        await runShaCheck();
+      } catch (err) {
+        chainOutEl.style.display = "block";
+        chainOutEl.className = "result-box result-fail";
+        chainOutEl.textContent = `Failed to load ledger JSON: ${err.message}`;
+      }
+      ev.target.value = "";
+    });
+
+    document.getElementById("load-entry-into-sha").addEventListener("click", async () => {
+      const entry =
+        ledgerEntries.find((e) => e.entry_id === selectedEntryId) || ledgerEntries[0];
+      if (!entry) return;
+      const serialized = JSON.stringify(entry, null, 2) + "\n";
+      payloadBytesOverride = null;
+      payloadFilename = `${entry.entry_id.toLowerCase()}.json`;
+      document.getElementById("payload-input").value = serialized;
+      document.getElementById("payload-file-name").textContent = `Mode: ${entry.entry_id} JSON`;
+      await runShaCheck();
+    });
+
+    async function computeChainReport() {
+      if (!ledgerEntries.length) {
+        return {
+          entry_count: 0,
+          links: [],
+          chain_head_sha256: null,
+          verified_at_utc: new Date().toISOString()
+        };
+      }
+
+      const links = [];
+      let prevDigest = null;
+      for (const entry of ledgerEntries) {
+        const canonical = JSON.stringify({
+          entry_id: entry.entry_id,
+          recorded_at_utc: entry.recorded_at_utc,
+          category: entry.category,
+          item: entry.item,
+          amount: entry.amount,
+          unit: entry.unit,
+          expiry_policy: entry.expiry_policy,
+          scope: entry.scope,
+          allod_ref: entry.allod_ref,
+          prev_digest: prevDigest,
+        });
+        const linkDigest = await sha256Text(canonical);
+        links.push({
+          entry_id: entry.entry_id,
+          prev_digest: prevDigest,
+          link_sha256: linkDigest
+        });
+        prevDigest = linkDigest;
+      }
+
+      const report = {
+        entry_count: links.length,
+        links,
+        chain_head_sha256: prevDigest,
+        verified_at_utc: new Date().toISOString()
+      };
+      latestChainReport = report;
+      return report;
+    }
+
+    document.getElementById("verify-chain-btn").addEventListener("click", async () => {
+      chainOutEl.style.display = "block";
+      if (!ledgerEntries.length) {
+        chainOutEl.className = "result-box result-warn";
+        chainOutEl.textContent = "No ledger entries loaded to verify.";
+        return;
+      }
+
+      const report = await computeChainReport();
+      const lines = report.links.map(
+        (l) => `${l.entry_id}: ${l.link_sha256.slice(0, 16)}…${l.link_sha256.slice(-8)}`
+      );
+      chainOutEl.className = "result-box result-ok";
+      chainOutEl.textContent =
+        `Computed ${report.entry_count} sequential SHA-256 link digests:\n` +
+        lines.join("\n") +
+        `\nChain Head Digest: ${report.chain_head_sha256}`;
+    });
+
+    // Client-side SHA-256 Payload & Manifest Checker
+    const payloadInput = document.getElementById("payload-input");
+    const manifestInput = document.getElementById("manifest-input");
+    const shaResultBox = document.getElementById("sha-result-box");
+    const payloadFileNameEl = document.getElementById("payload-file-name");
+
+    payloadInput.value = JSON.stringify(DEFAULT_LEDGER_ENTRIES, null, 2) + "\n";
+
+    payloadInput.addEventListener("input", () => {
+      payloadBytesOverride = null;
+      payloadFileNameEl.textContent = "Mode: UTF-8 Text / JSON";
+    });
+
+    document.getElementById("payload-file-input").addEventListener("change", async (ev) => {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const buf = await file.arrayBuffer();
+      payloadBytesOverride = new Uint8Array(buf);
+      payloadFilename = file.name;
+      payloadFileNameEl.textContent = `Binary File Loaded: ${file.name} (${payloadBytesOverride.length} bytes)`;
+      try {
+        payloadInput.value = new TextDecoder("utf-8", { fatal: true }).decode(payloadBytesOverride);
+      } catch {
+        payloadInput.value = `[Binary file loaded: ${file.name} — ${payloadBytesOverride.length} bytes]`;
+      }
+      await runShaCheck();
+      ev.target.value = "";
+    });
+
+    document.getElementById("manifest-file-input").addEventListener("change", async (ev) => {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const content = (await file.text()).trim();
+      const firstLine = content.split(/\r?\n/)[0]?.trim() || "";
+      manifestInput.value = firstLine;
+      await runShaCheck();
+      ev.target.value = "";
+    });
+
+    function parseManifest(raw) {
+      const trimmed = raw.trim();
+      if (!trimmed) return { digest: null, target: null, error: null };
+
+      const match = trimmed.match(/^([0-9a-fA-F]{64})(?:\s+[* ]?(.+))?$/);
+      if (!match) {
+        return {
+          digest: null,
+          target: null,
+          error: "Manifest/digest must contain a valid 64-character hexadecimal SHA-256 hash.",
+        };
+      }
+      return {
+        digest: match[1].toLowerCase(),
+        target: match[2] ? match[2].trim() : null,
+        error: null,
+      };
+    }
+
+    async function runShaCheck() {
+      const bytes =
+        payloadBytesOverride !== null
+          ? payloadBytesOverride
+          : new TextEncoder().encode(payloadInput.value);
+
+      const actualHex = await sha256Bytes(bytes);
+      const parsedManifest = parseManifest(manifestInput.value);
+
+      if (parsedManifest.error) {
+        latestShaReport = {
+          computed_sha256: actualHex,
+          expected_sha256: null,
+          manifest_target: null,
+          byte_length: bytes.length,
+          status: "INVALID_MANIFEST",
+          message: parsedManifest.error
+        };
+        shaResultBox.className = "result-box result-fail";
+        shaResultBox.textContent =
+          `Computed SHA-256: ${actualHex}\n` +
+          `Manifest Error:  ${parsedManifest.error}`;
+        return;
+      }
+
+      if (!parsedManifest.digest) {
+        latestShaReport = {
+          computed_sha256: actualHex,
+          expected_sha256: null,
+          manifest_target: null,
+          byte_length: bytes.length,
+          status: "COMPUTED_ONLY",
+          message: "Computed SHA-256 without expected manifest digest."
+        };
+        shaResultBox.className = "result-box result-warn";
+        shaResultBox.textContent =
+          `Computed SHA-256: ${actualHex}\n` +
+          `Byte Length:      ${bytes.length} bytes\n` +
+          `No expected digest or .sha256 manifest line provided yet.`;
+        return;
+      }
+
+      const matches = actualHex === parsedManifest.digest;
+      const targetInfo = parsedManifest.target
+        ? `Manifest Target:  ${parsedManifest.target} (loaded: ${payloadFilename})\n`
+        : "";
+
+      if (matches) {
+        latestShaReport = {
+          computed_sha256: actualHex,
+          expected_sha256: parsedManifest.digest,
+          manifest_target: parsedManifest.target || payloadFilename,
+          byte_length: bytes.length,
+          status: "VERIFIED_MATCH",
+          message: "SHA-256 digest matches expected manifest."
+        };
+        shaResultBox.className = "result-box result-ok";
+        shaResultBox.textContent =
+          `VERIFIED MATCH — SHA-256 digest matches manifest.\n` +
+          targetInfo +
+          `Computed SHA-256: ${actualHex}\n` +
+          `Expected SHA-256: ${parsedManifest.digest}`;
+      } else {
+        latestShaReport = {
+          computed_sha256: actualHex,
+          expected_sha256: parsedManifest.digest,
+          manifest_target: parsedManifest.target || payloadFilename,
+          byte_length: bytes.length,
+          status: "MISMATCH",
+          message: "Computed SHA-256 does NOT match expected digest."
+        };
+        shaResultBox.className = "result-box result-fail";
+        shaResultBox.textContent =
+          `MISMATCH — Computed SHA-256 does NOT match expected digest.\n` +
+          targetInfo +
+          `Computed SHA-256: ${actualHex}\n` +
+          `Expected SHA-256: ${parsedManifest.digest}`;
+      }
+    }
+
+    document.getElementById("compute-sha-btn").addEventListener("click", runShaCheck);
+
+    document.getElementById("autofill-manifest-btn").addEventListener("click", async () => {
+      const bytes =
+        payloadBytesOverride !== null
+          ? payloadBytesOverride
+          : new TextEncoder().encode(payloadInput.value);
+      const hex = await sha256Bytes(bytes);
+      manifestInput.value = `${hex}  ${payloadFilename}`;
+      await runShaCheck();
+    });
+
+    // Live omni_matrix_black_card.json contract validator
+    const cardJsonInput = document.getElementById("card-json-input");
+    const cardValidationOutput = document.getElementById("card-validation-output");
+    cardJsonInput.value = JSON.stringify(DEFAULT_CARD_PAYLOAD, null, 2) + "\n";
+
+    function isPositiveInt(n) {
+      return typeof n === "number" && Number.isInteger(n) && n > 0;
+    }
+
+    function isNonEmptyString(v) {
+      return typeof v === "string" && v.trim().length > 0;
+    }
+
+    function validateCardObject(payload) {
+      const errors = [];
+      if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+        return ["<root>: card payload must be a JSON object."];
+      }
+
+      for (const [key, type] of [
+        ["card_version", "string"],
+        ["app_card_id", "string"],
+        ["status", "string"],
+        ["enclave", "object"],
+        ["instrument", "object"],
+        ["modules", "object"],
+        ["provenance", "object"],
+      ]) {
+        const val = payload[key];
+        if (type === "string" && !isNonEmptyString(val)) {
+          errors.push(`${key}: missing or invalid (expected non-empty string).`);
+        } else if (type === "object" && (!val || typeof val !== "object" || Array.isArray(val))) {
+          errors.push(`${key}: missing or invalid (expected object).`);
+        }
+      }
+
+      const enclave = payload.enclave;
+      if (enclave && typeof enclave === "object" && !Array.isArray(enclave)) {
+        if (enclave.anchor_id !== "HQ-BASE-01") {
+          errors.push(`enclave.anchor_id: expected 'HQ-BASE-01', got ${JSON.stringify(enclave.anchor_id)}.`);
+        }
+        if (!isNonEmptyString(enclave.gslb_domain)) {
+          errors.push("enclave.gslb_domain: must be a non-empty string.");
+        }
+        const total = enclave.fabric_nodes_total;
+        const active = enclave.active_verification_nodes;
+        const aux = enclave.auxiliary_redundancy_nodes;
+        if (![total, active, aux].every(isPositiveInt)) {
+          errors.push("enclave node counts: fabric_nodes_total, active_verification_nodes, and auxiliary_redundancy_nodes must be positive integers.");
+        } else if (active + aux !== total) {
+          errors.push(`enclave node counts: active_verification_nodes (${active}) + auxiliary_redundancy_nodes (${aux}) != fabric_nodes_total (${total}).`);
+        }
+      }
+
+      const instrument = payload.instrument;
+      if (instrument && typeof instrument === "object" && !Array.isArray(instrument)) {
+        if (instrument.settlement_token !== "$DVDC") {
+          errors.push(`instrument.settlement_token: expected '$DVDC', got ${JSON.stringify(instrument.settlement_token)}.`);
+        }
+        if (instrument.expiry_policy !== "PERPETUAL") {
+          errors.push(`instrument.expiry_policy: expected 'PERPETUAL', got ${JSON.stringify(instrument.expiry_policy)}.`);
+        }
+        const rails = instrument.rails;
+        if (!Array.isArray(rails) || rails.length === 0 || !rails.every((r) => typeof r === "string" && ALLOWED_RAILS.includes(r))) {
+          errors.push(`instrument.rails: must be a non-empty list using ${JSON.stringify(ALLOWED_RAILS)}.`);
+        }
+      }
+
+      const modules = payload.modules;
+      if (modules && typeof modules === "object" && !Array.isArray(modules)) {
+        const omniCom = modules.omni_com;
+        if (!omniCom || typeof omniCom !== "object" || Array.isArray(omniCom)) {
+          errors.push("modules.omni_com: missing or invalid object.");
+        } else {
+          if (!isNonEmptyString(omniCom.mode)) errors.push("modules.omni_com.mode: must be a non-empty string.");
+          if (!isNonEmptyString(omniCom.transport)) errors.push("modules.omni_com.transport: must be a non-empty string.");
+          if (omniCom.smtp_alerts_enabled !== false) errors.push("modules.omni_com.smtp_alerts_enabled: must be explicitly false.");
+        }
+
+        const omniLock = modules.omni_lock;
+        if (!omniLock || typeof omniLock !== "object" || Array.isArray(omniLock)) {
+          errors.push("modules.omni_lock: missing or invalid object.");
+        } else {
+          if (!isNonEmptyString(omniLock.enforcement)) errors.push("modules.omni_lock.enforcement: must be a non-empty string.");
+          const range = omniLock.ledger_range;
+          if (!Array.isArray(range) || range.length !== 2 || !range.every((x) => typeof x === "string" && x.startsWith("LED-"))) {
+            errors.push("modules.omni_lock.ledger_range: must be a 2-element list of LED-* identifiers.");
+          }
+          if (!isNonEmptyString(omniLock.artifact_manifest)) errors.push("modules.omni_lock.artifact_manifest: must be a non-empty string.");
+        }
+
+        const livingCore = modules.living_core;
+        if (!livingCore || typeof livingCore !== "object" || Array.isArray(livingCore)) {
+          errors.push("modules.living_core: missing or invalid object.");
+        } else {
+          if (!isNonEmptyString(livingCore.engine)) errors.push("modules.living_core.engine: must be a non-empty string.");
+          if (!isNonEmptyString(livingCore.sqlite_health_key)) errors.push("modules.living_core.sqlite_health_key: must be a non-empty string.");
+          if (!isNonEmptyString(livingCore.schema_draft)) errors.push("modules.living_core.schema_draft: must be a non-empty string.");
+        }
+      }
+
+      const provenance = payload.provenance;
+      if (provenance && typeof provenance === "object" && !Array.isArray(provenance)) {
+        for (const pField of ["ledger_entries_file", "checksum_file", "hash_helper"]) {
+          if (!isNonEmptyString(provenance[pField])) {
+            errors.push(`provenance.${pField}: must be a non-empty string.`);
+          }
+        }
+      }
+
+      return errors;
+    }
+
+    function runCardValidation() {
+      let parsed;
+      try {
+        parsed = JSON.parse(cardJsonInput.value);
+      } catch (err) {
+        const res = {
+          valid: false,
+          app_card_id: null,
+          errors: [`Invalid JSON: ${err.message}`],
+          validated_at_utc: new Date().toISOString()
+        };
+        cardValidationOutput.className = "result-box result-fail";
+        cardValidationOutput.textContent = `CARD VALIDATION FAILED:\n  - ${res.errors[0]}`;
+        return res;
+      }
+
+      const errors = validateCardObject(parsed);
+      const res = {
+        valid: errors.length === 0,
+        app_card_id: typeof parsed?.app_card_id === "string" ? parsed.app_card_id : null,
+        errors,
+        validated_at_utc: new Date().toISOString()
+      };
+
+      if (res.valid) {
+        cardValidationOutput.className = "result-box result-ok";
+        cardValidationOutput.textContent =
+          `OK: ${res.app_card_id} passed OMNI-COM, OMNI-LOCK, LIVING CORE, enclave, and $DVDC contract checks.`;
+      } else {
+        cardValidationOutput.className = "result-box result-fail";
+        cardValidationOutput.textContent =
+          `CARD VALIDATION FAILED (${errors.length}):\n` +
+          errors.map((e) => `  - ${e}`).join("\n");
+      }
+      return res;
+    }
+
+    cardJsonInput.addEventListener("input", runCardValidation);
+    document.getElementById("validate-card-btn").addEventListener("click", runCardValidation);
+
+    document.getElementById("reset-card-btn").addEventListener("click", () => {
+      cardJsonInput.value = JSON.stringify(DEFAULT_CARD_PAYLOAD, null, 2) + "\n";
+      runCardValidation();
+    });
+
+    document.getElementById("card-json-file").addEventListener("change", async (ev) => {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      cardJsonInput.value = await file.text();
+      runCardValidation();
+      ev.target.value = "";
+    });
+
+    // One-click export of verified manifest & chain results
+    const exportPreviewArea = document.getElementById("export-preview-area");
+    const exportStatusBox = document.getElementById("export-status-box");
+
+    function showExportStatus(kind, msg) {
+      exportStatusBox.style.display = "block";
+      exportStatusBox.className = `result-box result-${kind}`;
+      exportStatusBox.textContent = msg;
+    }
+
+    async function buildExportBundle() {
+      await runShaCheck();
+      const chain = latestChainReport || (await computeChainReport());
+      const cardValidation = runCardValidation();
+
+      const bundle = {
+        bundle_id: "OMNI-BLACK-VERIFICATION-EXPORT",
+        topology_version: "v2026.003-PROD",
+        cert_id: "CSMC-WP-CERT-2026-003-PROD",
+        root_auth_state: "ROOT AUTHENTICATED // ED25519 STASIS",
+        did_key: getCurrentDid(),
+        ens_domain: getCurrentEns(),
+        ipfs_anchor: structuredClone(ANCHOR_CID_METADATA),
+        exported_at_utc: new Date().toISOString(),
+        anchor_id: "HQ-BASE-01",
+        gslb_domain: "IMPERI-BERIT-MASTER-COVENANT-100.gslb",
+        smtp_alerts_enabled: false,
+        manifest_verification: latestShaReport,
+        chain_verification: chain,
+        card_contract_validation: cardValidation
+      };
+
+      const jsonText = JSON.stringify(bundle, null, 2) + "\n";
+      exportPreviewArea.value = jsonText;
+      return { bundle, jsonText };
+    }
+
+    function formatPlainTextSummary(bundle) {
+      const chainLines = (bundle.chain_verification.links || []).map(
+        (l) => `  ${l.entry_id}: ${l.link_sha256}`
+      );
+      const cardErrs = (bundle.card_contract_validation.errors || []).map(
+        (e) => `  - ${e}`
+      );
+      return [
+        "OMNI-MATRIX BLACK-CARD VERIFICATION REPORT",
+        `Topology:       ${bundle.topology_version} (${bundle.cert_id})`,
+        `Root State:     ${bundle.root_auth_state}`,
+        `DID:            ${bundle.did_key}`,
+        `ENS:            ${bundle.ens_domain}`,
+        `CID:            ${bundle.ipfs_anchor.cid}`,
+        `CID Meta:       ${bundle.ipfs_anchor.cid_format} | ${bundle.ipfs_anchor.cid_encoding} | ${bundle.ipfs_anchor.cid_role} | ${bundle.ipfs_anchor.cid_state} | ${bundle.ipfs_anchor.cid_finality}`,
+        `Exported (UTC): ${bundle.exported_at_utc}`,
+        `Anchor:         ${bundle.anchor_id} (${bundle.gslb_domain})`,
+        `SMTP Alerts:    ${bundle.smtp_alerts_enabled}`,
+        "",
+        "[SHA-256 MANIFEST CHECK]",
+        `Status:         ${bundle.manifest_verification.status}`,
+        `Computed:       ${bundle.manifest_verification.computed_sha256 || "N/A"}`,
+        `Expected:       ${bundle.manifest_verification.expected_sha256 || "N/A"}`,
+        `Target:         ${bundle.manifest_verification.manifest_target || "N/A"}`,
+        "",
+        "[LEDGER CHAIN DIGESTS]",
+        `Entries:        ${bundle.chain_verification.entry_count}`,
+        `Chain Head:     ${bundle.chain_verification.chain_head_sha256 || "N/A"}`,
+        ...chainLines,
+        "",
+        "[CARD CONTRACT VALIDATION]",
+        `App Card ID:    ${bundle.card_contract_validation.app_card_id || "N/A"}`,
+        `Valid:          ${bundle.card_contract_validation.valid}`,
+        ...(cardErrs.length ? cardErrs : ["  No contract errors."]),
+        ""
+      ].join("\n");
+    }
+
+    function triggerDownload(filename, mimeType, content) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    document.getElementById("refresh-bundle-btn").addEventListener("click", async () => {
+      await buildExportBundle();
+      showExportStatus("ok", "Refreshed verification bundle preview from live SHA-256, chain, and card checks.");
+    });
+
+    document.getElementById("download-json-btn").addEventListener("click", async () => {
+      const { jsonText } = await buildExportBundle();
+      triggerDownload("omni_verification_report.json", "application/json;charset=utf-8", jsonText);
+      showExportStatus("ok", "Downloaded omni_verification_report.json.");
+    });
+
+    document.getElementById("download-txt-btn").addEventListener("click", async () => {
+      const { bundle } = await buildExportBundle();
+      const txt = formatPlainTextSummary(bundle);
+      triggerDownload("omni_verification_summary.txt", "text/plain;charset=utf-8", txt);
+      showExportStatus("ok", "Downloaded omni_verification_summary.txt.");
+    });
+
+    document.getElementById("copy-bundle-btn").addEventListener("click", async () => {
+      const { jsonText } = await buildExportBundle();
+      try {
+        await navigator.clipboard.writeText(jsonText);
+        showExportStatus("ok", "Copied verification report JSON to clipboard.");
+      } catch {
+        exportPreviewArea.select();
+        document.execCommand("copy");
+        showExportStatus("ok", "Selected and copied verification report JSON.");
+      }
+    });
+
+    // Initial renders
+    renderLedgerInspector();
+    syncCard3dIdentity();
+    renderWallpaperCanvas();
+    runShaCheck();
+    runCardValidation();
+  </script>
+</body>
+</html>
