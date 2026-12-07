@@ -1,0 +1,32 @@
+apiVersion: scion-xp.hq-base-01/v2026.003-PROD
+kind: ScionXpInfiltrationPolicy
+metadata:
+  name: scion-xp-strict-rejection-hq-base-01
+  enclave: HQ-BASE-01
+  issuer: https://xp.reserve
+  ens_anchor: THE.HOLY.HIGH.IMPERIAL.HOUSE.OF.DWD.ETH
+  contract_anchor: 0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48
+spec:
+  signature_algorithm: EdDSA
+  curve: Ed25519
+  scion_path_validation:
+    require_explicit_isd_as: true
+    allowed_isd_as:
+      - "1-ff00:0:1"
+    reject_unverified_hop_fields: true
+    reject_asymmetric_or_spoofed_routes: true
+  payload_and_infiltration_rejection:
+    reject_unknown_or_unauthenticated_encapsulations: true
+    reject_oversized_or_malformed_frames: true
+    max_frame_bytes: 65536
+    reject_suspicious_signatures_or_tags:
+      - "obliteratus"
+      - "stealth_ai_probe"
+      - "unauthorized_override"
+    require_ed25519_jws_on_control_frames: true
+  audit_and_observability:
+    worm_table: audit.oid4vci_gateway_events
+    event_on_rejection: SCION_XP_INFILTRATION_REJECTED
+    event_on_verified: SCION_XP_FRAME_VERIFIED
+    prometheus_counter_rejected: scion_xp_infiltration_rejected_total
+    prometheus_counter_verified: scion_xp_frames_verified_total
