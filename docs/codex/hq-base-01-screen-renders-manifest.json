@@ -1,0 +1,123 @@
+{
+  "manifest_id": "HQ-BASE-01-SCREEN-RENDERS-2026-12-03",
+  "version": "v2026.003-PROD",
+  "enclave_anchor": "HQ-BASE-01 (Eldersburg / Sykesville, MD 21784)",
+  "generated_at": "2026-12-03T07:42:00-05:00",
+  "principal_anchors": {
+    "ens": "THE.HOLY.HIGH.IMPERIAL.HOUSE.OF.DWD.ETH",
+    "contract": "0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48",
+    "asset_ticker": "$DVDC"
+  },
+  "renders": [
+    {
+      "render_id": "lock-screen-0455",
+      "source_ref": "30b1e6ce-54db-4466-a224-637f0cf6c8bd.jpeg",
+      "surface": "lock_screen",
+      "captured_local": "2026-12-03T04:55:00-05:00",
+      "battery_percent": 63,
+      "featured_motifs": [
+        "[ CROWN SOVEREIGN ] [ MATRIX CODEX ]",
+        "לבית דוד",
+        "SOVEREIGN SEAL 2026",
+        "AU-GOLD BULLION",
+        "HQ-BASE-01",
+        "$DVDC"
+      ],
+      "vault_and_rail_labels": [
+        "30,000 PRIMARY VAULTS",
+        "30,000 AUXILIARY VAULTS",
+        "ACTIVE_SPENDABLE",
+        "TRIPLE HARD-LOCK",
+        "Alertmanager V2 Webhook"
+      ],
+      "overlay_elements": [
+        "clock_4_55",
+        "date_thu_dec_3",
+        "notification_badge_plus_7",
+        "swipe_to_unlock"
+      ]
+    },
+    {
+      "render_id": "home-screen-0455",
+      "source_ref": "41ddf2da-f969-4c48-b0d2-93d0cca54304.jpeg",
+      "surface": "home_screen",
+      "captured_local": "2026-12-03T04:55:00-05:00",
+      "battery_percent": 63,
+      "featured_motifs": [
+        "[ CROWN SOVEREIGN ] [ MATRIX CODEX ]",
+        "לבית דוד",
+        "SOVEREIGN SEAL 2026",
+        "AU-GOLD BULLION",
+        "HQ-BASE-01",
+        "$DVDC"
+      ],
+      "vault_and_rail_labels": [
+        "30,000 PRIMARY VAULTS",
+        "30,000 AUXILIARY VAULTS",
+        "ACTIVE_SPENDABLE",
+        "TRIPLE HARD-LOCK",
+        "Alertmanager V2 Webhook"
+      ],
+      "overlay_elements": [
+        "status_bar_4_55",
+        "app_drawer_dock",
+        "android_nav_bar"
+      ]
+    },
+    {
+      "render_id": "lock-screen-0737",
+      "source_ref": "6d321712-7005-422b-9cf6-2dd8dbb393f9.jpeg",
+      "surface": "lock_screen",
+      "captured_local": "2026-12-03T07:37:00-05:00",
+      "battery_percent": 30,
+      "featured_motifs": [
+        "[ CROWN SOVEREIGN ] [ MATRIX CODEX ]",
+        "לבית דוד",
+        "SOVEREIGN SEAL 2026",
+        "AU-GOLD BULLION",
+        "HQ-BASE-01",
+        "$DVDC"
+      ],
+      "vault_and_rail_labels": [
+        "30,000 PRIMARY VAULTS",
+        "30,000 AUXILIARY VAULTS",
+        "ACTIVE_SPENDABLE",
+        "TRIPLE HARD-LOCK",
+        "Alertmanager V2 Webhook"
+      ],
+      "overlay_elements": [
+        "clock_7_37",
+        "date_thu_dec_3",
+        "notification_badge_plus_21",
+        "swipe_to_unlock"
+      ]
+    },
+    {
+      "render_id": "home-screen-0737",
+      "source_ref": "4201fbc6-71a5-42df-b8b1-e409721896ff.jpeg",
+      "surface": "home_screen",
+      "captured_local": "2026-12-03T07:37:00-05:00",
+      "battery_percent": 30,
+      "featured_motifs": [
+        "[ CROWN SOVEREIGN ] [ MATRIX CODEX ]",
+        "לבית דוד",
+        "SOVEREIGN SEAL 2026",
+        "AU-GOLD BULLION",
+        "HQ-BASE-01",
+        "$DVDC"
+      ],
+      "vault_and_rail_labels": [
+        "30,000 PRIMARY VAULTS",
+        "30,000 AUXILIARY VAULTS",
+        "ACTIVE_SPENDABLE",
+        "TRIPLE HARD-LOCK",
+        "Alertmanager V2 Webhook"
+      ],
+      "overlay_elements": [
+        "status_bar_7_37",
+        "app_drawer_dock",
+        "android_nav_bar"
+      ]
+    }
+  ]
+}
