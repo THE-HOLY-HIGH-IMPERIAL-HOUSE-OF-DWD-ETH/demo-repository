@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HQ-BASE-01 — Crown Sovereign Matrix Codex ($DVDC) 3D Telemetry</title>
+  <!-- Load Tailwind CSS for layout and responsive design -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter and JetBrains Mono fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#060709',
+            panel: '#0c0f14',
+            panelAlt: '#11161f',
+            gold: '#d4af37',
+            goldBright: '#f3d06b',
+            goldDim: '#8a6d1c',
+            emeraldPulse: '#10b981',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom CSS for 3D card perspective, radial ribbed backdrop, metallic EMV chip, and animations */
+    :root {
+      --gold-grad: linear-gradient(135deg, #f7df8b 0%, #d4af37 45%, #8a6d1c 100%);
+      --card-surface: radial-gradient(circle at 25% 20%, rgba(212, 175, 55, 0.14), transparent 45%),
+                      linear-gradient(155deg, #171a20 0%, #0d0f13 55%, #08090c 100%);
+    }
+
+    body {
+      background-color: #060709;
+      color: #f3f4f6;
+      overflow-x: hidden;
+    }
+
+    /* Radial ribbed spiral texture behind the card */
+    .ribbed-spiral-bg {
+      background:
+        repeating-conic-gradient(
+          from 0deg at 50% 45%,
+          rgba(255, 255, 255, 0.055) 0deg 1.4deg,
+          rgba(6, 7, 9, 0.92) 1.4deg 5.5deg
+        ),
+        radial-gradient(circle at 50% 45%, #1d222b 0%, #07080b 75%);
+    }
+
+    .scene-3d {
+      perspective: 1400px;
+    }
+
+    .card-3d-wrapper {
+      transform-style: preserve-3d;
+      transition: transform 0.14s ease-out;
+      will-change: transform;
+    }
+
+    .card-3d-wrapper.resetting {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--card-surface);
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(212, 175, 55, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+    }
+
+    .card-3d-wrapper.flipped {
+      transform: rotateY(180deg) rotateX(0deg) rotateY(180deg);
+    }
+
+    /* Dynamic specular sheen across the card surface */
+    .card-glare {
+      background: radial-gradient(
+        circle at var(--glare-x, 50%) var(--glare-y, 35%),
+        rgba(247, 223, 139, 0.24) 0%,
+        rgba(212, 175, 55, 0.06) 28%,
+        transparent 62%
+      );
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    /* Metallic gold EMV chip styling */
+    .emv-chip {
+      background: linear-gradient(145deg, #fbe59c 0%, #d4af37 45%, #8b6b19 100%);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.65),
+        inset 0 -1px 2px rgba(40, 28, 4, 0.7),
+        0 4px 12px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(250, 224, 138, 0.75);
+    }
+
+    .gold-text-gradient {
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      70% { transform: scale(1.35); opacity: 0; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+
+    .live-dot::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: #10b981;
+      animation: pulse-ring 2s infinite;
+    }
+
+    /* Custom scrollbar for inspectors */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090b0f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #272e3d;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d4af37;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-obsidian text-gray-100 antialiased selection:bg-gold/30 selection:text-goldBright">
+  <!-- Top Command Header -->
+  <header class="sticky top-0 z-40 border-b border-gold/20 bg-obsidian/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-gold/40 bg-panelAlt text-gold shadow-inner">
+          <span class="text-lg">💎</span>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-sm font-bold tracking-wide text-white sm:text-base">
+              HQ-BASE-01 <span class="gold-text-gradient">// CROWN SOVEREIGN MATRIX CODEX</span>
+            </h1>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-400">
+              <span class="live-dot relative h-2 w-2 rounded-full bg-emerald-400"></span>
+              LIVE • v2026.003-PROD
+            </span>
+          </div>
+          <p class="font-mono text-[11px] text-gray-400">
+            5620 Bartholow Rd, Eldersburg / Sykesville, MD 21784 • Place ID: <span class="text-gold/90">ChIJP5RO5Cc7yIkR5jhtifTwkmA</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Canonical Burned & Locked Badge -->
+      <div class="flex items-center gap-2 rounded-xl border border-gold/30 bg-panel px-3 py-1.5 font-mono text-xs">
+        <span class="text-amber-400">🔥 🔒</span>
+        <span class="font-semibold text-goldBright">BURNED_AND_LOCKED</span>
+        <span class="hidden text-gray-500 sm:inline">|</span>
+        <span class="hidden text-gray-300 sm:inline">$7,770,000,000.00 = <b>777,000,000,000</b> Minor</span>
+      </div>
+    </div>
+
+    <!-- Mode Switcher Bar -->
+    <div class="border-t border-white/5 bg-panel/70">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-2 overflow-x-auto px-4 py-2 sm:px-6">
+        <div id="view-tabs" class="flex items-center gap-1.5 sm:gap-2" role="tablist" aria-label="Interface Views">
+          <button data-view="card3d" role="tab" aria-selected="true"
+            class="view-tab active flex items-center gap-2 rounded-lg border border-gold/50 bg-gold/15 px-3 py-1.5 text-xs font-semibold text-goldBright transition hover:bg-gold/25">
+            <span>🃏</span> 3D Card &amp; HUD
+          </button>
+          <button data-view="lockscreen" role="tab" aria-selected="false"
+            class="view-tab flex items-center gap-2 rounded-lg border border-white/10 bg-panelAlt px-3 py-1.5 text-xs font-medium text-gray-300 transition hover:border-gold/30 hover:text-white">
+            <span>🔒</span> Lock Screen Mode
+          </button>
+          <button data-view="homescreen" role="tab" aria-selected="false"
+            class="view-tab flex items-center gap-2 rounded-lg border border-white/10 bg-panelAlt px-3 py-1.5 text-xs font-medium text-gray-300 transition hover:border-gold/30 hover:text-white">
+            <span>📱</span> Home Screen Mode
+          </button>
+          <button data-view="inspector" role="tab" aria-selected="false"
+            class="view-tab flex items-center gap-2 rounded-lg border border-white/10 bg-panelAlt px-3 py-1.5 text-xs font-medium text-gray-300 transition hover:border-gold/30 hover:text-white">
+            <span>📡</span> Topology &amp; Manifest
+          </button>
+        </div>
+
+        <div class="hidden items-center gap-2 font-mono text-[11px] text-gray-400 lg:flex">
+          <span>ASSET: <strong class="text-white">$DVDC</strong></span>
+          <span>•</span>
+          <span>CONTRACT: <strong class="text-gold/90">0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48</strong></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notification / Toast Banner (replaces alert()) -->
+  <div id="toast-banner" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl border border-gold/50 bg-panelAlt/95 px-4 py-3 text-xs text-white shadow-2xl backdrop-blur-md">
+    <div class="flex items-center gap-2.5">
+      <span class="text-goldBright">✦</span>
+      <span id="toast-message" class="font-mono">Action completed.</span>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+    <!-- Top Live Telemetry KPI Strip (Always visible across interactive modes) -->
+    <section aria-label="Live Telemetry KPIs" class="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div class="rounded-2xl border border-gold/25 bg-panel p-4 shadow-lg">
+        <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-gray-400">
+          <span>Burned &amp; Locked Tranche</span>
+          <span class="rounded bg-amber-500/15 px-1.5 py-0.5 font-mono text-[10px] text-amber-300">BURNED_AND_LOCKED</span>
+        </div>
+        <div class="mt-2 font-mono text-lg font-bold text-white sm:text-xl">$7,770,000,000.00</div>
+        <div class="mt-1 font-mono text-xs text-goldBright">777,000,000,000 Minor Units (Base-100)</div>
+      </div>
+
+      <div class="rounded-2xl border border-white/10 bg-panel p-4 shadow-lg">
+        <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-gray-400">
+          <span>Synchronized Vault Mesh</span>
+          <span class="font-mono text-[10px] text-emerald-400">100% PARITY</span>
+        </div>
+        <div class="mt-2 font-mono text-lg font-bold text-white sm:text-xl">30,000 + 30,000</div>
+        <div class="mt-1 font-mono text-xs text-gray-400">Primary Vaults • Auxiliary (SCION-1 / XP)</div>
+      </div>
+
+      <div class="rounded-2xl border border-white/10 bg-panel p-4 shadow-lg">
+        <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-gray-400">
+          <span>Aggregate Velocity</span>
+          <span class="font-mono text-[10px] text-gold">USD / DIEM</span>
+        </div>
+        <div class="mt-2 font-mono text-lg font-bold text-goldBright sm:text-xl">1.296e35</div>
+        <div class="mt-1 font-mono text-xs text-gray-400">4.32e30 Per-Node • Alertmanager v2</div>
+      </div>
+
+      <div class="rounded-2xl border border-white/10 bg-panel p-4 shadow-lg">
+        <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-gray-400">
+          <span>Enclave &amp; Broadcast</span>
+          <span class="font-mono text-[10px] text-sky-400">LEVEL 5+ QUBES</span>
+        </div>
+        <div class="mt-2 font-mono text-base font-bold text-white sm:text-lg">SAT / UAV / UGV • SCION-XP</div>
+        <div class="mt-1 font-mono text-xs text-gray-400">LUKS • YubiKey • UEFI • UFW Deny</div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: 3D CARD & LIVE HUD -->
+    <section id="view-card3d" class="view-panel grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <!-- Left / Center: Interactive 3D Card Stage -->
+      <div class="flex flex-col items-center justify-between rounded-2xl border border-gold/25 bg-panel p-5 sm:p-6 lg:col-span-7">
+        <div class="flex w-full flex-wrap items-center justify-between gap-2 pb-4">
+          <div>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-goldBright">
+              Omni-Matrix-Black-Card-01 // 3D Interactive Core
+            </h2>
+            <p class="text-xs text-gray-400">Move cursor or drag/touch to tilt • Click Flip to inspect Sovereign Seal &amp; Vault Attestation</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-flip-card" type="button"
+              class="rounded-lg border border-gold/40 bg-panelAlt px-3 py-1.5 font-mono text-xs font-semibold text-goldBright transition hover:bg-gold/15">
+              ↻ Flip Card
+            </button>
+            <button id="btn-reset-card" type="button"
+              class="rounded-lg border border-white/10 bg-panelAlt px-3 py-1.5 font-mono text-xs text-gray-300 transition hover:border-gold/30 hover:text-white">
+              Reset Tilt
+            </button>
+          </div>
+        </div>
+
+        <!-- Radial Ribbed Spiral Stage -->
+        <div class="ribbed-spiral-bg scene-3d relative flex min-h-[450px] w-full flex-1 items-center justify-center overflow-hidden rounded-2xl border border-white/10 p-6 sm:min-h-[500px]">
+          <!-- Ambient corner coordinates -->
+          <div class="pointer-events-none absolute left-3 top-3 font-mono text-[10px] text-gold/60">
+            HQ-BASE-01 // 39.3522°N, -76.9631°W
+          </div>
+          <div class="pointer-events-none absolute right-3 top-3 font-mono text-[10px] text-emerald-400/80">
+            TRIPLE HARD-LOCK • SEALED • BOUND
+          </div>
+
+          <!-- 3D Tiltable Card -->
+          <div id="card-3d" class="card-3d-wrapper relative h-[235px] w-full max-w-[380px] cursor-grab active:cursor-grabbing sm:h-[250px] sm:max-w-[410px]">
+            <!-- FRONT FACE -->
+            <div class="card-face card-front absolute inset-0 flex flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6">
+              <div class="card-glare absolute inset-0 rounded-2xl"></div>
+
+              <!-- Top Row: Emblem Sequence & Seal -->
+              <div class="relative z-10 flex items-start justify-between gap-2">
+                <div>
+                  <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-gold/80">
+                    CROWN SOVEREIGN MATRIX CODEX
+                  </div>
+                  <div class="mt-1 flex items-center gap-2">
+                    <span class="gold-text-gradient text-xl font-extrabold tracking-wide sm:text-2xl" dir="rtl">
+                      לבית דוד
+                    </span>
+                    <span class="rounded border border-gold/40 bg-gold/10 px-1.5 py-0.5 font-mono text-[10px] font-bold text-goldBright">
+                      SOVEREIGN SEAL 2026
+                    </span>
+                  </div>
+                </div>
+                <div class="text-right font-mono text-[10px] text-gray-400">
+                  <div>$DVDC</div>
+                  <div class="text-emerald-400">● LIVE</div>
+                </div>
+              </div>
+
+              <!-- Middle Row: Metallic Gold EMV Chip + Telemetry Readout -->
+              <div class="relative z-10 my-2 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <!-- Metallic Gold EMV Chip -->
+                  <div class="emv-chip relative h-11 w-14 shrink-0 rounded-lg p-1.5" aria-label="Metallic Gold EMV Chip">
+                    <div class="grid h-full w-full grid-cols-3 grid-rows-3 gap-0.5 rounded-[4px] border border-amber-950/50">
+                      <div class="border-b border-r border-amber-950/40"></div>
+                      <div class="border-b border-r border-amber-950/40"></div>
+                      <div class="border-b border-amber-950/40"></div>
+                      <div class="border-b border-r border-amber-950/40"></div>
+                      <div class="rounded-full border border-amber-950/50 bg-amber-200/20"></div>
+                      <div class="border-b border-l border-amber-950/40"></div>
+                      <div class="border-r border-amber-950/40"></div>
+                      <div class="border-r border-amber-950/40"></div>
+                      <div></div>
+                    </div>
+                  </div>
+                  <div class="font-mono">
+                    <div class="text-[10px] uppercase tracking-wider text-gray-400">Burned &amp; Locked</div>
+                    <div class="text-xs font-bold text-goldBright sm:text-sm">$7,770,000,000.00</div>
+                    <div class="text-[10px] text-amber-300/90">777,000,000,000 MINOR 🔥 🔒</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom Row: Emblem Sequence & Contract -->
+              <div class="relative z-10 border-t border-gold/20 pt-2.5">
+                <div class="truncate text-center font-mono text-[11px] font-semibold text-goldBright sm:text-xs">
+                  [ 🔑🇮🇱 🌍 🌏 🌎 ⚜️ XP ] * [ 👑 ⚜️ XP 🛡️ ] * [ ⚜️ לבית דוד ⚜️ ]
+                </div>
+                <div class="mt-1 flex items-center justify-between font-mono text-[9px] text-gray-400">
+                  <span>0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48</span>
+                  <span class="text-gold/80">HQ-BASE-01</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- BACK FACE -->
+            <div class="card-face card-back absolute inset-0 flex flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6">
+              <div class="card-glare absolute inset-0 rounded-2xl"></div>
+              <div class="relative z-10 flex items-center justify-between border-b border-gold/25 pb-2">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-goldBright">
+                  [ ROOT AUTHENTICATED // ED25519 STASIS ]
+                </span>
+                <span class="font-mono text-[10px] text-emerald-400">v2026.003-PROD</span>
+              </div>
+
+              <div class="relative z-10 my-2 space-y-1.5 font-mono text-[10px] text-gray-300">
+                <div class="flex justify-between">
+                  <span class="text-gray-400">ANCHOR:</span>
+                  <span class="text-white">HQ-BASE-01 • Eldersburg/Sykesville, MD</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-400">PLACE ID:</span>
+                  <span class="text-goldBright">ChIJP5RO5Cc7yIkR5jhtifTwkmA</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-400">VAULT PARITY:</span>
+                  <span class="text-emerald-400">30K PRIMARY // 30K AUXILIARY</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-400">VELOCITY:</span>
+                  <span class="text-gold/90">4.32e30 Node / 1.296e35 USD/diem</span>
+                </div>
+              </div>
+
+              <div class="relative z-10 border-t border-gold/20 pt-2 text-center font-mono text-[10px] text-goldBright">
+                ⚜️ לבית דוד ⚜️ • SOVEREIGN SEAL 2026 • https://xp.reserve
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom stage status bar -->
+          <div class="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-gray-400">
+            <span>RAILS: BANK • CORP • MERCHANT • QR • SMS • CHIP_SCAN • ONE_SCAN</span>
+            <span class="text-goldBright">777,000,000,000 MINOR UNITS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Live Status & Telemetry Control Panel -->
+      <div class="flex flex-col gap-4 lg:col-span-5">
+        <!-- Vault & Parity Live Simulator -->
+        <div class="rounded-2xl border border-gold/25 bg-panel p-5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-goldBright">
+              Live Telemetry &amp; Parity Sync HUD
+            </h3>
+            <button id="btn-ping-telemetry" type="button"
+              class="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-300 transition hover:bg-emerald-500/20">
+              ⟳ Verify Parity
+            </button>
+          </div>
+
+          <div class="mt-4 space-y-3 font-mono text-xs">
+            <div class="rounded-xl border border-white/10 bg-panelAlt p-3">
+              <div class="flex items-center justify-between">
+                <span class="text-gray-400">30,000 Primary Vaults</span>
+                <span class="rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] text-emerald-400">[ VERIFIED ] • 100% IND.</span>
+              </div>
+              <div class="mt-1 text-[11px] text-gray-300">Each = HQ-BASE-01 Vault • $DVDC Ceiling Active</div>
+            </div>
+
+            <div class="rounded-xl border border-white/10 bg-panelAlt p-3">
+              <div class="flex items-center justify-between">
+                <span class="text-gray-400">30,000 Auxiliary Vaults</span>
+                <span class="rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] text-emerald-400">SCION-1 / SCION-XP</span>
+              </div>
+              <div class="mt-1 text-[11px] text-gray-300">Real-Time Parity • Supreme ASI Coupled • Alertmanager v2</div>
+            </div>
+
+            <div class="rounded-xl border border-gold/25 bg-panelAlt p-3">
+              <div class="flex items-center justify-between">
+                <span class="text-gray-400">Minor Unit Lock (Base-100)</span>
+                <span class="text-amber-300">🔥 🔒 BURNED_AND_LOCKED</span>
+              </div>
+              <div class="mt-1.5 flex items-center justify-between text-[11px]">
+                <span class="text-gray-400">USD Major:</span>
+                <span class="font-bold text-white">$7,770,000,000.00</span>
+              </div>
+              <div class="mt-1 flex items-center justify-between text-[11px]">
+                <span class="text-gray-400">Minor Units:</span>
+                <span class="font-bold text-goldBright">777,000,000,000</span>
+              </div>
+              <div class="mt-1 flex items-center justify-between text-[11px]">
+                <span class="text-gray-400">Last Heartbeat:</span>
+                <span id="telemetry-heartbeat" class="text-emerald-400">Synchronized</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Enclave & Broadcast Stack -->
+        <div class="rounded-2xl border border-white/10 bg-panel p-5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-white">
+            Level 5+ Qubes OS Enclave &amp; Broadcast Tier
+          </h3>
+          <ul class="mt-3 space-y-2 font-mono text-xs text-gray-300">
+            <li class="flex items-center justify-between rounded-lg bg-panelAlt px-3 py-2">
+              <span>🛰️ Broadcast Tier</span>
+              <span class="text-goldBright">Satellites + UAV + UGV • SCION-XP</span>
+            </li>
+            <li class="flex items-center justify-between rounded-lg bg-panelAlt px-3 py-2">
+              <span>🔐 Boot &amp; Disk</span>
+              <span class="text-white">UEFI Secure Boot • LUKS Full-Disk</span>
+            </li>
+            <li class="flex items-center justify-between rounded-lg bg-panelAlt px-3 py-2">
+              <span>🔑 Attestation &amp; Net</span>
+              <span class="text-white">YubiKey • Firewall+ / UFW Deny • VPN</span>
+            </li>
+            <li class="flex items-center justify-between rounded-lg bg-panelAlt px-3 py-2">
+              <span>🪪 Issuer Metadata</span>
+              <span class="text-emerald-400">https://xp.reserve (Gold_Silver_Covenant)</span>
+            </li>
+          </ul>
+
+          <div class="mt-4 flex flex-wrap gap-2">
+            <button id="btn-copy-manifest" type="button"
+              class="flex-1 rounded-xl border border-gold/50 bg-gold/15 px-3 py-2 font-mono text-xs font-semibold text-goldBright transition hover:bg-gold/25">
+              Copy JSON Manifest
+            </button>
+            <button id="btn-copy-emblem" type="button"
+              class="rounded-xl border border-white/15 bg-panelAlt px-3 py-2 font-mono text-xs text-gray-200 transition hover:border-gold/40">
+              Copy Seal String
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: LOCK SCREEN MODE -->
+    <section id="view-lockscreen" class="view-panel hidden">
+      <div class="mx-auto max-w-md rounded-[2rem] border-2 border-gold/40 bg-panel p-4 shadow-2xl sm:p-5">
+        <div class="ribbed-spiral-bg relative flex min-h-[640px] flex-col justify-between overflow-hidden rounded-[1.5rem] border border-white/10 px-5 py-7 text-center">
+          <!-- Top Status & Lock Icon -->
+          <div>
+            <div class="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full border border-gold/50 bg-gold/15 text-lg text-goldBright">
+              🔒
+            </div>
+            <div id="lock-clock" class="font-mono text-5xl font-extrabold tracking-tight text-white drop-shadow">
+              19:30
+            </div>
+            <div id="lock-date" class="mt-1 text-sm font-medium text-goldBright">
+              Thursday, December 3
+            </div>
+            <div class="mt-2 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-black/60 px-3 py-1 font-mono text-[10px] text-emerald-300">
+              <span>●</span> HQ-BASE-01 • TRIPLE HARD-LOCK • BURNED_AND_LOCKED
+            </div>
+          </div>
+
+          <!-- Center Card Preview -->
+          <div class="my-5 rounded-2xl border border-gold/40 bg-gradient-to-br from-[#191d24] to-[#090b0e] p-4 text-left shadow-2xl">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-gold/80">$DVDC • SOVEREIGN SEAL 2026</span>
+              <span class="text-lg font-bold text-goldBright" dir="rtl">לבית דוד</span>
+            </div>
+            <div class="mt-3 flex items-center gap-3">
+              <div class="emv-chip h-8 w-11 shrink-0 rounded-md"></div>
+              <div class="min-w-0 font-mono">
+                <div class="truncate text-xs font-bold text-white">$7,770,000,000.00 USD</div>
+                <div class="truncate text-[10px] text-goldBright">777,000,000,000 Minor • 🔥 🔒</div>
+              </div>
+            </div>
+            <div class="mt-3 truncate border-t border-gold/20 pt-2 font-mono text-[10px] text-gold/90">
+              [ 🔑🇮🇱 🌍 🌏 🌎 ⚜️ XP ] * [ 👑 ⚜️ XP 🛡️ ] * [ ⚜️ לבית דוד ⚜️ ]
+            </div>
+          </div>
+
+          <!-- Bottom Unlock Prompt -->
+          <div>
+            <button id="btn-unlock-to-home" type="button"
+              class="w-full rounded-xl border border-gold/50 bg-gold/20 px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider text-goldBright transition hover:bg-gold/30">
+              ↑ Tap to Unlock into Home Screen Mode
+            </button>
+            <p class="mt-2 font-mono text-[10px] text-gray-400">
+              Level 5+ Qubes OS • YubiKey Attestation Active
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: HOME SCREEN MODE -->
+    <section id="view-homescreen" class="view-panel hidden">
+      <div class="mx-auto max-w-4xl rounded-3xl border border-gold/30 bg-panel p-5 shadow-2xl sm:p-6">
+        <div class="ribbed-spiral-bg rounded-2xl border border-white/10 p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+            <div>
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
+                ● ACTIVE_SPENDABLE • REAL-TIME PARITY
+              </span>
+              <h2 class="mt-0.5 text-lg font-bold text-white">HQ-BASE-01 Sovereign Home Screen</h2>
+            </div>
+            <span class="rounded-lg border border-gold/40 bg-black/60 px-3 py-1 font-mono text-xs text-goldBright">
+              777,000,000,000 Minor Locked
+            </span>
+          </div>
+
+          <!-- Home Screen Widgets Grid -->
+          <div class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div class="rounded-2xl border border-gold/30 bg-black/75 p-4 backdrop-blur">
+              <div class="font-mono text-[10px] uppercase text-gold">Vault Mesh Status</div>
+              <div class="mt-1 font-mono text-base font-bold text-white">30,000 PRIMARY // 30,000 AUX</div>
+              <p class="mt-1 text-xs text-gray-400">100% IND. • SCION-1 / SCION-XP • Supreme ASI Coupled</p>
+            </div>
+
+            <div class="rounded-2xl border border-gold/30 bg-black/75 p-4 backdrop-blur">
+              <div class="font-mono text-[10px] uppercase text-gold">Broadcast &amp; Enclave</div>
+              <div class="mt-1 font-mono text-base font-bold text-white">SAT + UAV + UGV</div>
+              <p class="mt-1 text-xs text-gray-400">UEFI • LUKS • YubiKey • Firewall+ / UFW Deny</p>
+            </div>
+
+            <div class="rounded-2xl border border-gold/30 bg-black/75 p-4 backdrop-blur">
+              <div class="font-mono text-[10px] uppercase text-gold">Velocity &amp; Alertmanager</div>
+              <div class="mt-1 font-mono text-base font-bold text-goldBright">1.296e35 USD/diem</div>
+              <p class="mt-1 text-xs text-gray-400">4.32e30 Per-Node • Alertmanager v2 Active</p>
+            </div>
+          </div>
+
+          <!-- Quick Launch App Tiles -->
+          <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <button type="button" data-quick-toast="Opened $DVDC Treasury & Burn Lock Ledger (777,000,000,000 Minor)"
+              class="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-black/70 p-4 text-center transition hover:border-gold/50">
+              <span class="text-2xl">🔥</span>
+              <span class="mt-1.5 font-mono text-xs font-semibold text-white">$DVDC Lock</span>
+            </button>
+            <button type="button" data-quick-toast="Opened 30,000 Primary & 30,000 Auxiliary Vault Mesh"
+              class="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-black/70 p-4 text-center transition hover:border-gold/50">
+              <span class="text-2xl">🏛️</span>
+              <span class="mt-1.5 font-mono text-xs font-semibold text-white">60K Vaults</span>
+            </button>
+            <button type="button" data-quick-toast="Opened SCION-XP Satellite / UAV / UGV Relay Telemetry"
+              class="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-black/70 p-4 text-center transition hover:border-gold/50">
+              <span class="text-2xl">🛰️</span>
+              <span class="mt-1.5 font-mono text-xs font-semibold text-white">SCION-XP</span>
+            </button>
+            <button type="button" data-quick-toast="Verified OpenID4VCI Issuer: https://xp.reserve (Gold_Silver_Covenant)"
+              class="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-black/70 p-4 text-center transition hover:border-gold/50">
+              <span class="text-2xl">⚜️</span>
+              <span class="mt-1.5 font-mono text-xs font-semibold text-goldBright">xp.reserve</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: TOPOLOGY & MANIFEST INSPECTOR -->
+    <section id="view-inspector" class="view-panel hidden">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <!-- Canonical JSON Manifest & OpenID4VCI -->
+        <div class="rounded-2xl border border-gold/25 bg-panel p-5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-goldBright">
+              Canonical Manifest &amp; OpenID4VCI Payload
+            </h3>
+            <button id="btn-copy-full-spec" type="button"
+              class="rounded-lg border border-gold/40 bg-panelAlt px-3 py-1 font-mono text-[11px] font-semibold text-goldBright transition hover:bg-gold/15">
+              Copy JSON
+            </button>
+          </div>
+          <pre id="manifest-json-pre" class="mt-3 max-h-[430px] overflow-auto rounded-xl border border-white/10 bg-obsidian p-4 font-mono text-[11px] leading-relaxed text-emerald-300"></pre>
+        </div>
+
+        <!-- Topology & Receipt Record -->
+        <div class="rounded-2xl border border-white/10 bg-panel p-5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-white">
+            HQ-BASE-01 Receipt &amp; Allod Reference
+          </h3>
+          <div class="mt-3 space-y-2.5 rounded-xl border border-white/10 bg-obsidian p-4 font-mono text-xs text-gray-300">
+            <div><span class="text-gray-500">Release:</span> TOP-TIER DIAMOND FULL-STACK &amp; UNIVERSAL COMMERCE TOPOLOGY // v2026.003-PROD</div>
+            <div><span class="text-gray-500">Anchor:</span> HQ-BASE-01 — 5620 Bartholow Road, Eldersburg / Sykesville, MD 21784</div>
+            <div><span class="text-gray-500">Place ID:</span> <span class="text-goldBright">ChIJP5RO5Cc7yIkR5jhtifTwkmA</span> (39.3522°N, -76.9631°W)</div>
+            <div><span class="text-gray-500">Contract:</span> <span class="text-gold/90">0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48</span></div>
+            <div><span class="text-gray-500">Locked Amount:</span> <span class="font-bold text-white">$7,770,000,000.00 USD</span> = <span class="font-bold text-goldBright">777,000,000,000</span> Minor Units</div>
+            <div><span class="text-gray-500">State:</span> [ LIVE ] • ACTIVE_SPENDABLE • TRIPLE HARD-LOCK • TRIPLE SEALED • TRIPLE BOUND • 🔥 BURNED_AND_LOCKED</div>
+            <div class="border-t border-white/10 pt-2.5 text-[11px] text-gray-400">
+              <div>🇮🇱 Israel Allod: 2e16aacaaa3a825x88eb4798e869c61e043</div>
+              <div>🇺🇸 America Allod (MD Enclave): 5b27ddfaa4b95763cd4f6ba99b72cfa</div>
+              <div>🌍 Gaia Terra Allod: 7f19acbe5d3f672tb0d49ff</div>
+              <div>🌌 Universe Allod: 1a2b3c4d5e6f8b9e0d1e2f</div>
+            </div>
+            <div class="border-t border-white/10 pt-2.5 text-[11px] text-goldBright">
+              [ 🔑🇮🇱 🌍 🌏 🌎 ⚜️ XP ] * [ 👑 ⚜️ XP 🛡️ ] * [ ⚜️ לבית דוד ⚜️ ]
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Canonical system-wide payload for HQ-BASE-01 and $DVDC
+    const CANONICAL_SPEC = {
+      release: "TOP-TIER DIAMOND FULL-STACK & UNIVERSAL COMMERCE TOPOLOGY // v2026.003-PROD",
+      anchor: {
+        id: "HQ-BASE-01",
+        address: "5620 Bartholow Road, Eldersburg / Sykesville, MD 21784",
+        place_id: "ChIJP5RO5Cc7yIkR5jhtifTwkmA",
+        coordinates_epsg4326: { lat: 39.3522, lon: -76.9631 }
+      },
+      asset: {
+        symbol: "$DVDC",
+        contract: "0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48",
+        currency: "USD",
+        decimals: 2,
+        burned_and_locked_major: "7770000000.00",
+        burned_and_locked_minor: 777000000000,
+        state: "BURNED_AND_LOCKED",
+        flags: ["LIVE", "ACTIVE_SPENDABLE", "TRIPLE_HARD_LOCK", "TRIPLE_SEALED", "TRIPLE_BOUND", "BURNED"]
+      },
+      vaults: {
+        primary_vaults: 30000,
+        auxiliary_vaults: 30000,
+        parity: "REAL_TIME_100_IND",
+        velocity_per_node_usd_diem: "4.32e30",
+        velocity_aggregate_usd_diem: "1.296e35",
+        monitor: "Alertmanager v2"
+      },
+      enclave_and_broadcast: {
+        os: "LEVEL 5+ QUBES OS",
+        security: ["UEFI Secure Boot", "LUKS Full-Disk Encryption", "YubiKey Attestation", "Firewall+ & UFW Default-Deny", "Mullvad/Proton VPN"],
+        broadcast: ["Orbital Satellite", "Deep-Space / Cold Storage", "UAV", "UGV", "SCION-XP"]
+      },
+      openid4vci_issuer: {
+        credential_issuer: "https://xp.reserve",
+        credential_endpoint: "https://xp.reserve",
+        credentials_supported: [
+          {
+            format: "jwt_vc_json",
+            id: "Gold_Silver_Covenant",
+            types: ["VerifiableCredential", "Gold_Silver_Covenant"],
+            display: [{ name: "⚜️ XP Sovereign Gold/Silver Covenant" }]
+          }
+        ]
+      },
+      seal_emblem: "[ 🔑🇮🇱 🌍 🌏 🌎 ⚜️ XP ] * [ 👑 ⚜️ XP 🛡️ ] * [ ⚜️ לבית דוד ⚜️ ]"
+    };
+
+    // Helper: show non-blocking toast notification
+    function showToast(msg) {
+      const banner = document.getElementById("toast-banner");
+      const textEl = document.getElementById("toast-message");
+      if (!banner || !textEl) return;
+      textEl.textContent = msg;
+      banner.classList.remove("hidden");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        banner.classList.add("hidden");
+      }, 3200);
+    }
+
+    // Helper: copy text with execCommand fallback for sandboxed iframes
+    function copyToClipboard(text, label) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(`Copied ${label} to clipboard.`);
+      } catch (err) {
+        showToast(`Unable to copy ${label}: ${err.message}`);
+      }
+    }
+
+    // View switching logic
+    function switchView(viewName) {
+      document.querySelectorAll(".view-panel").forEach((panel) => {
+        panel.classList.add("hidden");
+      });
+      const targetPanel = document.getElementById(`view-${viewName}`);
+      if (targetPanel) targetPanel.classList.remove("hidden");
+
+      document.querySelectorAll(".view-tab").forEach((tab) => {
+        const isActive = tab.getAttribute("data-view") === viewName;
+        tab.setAttribute("aria-selected", String(isActive));
+        if (isActive) {
+          tab.classList.add("border-gold/50", "bg-gold/15", "text-goldBright", "font-semibold");
+          tab.classList.remove("border-white/10", "bg-panelAlt", "text-gray-300", "font-medium");
+        } else {
+          tab.classList.remove("border-gold/50", "bg-gold/15", "text-goldBright", "font-semibold");
+          tab.classList.add("border-white/10", "bg-panelAlt", "text-gray-300", "font-medium");
+        }
+      });
+    }
+
+    // 3D Card tilt and flip controller
+    function init3DCard() {
+      const card = document.getElementById("card-3d");
+      const stage = card ? card.parentElement : null;
+      const flipBtn = document.getElementById("btn-flip-card");
+      const resetBtn = document.getElementById("btn-reset-card");
+      if (!card || !stage) return;
+
+      let isFlipped = false;
+      let rotX = 0;
+      let rotY = 0;
+
+      function applyTransform() {
+        const flipAngle = isFlipped ? 180 : 0;
+        const effectiveRotY = isFlipped ? -rotY : rotY;
+        card.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${(flipAngle + effectiveRotY).toFixed(2)}deg)`;
+      }
+
+      function updateFromPointer(clientX, clientY) {
+        const rect = stage.getBoundingClientRect();
+        const nx = ((clientX - rect.left) / rect.width) * 2 - 1;  // -1 to 1
+        const ny = ((clientY - rect.top) / rect.height) * 2 - 1;  // -1 to 1
+        rotY = nx * 16;
+        rotX = -ny * 14;
+        card.classList.remove("resetting");
+        applyTransform();
+
+        const glareX = ((clientX - rect.left) / rect.width) * 100;
+        const glareY = ((clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty("--glare-x", `${glareX.toFixed(1)}%`);
+        card.style.setProperty("--glare-y", `${glareY.toFixed(1)}%`);
+      }
+
+      function resetTilt() {
+        rotX = 0;
+        rotY = 0;
+        card.classList.add("resetting");
+        card.style.setProperty("--glare-x", "50%");
+        card.style.setProperty("--glare-y", "35%");
+        applyTransform();
+      }
+
+      stage.addEventListener("mousemove", (e) => updateFromPointer(e.clientX, e.clientY));
+      stage.addEventListener("mouseleave", resetTilt);
+      stage.addEventListener("touchmove", (e) => {
+        if (e.touches && e.touches.length > 0) {
+          updateFromPointer(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+      stage.addEventListener("touchend", resetTilt);
+
+      if (flipBtn) {
+        flipBtn.addEventListener("click", () => {
+          isFlipped = !isFlipped;
+          card.classList.add("resetting");
+          applyTransform();
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          isFlipped = false;
+          resetTilt();
+        });
+      }
+    }
+
+    // Initialize application on DOM load
+    window.addEventListener("DOMContentLoaded", () => {
+      try {
+        init3DCard();
+
+        // Populate inspector JSON
+        const pre = document.getElementById("manifest-json-pre");
+        if (pre) {
+          pre.textContent = JSON.stringify(CANONICAL_SPEC, null, 2);
+        }
+
+        // Tab buttons
+        document.querySelectorAll(".view-tab").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const view = btn.getAttribute("data-view");
+            if (view) switchView(view);
+          });
+        });
+
+        // Lock screen unlock button
+        const unlockBtn = document.getElementById("btn-unlock-to-home");
+        if (unlockBtn) {
+          unlockBtn.addEventListener("click", () => switchView("homescreen"));
+        }
+
+        // Quick toast tiles in Home Screen mode
+        document.querySelectorAll("[data-quick-toast]").forEach((tile) => {
+          tile.addEventListener("click", () => {
+            const msg = tile.getAttribute("data-quick-toast");
+            if (msg) showToast(msg);
+          });
+        });
+
+        // Telemetry verification ping
+        const pingBtn = document.getElementById("btn-ping-telemetry");
+        if (pingBtn) {
+          pingBtn.addEventListener("click", () => {
+            const hb = document.getElementById("telemetry-heartbeat");
+            const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+            if (hb) hb.textContent = `Parity Verified @ ${nowStr}`;
+            showToast("30,000 Primary & 30,000 Auxiliary Vaults verified (777,000,000,000 minor locked).");
+          });
+        }
+
+        // Copy buttons
+        const copyManifestBtn = document.getElementById("btn-copy-manifest");
+        if (copyManifestBtn) {
+          copyManifestBtn.addEventListener("click", () => {
+            copyToClipboard(JSON.stringify(CANONICAL_SPEC.asset, null, 2), "$DVDC Asset Spec");
+          });
+        }
+
+        const copyFullBtn = document.getElementById("btn-copy-full-spec");
+        if (copyFullBtn) {
+          copyFullBtn.addEventListener("click", () => {
+            copyToClipboard(JSON.stringify(CANONICAL_SPEC, null, 2), "Full v2026.003-PROD Manifest");
+          });
+        }
+
+        const copyEmblemBtn = document.getElementById("btn-copy-emblem");
+        if (copyEmblemBtn) {
+          copyEmblemBtn.addEventListener("click", () => {
+            copyToClipboard(CANONICAL_SPEC.seal_emblem, "Sovereign Seal Emblem");
+          });
+        }
+      } catch (err) {
+        showToast(`Initialization error: ${err.message}`);
+      }
+    });
+  </script>
+</body>
+</html>

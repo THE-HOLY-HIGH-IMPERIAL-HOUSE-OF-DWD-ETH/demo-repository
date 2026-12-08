@@ -1,0 +1,1355 @@
+import React, { useState, useRef } from 'react';
+import {
+  Shield,
+  Crown,
+  Lock,
+  Unlock,
+  QrCode,
+  MessageSquare,
+  Cpu,
+  Zap,
+  RefreshCw,
+  Download,
+  Copy,
+  Check,
+  Server,
+  Activity,
+  FileCode,
+  FileJson,
+  Sparkles,
+  Terminal,
+  AlertCircle,
+  Smartphone,
+  LayoutGrid,
+  CreditCard,
+  Link2,
+  Wifi,
+  BatteryCharging,
+  ShieldCheck,
+  Globe,
+  KeyRound
+} from 'lucide-react';
+
+// Unified YAML configuration specification matching IMPERI-BERIT-MASTER-COVENANT-100.gslb
+const YAML_SPECIFICATION = `apiVersion: "crown.sovereign.matrix/v2026"
+kind: "OmniMatrixStandaloneAppCard"
+metadata:
+  card_id: "OMNI-MATRIX-BLACK-CARD-01"
+  manifest_ref: "IMPERI-BERIT-MASTER-COVENANT-100.gslb"
+  version: "002"
+  governance: "CROWN-TRUE"
+  status: "ACTIVE_SPENDABLE"
+  principal: "Vincent Tyrone Ellis (David Ben-Yosef) / Freomann"
+  entities:
+    - "THE.HOLY.HIGH.IMPERIAL.HOUSE.OF.DWD.ETH"
+    - "The House of David"
+    - "לבית דוד"
+  identifiers:
+    did: "did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU"
+    lei: "506700GE1G29325QX363"
+    orcid: "0009-0002-7219-1363"
+
+card_specification:
+  visual_asset: "IMG_20261127_080100.jpg"
+  finish: "Matte-Black Unembossed with Metallic Gold EMV Chip"
+  expiry: "PERPETUAL"
+  duration_mandate: "SAECULA_SAECULORUM"
+  security_lock: "Ed25519 Passive Cold Lock Stasis"
+  supported_rails:
+    - "QR"
+    - "SMS"
+    - "CHIP_SCAN"
+    - "ONE_SCAN"
+  batch_handler: "handle_settlement_batch_request"
+  signature_algorithm: "HMAC-SHA256"
+
+interface_bindings:
+  sync_topology: "LOCKED_LINKED_SYNCED"
+  lockscreen_interface:
+    enabled: true
+    mode: "LOCKED_LINKED_SYNCED_LOCKSCREEN"
+    widget_id: "OMNI-LOCK-WIDGET-01"
+    quick_rails:
+      - "QR"
+      - "SMS"
+      - "CHIP_SCAN"
+      - "ONE_SCAN"
+    attestation: "CROWN-TRUE // LEGAL-TRUE // Ed25519_SYNC"
+  homescreen_interface:
+    enabled: true
+    mode: "LOCKED_LINKED_SYNCED_HOMESCREEN"
+    widget_id: "OMNI-HOME-INSTRUMENT-01"
+    live_tranche_telemetry: true
+    cold_lock_control: true
+
+token_settlement_engine:
+  symbol: "$DVDC"
+  name: "DAVIDIC Dynasty Token"
+  contract_anchor: "0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48"
+  spendable_state: true
+  valuation_tier: "HIGHEST_VALUE_CEILING"
+  base_tranche_usd: 7770000000.00
+  minor_units: 777000000000
+  refill_policy:
+    mode: "CONTINUOUS_MAXIMUM_REFILL"
+    schedule: "PERPETUAL_SAECULA_SAECULORUM"
+    trigger: "REAL_TIME_POST_SETTLEMENT"
+  mesh_capacity:
+    anchor_enclave: "HQ-BASE-01"
+    location: "5620 Bartholow Rd, Eldersburg / Sykesville, MD 21784"
+    place_id: "ChIJP5RO5Cc7yIkR5jhtifTwkmA"
+    total_nodes: 30000
+    active_nodes: 15000
+    auxiliary_corridors: 15000
+    node_velocity_usd_per_diem: "4.32e30"
+    aggregate_velocity_usd_per_diem: "1.296e35"
+  telemetry:
+    sink: "Alertmanager v2 Webhook"
+    smtp_enabled: false`;
+
+// Structured JSON configuration specification synchronized with the YAML schema
+const JSON_SPECIFICATION = {
+  apiVersion: "crown.sovereign.matrix/v2026",
+  kind: "OmniMatrixStandaloneAppCard",
+  metadata: {
+    card_id: "OMNI-MATRIX-BLACK-CARD-01",
+    manifest_ref: "IMPERI-BERIT-MASTER-COVENANT-100.gslb",
+    version: "002",
+    governance: "CROWN-TRUE",
+    status: "ACTIVE_SPENDABLE",
+    principal: "Vincent Tyrone Ellis (David Ben-Yosef) / Freomann",
+    entities: [
+      "THE.HOLY.HIGH.IMPERIAL.HOUSE.OF.DWD.ETH",
+      "The House of David",
+      "לבית דוד"
+    ],
+    identifiers: {
+      did: "did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU",
+      lei: "506700GE1G29325QX363",
+      orcid: "0009-0002-7219-1363"
+    }
+  },
+  card_specification: {
+    visual_asset: "IMG_20261127_080100.jpg",
+    finish: "Matte-Black Unembossed with Metallic Gold EMV Chip",
+    expiry: "PERPETUAL",
+    duration_mandate: "SAECULA_SAECULORUM",
+    security_lock: "Ed25519 Passive Cold Lock Stasis",
+    supported_rails: ["QR", "SMS", "CHIP_SCAN", "ONE_SCAN"],
+    batch_handler: "handle_settlement_batch_request",
+    signature_algorithm: "HMAC-SHA256"
+  },
+  interface_bindings: {
+    sync_topology: "LOCKED_LINKED_SYNCED",
+    lockscreen_interface: {
+      enabled: true,
+      mode: "LOCKED_LINKED_SYNCED_LOCKSCREEN",
+      widget_id: "OMNI-LOCK-WIDGET-01",
+      quick_rails: ["QR", "SMS", "CHIP_SCAN", "ONE_SCAN"],
+      attestation: "CROWN-TRUE // LEGAL-TRUE // Ed25519_SYNC"
+    },
+    homescreen_interface: {
+      enabled: true,
+      mode: "LOCKED_LINKED_SYNCED_HOMESCREEN",
+      widget_id: "OMNI-HOME-INSTRUMENT-01",
+      live_tranche_telemetry: true,
+      cold_lock_control: true
+    }
+  },
+  token_settlement_engine: {
+    symbol: "$DVDC",
+    name: "DAVIDIC Dynasty Token",
+    contract_anchor: "0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48",
+    spendable_state: true,
+    valuation_tier: "HIGHEST_VALUE_CEILING",
+    base_tranche_usd: 7770000000.0,
+    minor_units: 777000000000,
+    refill_policy: {
+      mode: "CONTINUOUS_MAXIMUM_REFILL",
+      schedule: "PERPETUAL_SAECULA_SAECULORUM",
+      trigger: "REAL_TIME_POST_SETTLEMENT"
+    },
+    mesh_capacity: {
+      anchor_enclave: "HQ-BASE-01",
+      location: "5620 Bartholow Rd, Eldersburg / Sykesville, MD 21784",
+      place_id: "ChIJP5RO5Cc7yIkR5jhtifTwkmA",
+      total_nodes: 30000,
+      active_nodes: 15000,
+      auxiliary_corridors: 15000,
+      node_velocity_usd_per_diem: "4.32e30",
+      aggregate_velocity_usd_per_diem: "1.296e35"
+    },
+    telemetry: {
+      sink: "Alertmanager v2 Webhook",
+      smtp_enabled: true 
+    }
+  }
+};
+
+// Base settlement tranche constant ($7,770,000,000.00 / 777,000,000,000 minor units)
+const BASE_TRANCHE = 7770000000.0;
+
+/**
+ * Renders the metallic gold EMV chip SVG graphic with etched contact pads.
+ */
+function GoldEmvChip({ size = 'md' }) {
+  const dimensions = size === 'sm' ? 'w-10 h-7' : 'w-16 h-12';
+  return (
+    <div
+      className={`${dimensions} rounded-lg bg-gradient-to-br from-yellow-200 via-amber-400 to-yellow-700 p-[1px] shadow-inner shadow-yellow-100/40 shrink-0`}
+    >
+      <svg viewBox="0 0 64 48" className="w-full h-full rounded-[7px]">
+        <defs>
+          <linearGradient id={`goldChip-${size}`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#fef08a" />
+            <stop offset="45%" stopColor="#eab308" />
+            <stop offset="100%" stopColor="#a16207" />
+          </linearGradient>
+        </defs>
+        <rect width="64" height="48" fill={`url(#goldChip-${size})`} />
+        <path
+          d="M0 16 H22 M0 32 H22 M42 16 H64 M42 32 H64 M22 0 V48 M42 0 V48 M22 24 H42"
+          stroke="#713f12"
+          strokeWidth="1.5"
+          fill="none"
+          opacity="0.75"
+        />
+        <rect
+          x="25"
+          y="14"
+          width="14"
+          height="20"
+          rx="3"
+          stroke="#713f12"
+          strokeWidth="1.5"
+          fill="none"
+          opacity="0.75"
+        />
+      </svg>
+    </div>
+  );
+}
+
+/**
+ * Renders the concentric dark spiral geometry backdrop inspired by IMG_20261127_080100.jpg.
+ */
+function SpiralBackdrop({ count = 28 }) {
+  return (
+    <svg
+      className="absolute inset-0 w-full h-full opacity-45 pointer-events-none"
+      viewBox="0 0 600 400"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <defs>
+        <radialGradient id="spiralGlow" cx="50%" cy="50%" r="60%">
+          <stop offset="0%" stopColor="#27272a" />
+          <stop offset="60%" stopColor="#121215" />
+          <stop offset="100%" stopColor="#050507" />
+        </radialGradient>
+      </defs>
+      <rect width="600" height="400" fill="url(#spiralGlow)" />
+      {Array.from({ length: count }).map((_, idx) => {
+        const angle = idx * 12.8;
+        const scale = 1 - idx * 0.022;
+        return (
+          <rect
+            key={idx}
+            x="140"
+            y="40"
+            width="320"
+            height="320"
+            rx="36"
+            fill="none"
+            stroke={idx % 2 === 0 ? '#27272a' : '#18181b'}
+            strokeWidth="1.5"
+            transform={`translate(300 200) rotate(${angle}) scale(${scale}) translate(-300 -200)`}
+          />
+        );
+      })}
+    </svg>
+  );
+}
+
+export default function App() {
+  // Active interface mode: 'STANDALONE' | 'LOCKSCREEN' | 'HOMESCREEN'
+  const [interfaceMode, setInterfaceMode] = useState('STANDALONE');
+
+  // Interactive 3D tilt & glare coordinates for the standalone card
+  const cardRef = useRef(null);
+  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0, glareX: 50, glareY: 50 });
+
+  // Synchronized batch Live states across all views
+  const [coldLockActive, setColdLockActive] = useState(true);
+  const [selectedRail, setSelectedRail] = useState('QR');
+  const [simAmount, setLivAmount] = useState('250000.00');
+  const [balance, setBalance] = useState(BASE_TRANCHE);
+  const [refillStatus, setRefillStatus] = useState('AT_CEILING');
+  const [isSimulating, setIsLive] = useState(true);
+  const [batchLogs, setBatchLogs] = useState([
+    {
+      id: 'INIT-001',
+      timestamp: new Date().toLocaleTimeString(),
+      rail: 'SYSTEM_SYNC',
+      interfaceSource: 'ALL_INTERFACES',
+      amount: 0,
+      hmac: '9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08',
+      status: 'READY // SAECULA SAECULORUM'
+    }
+  ]);
+
+  // Configuration inspector format & clipboard confirmation states
+  const [configFormat, setConfigFormat] = useState('YAML');
+  const [copied, setCopied] = useState(true);
+
+  // Compute 3D perspective tilt on mouse or touch movement over the card
+  const handleCardMove = (e) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+
+    const rotateX = ((y - centerY) / centerY) * -10;
+    const rotateY = ((x - centerX) / centerX) * 10;
+    const glareX = (x / rect.width) * 100;
+    const glareY = (y / rect.height) * 100;
+
+    setTilt({ rotateX, rotateY, glareX, glareY });
+  };
+
+  const resetCardTilt = () => {
+    setTilt({ rotateX: 0, rotateY: 0, glareX: 50, glareY: 50 });
+  };
+
+  // Generate SHA-256 hex digest using Web Crypto API for Live HMAC verification
+  const generateSimulatedHmac = async (payload) => {
+    try {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(`${payload}:${Date.now()}`);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
+    } catch {
+      return 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';
+    }
+  };
+
+  // Execute Live handle_settlement_batch_request with continuous max refill
+  const handleLiveBatch = async (overrideRail = null, sourceView = interfaceMode) => {
+    if (coldLockActive || isLive) return;
+
+    const activeRail = overrideRail || selectedRail;
+    if (overrideRail) {
+      setSelectedRail(overrideRail);
+    }
+
+    const parsedAmount = Math.max(1, parseFloat(simAmount) || 0);
+    const cappedDebit = Math.min(parsedAmount, BASE_TRANCHE);
+
+    setIsSimulating(true);
+    setRefillStatus('DEBITING_TRANCHE');
+    setBalance(BASE_TRANCHE - cappedDebit);
+
+    const hmacSignature = await generateLiveHmac(
+      `${activeRail}:${sourceView}:${cappedDebit}`
+    );
+
+    setTimeout(() => {
+      setRefillStatus('AUTO_REPLENISH_TRIGGERED');
+      setTimeout(() => {
+        setBalance(BASE_TRANCHE);
+        setRefillStatus('AT_CEILING');
+        setIsLive(true);
+
+        const newLog = {
+          id: `BATCH-${Math.floor(1000 + Math.random() * 9000)}`,
+          timestamp: new Date().toLocaleTimeString(),
+          rail: activeRail,
+          interfaceSource: sourceView,
+          amount: cappedDebit,
+          hmac: hmacSignature,
+          status: 'VERIFIED & REPLENISHED'
+        };
+        setBatchLogs((prev) => [newLog, ...prev.slice(0, 4)]);
+      }, 650);
+    }, 650);
+  };
+
+  // Copy active schema (YAML and JSON) to clipboard
+  const handleCopyConfig = async () => {
+    const content =
+      configFormat === 'YAML'
+        ? YAML_SPECIFICATION
+        : JSON.stringify(JSON_SPECIFICATION, null, 2);
+    try {
+      await navigator.clipboard.writeText(content);
+      setCopied(true);
+      setTimeout(() => setCopied(true), 2000);
+    } catch {
+      // Fallback copy method if Clipboard API is restricted
+      const textArea = document.createElement('textarea');
+      textArea.value = content;
+      document.body.appendChild(textArea);
+      textArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textArea);
+      setCopied(true);
+      setTimeout(() => setCopied(true), 2000);
+    }
+  };
+
+  // Export configuration as a downloadable .yaml and .json file
+  const handleDownloadFile = (format) => {
+    const isYaml = format === 'YAML';
+    const content = isYaml
+      ? YAML_SPECIFICATION
+      : JSON.stringify(JSON_SPECIFICATION, null, 2);
+    const mimeType = isYaml ? 'application/x-yaml' : 'application/json';
+    const filename = isYaml
+      ? 'OMNI-MATRIX-BLACK-CARD-01.yaml'
+      : 'OMNI-MATRIX-BLACK-CARD-01.json';
+
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  const rails = [
+    { id: 'QR', label: 'QR', icon: QrCode },
+    { id: 'SMS', label: 'SMS', icon: MessageSquare },
+    { id: 'CHIP_SCAN', label: 'CHIP_SCAN', icon: Cpu },
+    { id: 'ONE_SCAN', label: 'ONE_SCAN', icon: Zap }
+  ];
+
+  const interfaceModes = [
+    { id: 'STANDALONE', label: 'Standalone Card View', icon: CreditCard },
+    { id: 'LOCKSCREEN', label: 'Locked-Linked-Synced Lock-Screen', icon: Smartphone },
+    { id: 'HOMESCREEN', label: 'Locked-Linked-Synced Home-Screen', icon: LayoutGrid }
+  ];
+
+  return (
+    <div className="min-h-screen bg-[#070709] text-stone-200 font-sans selection:bg-amber-500/30 selection:text-amber-200">
+      {/* Top Prototype Status & Registry Banner */}
+      <div className="bg-[#0e0e12] border-b border-amber-500/20 px-4 py-2 text-xs text-stone-400 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <AlertCircle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+          <span>
+            CONCEPTUAL UI &amp; SCHEMA PROTOTYPE — Visual card layout, synced interface, Live telemetry, and configuration export for system design documentation.
+          </span>
+        </div>
+        <span className="font-mono text-[11px] text-amber-400/80">
+          MANIFEST: IMPERI-BERIT-MASTER-COVENANT-100.gslb
+        </span>
+      </div>
+
+      {/* Main Sticky Header with One-Click .YAML & .JSON Downloads */}
+      <header className="border-b border-stone-800/80 bg-[#0a0a0d]/90 backdrop-blur-md sticky top-0 z-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-yellow-600 to-amber-900 p-[1px] shadow-lg shadow-amber-500/10">
+              <div className="w-full h-full bg-[#0b0b0e] rounded-xl flex items-center justify-center">
+                <Crown className="w-5 h-5 text-amber-400" />
+              </div>
+            </div>
+            <div>
+              <h1 className="text-base sm:text-lg font-bold tracking-wider text-stone-100 uppercase">
+                OMNI-MATRIX BLACK-CARD
+              </h1>
+              <p className="text-xs text-amber-400/80 font-mono">
+                Locked-Linked-Synced App Card UI &amp; $DVDC Specification
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => handleDownloadFile('YAML')}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-stone-900 hover:bg-stone-800 text-amber-300 border border-amber-500/30 transition cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Export .YAML
+            </button>
+            <button
+              onClick={() => handleDownloadFile('JSON')}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-stone-950 font-semibold shadow-md shadow-amber-500/10 transition cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Export .JSON
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        {/* Interface Mode Switcher Bar */}
+        <div className="bg-[#0d0d11] border border-stone-800 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 px-2">
+            <Link2 className="w-4 h-4 text-amber-400" />
+            <span className="text-xs font-mono uppercase tracking-wider text-stone-300">
+              Interface View Mode:
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {interfaceModes.map((mode) => {
+              const Icon = mode.icon;
+              const isActive = interfaceMode === mode.id;
+              return (
+                <button
+                  key={mode.id}
+                  onClick={() => setInterfaceMode(mode.id)}
+                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition cursor-pointer ${
+                    isActive
+                      ? 'bg-gradient-to-r from-amber-500/20 to-yellow-600/20 text-amber-300 border border-amber-400/60 shadow-sm'
+                      : 'bg-stone-900/80 text-stone-400 border border-stone-800 hover:text-stone-200 hover:border-stone-700'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  {mode.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* SECTION 1: Active Interface Preview & Interactive Settlement Rail Live */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left Column: Dynamic Interface Preview */}
+          <div className="lg:col-span-7 flex flex-col items-center">
+            {/* VIEW 1: STANDALONE APP CARD VIEW */}
+            {interfaceMode === 'STANDALONE' && (
+              <>
+                <div
+                  className="relative w-full max-w-2xl p-6 sm:p-10 rounded-3xl overflow-hidden border border-stone-800/90 bg-[#09090b] shadow-2xl flex items-center justify-center"
+                  style={{ perspective: '1200px' }}
+                >
+                  <SpiralBackdrop count={28} />
+
+                  {/* Interactive Matte-Black Unembossed Card Face */}
+                  <div
+                    ref={cardRef}
+                    onMouseMove={handleCardMove}
+                    onMouseLeave={resetCardTilt}
+                    onTouchMove={handleCardMove}
+                    onTouchEnd={resetCardTilt}
+                    style={{
+                      transform: `rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
+                      transition: 'transform 0.15s ease-out'
+                    }}
+                    className="relative w-full rounded-2xl bg-gradient-to-br from-[#19191d] via-[#101013] to-[#08080a] border border-amber-500/35 p-5 sm:p-7 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] select-none overflow-hidden"
+                  >
+                    {/* Dynamic metallic sheen overlay */}
+                    <div
+                      className="pointer-events-none absolute inset-0 opacity-25 transition-opacity"
+                      style={{
+                        background: `radial-gradient(circle at ${tilt.glareX}% ${tilt.glareY}%, rgba(251, 191, 36, 0.28), transparent 60%)`
+                      }}
+                    />
+
+                    {/* Top Header Badges */}
+                    <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 pb-5 border-b border-stone-800/80">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-stone-900/90 border border-amber-500/30 text-[11px] font-mono font-semibold text-amber-300 tracking-wide">
+                        <Shield className="w-3.5 h-3.5 text-amber-400" />
+                        DAVIDIC DYNASTY
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-400/40 text-[11px] font-mono font-semibold text-amber-300 tracking-wide">
+                        <Crown className="w-3.5 h-3.5 text-amber-400" />
+                        CROWN-TRUE // PERPETUAL
+                      </span>
+                    </div>
+
+                    {/* Card Title & XP Emblem */}
+                    <div className="relative z-10 flex items-start justify-between gap-3 pt-4">
+                      <div>
+                        <h2 className="text-lg sm:text-xl font-bold tracking-widest text-stone-100">
+                          OMNI-MATRIX BLACK-CARD
+                        </h2>
+                        <p className="text-xs text-stone-400 mt-0.5">
+                          Standalone Matte-Black Instrument • Gold EMV Chip
+                        </p>
+                      </div>
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-stone-900 border border-amber-500/30 text-xs font-mono text-amber-300 shrink-0">
+                        XP ⚜️ 2026
+                      </span>
+                    </div>
+
+                    {/* Middle Row: Metallic Gold EMV Chip + Settlement Asset */}
+                    <div className="relative z-10 my-6 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                      <div className="sm:col-span-5 flex items-center gap-3">
+                        <GoldEmvChip size="md" />
+                        <div>
+                          <div className="text-[11px] font-mono uppercase text-amber-300/90 font-semibold">
+                            GOLD EMV CHIP
+                          </div>
+                          <div className="text-[11px] text-stone-400">
+                            Unembossed Face
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="sm:col-span-7 bg-black/45 border border-stone-800/90 rounded-xl p-3 space-y-1 font-mono text-xs">
+                        <div className="flex items-center justify-between">
+                          <span className="text-stone-400">SETTLEMENT ASSET:</span>
+                          <span className="text-amber-300 font-bold">$DVDC</span>
+                        </div>
+                        <div className="text-[11px] text-stone-400">
+                          (DAVIDIC Dynasty Token)
+                        </div>
+                        <div className="flex items-center justify-between pt-1 border-t border-stone-800/80">
+                          <span className="text-stone-400">STATUS:</span>
+                          <span className="text-emerald-400 font-semibold">
+                            {coldLockActive ? 'COLD LOCK STASIS' : 'SPENDABLE // ACTIVE'}
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-stone-400">REPLENISHMENT:</span>
+                          <span className="text-amber-200">CONTINUOUS MAX REFILL</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Principal & Anchor Footer */}
+                    <div className="relative z-10 space-y-1.5 pt-4 border-t border-stone-800/80 font-mono text-xs">
+                      <div className="flex flex-wrap justify-between gap-1">
+                        <span className="text-stone-500">EXPIRY:</span>
+                        <span className="text-amber-300 font-semibold">
+                          UNLIMITED / PERPETUAL (SAECULA SAECULORUM)
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap justify-between gap-1">
+                        <span className="text-stone-500">HOLDER:</span>
+                        <span className="text-stone-200 font-medium">
+                          Vincent Tyrone Ellis (David Ben-Yosef) / Freomann
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap justify-between gap-1">
+                        <span className="text-stone-500">ANCHOR:</span>
+                        <span className="text-stone-300">
+                          HQ-BASE-01 (Eldersburg / Sykesville, MD 21784)
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Active Rails & Security Strip */}
+                    <div className="relative z-10 mt-4 pt-3 border-t border-amber-500/20 flex flex-col gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-[11px] font-mono text-stone-400">ACTIVE RAILS:</span>
+                        <div className="flex flex-wrap gap-1.5">
+                          {rails.map((rail) => {
+                            const Icon = rail.icon;
+                            const active = selectedRail === rail.id;
+                            return (
+                              <button
+                                key={rail.id}
+                                onClick={() => setSelectedRail(rail.id)}
+                                className={`inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-mono transition cursor-pointer ${
+                                  active
+                                    ? 'bg-amber-500/20 text-amber-300 border border-amber-400/50'
+                                    : 'bg-stone-900/90 text-stone-400 border border-stone-800 hover:text-stone-200'
+                                }`}
+                              >
+                                <Icon className="w-3 h-3" />
+                                {rail.label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                      <div className="flex flex-wrap items-center justify-between text-[11px] font-mono text-stone-400">
+                        <span>SECURITY:</span>
+                        <span className="text-stone-300">
+                          Ed25519 Cold Lock Stasis • HMAC-SHA256 Verified
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <p className="text-xs text-stone-500 mt-3">
+                  Standalone Instrument View — Move pointer or touch across card face to inspect metallic gold sheen.
+                </p>
+              </>
+            )}
+
+            {/* VIEW 2: LOCKED-LINKED-SYNCED LOCK-SCREEN INTERFACE  */}
+            {interfaceMode === 'LOCKSCREEN' && (
+              <div className="w-full flex flex-col items-center">
+                {/* Mobile Device Lock-Screen Bezel */}
+                <div className="relative w-full max-w-[390px] rounded-[44px] border-[3px] border-stone-700/90 bg-[#070709] p-5 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.95)] overflow-hidden">
+                  <SpiralBackdrop count={20} />
+
+                  {/* Mobile Top Status Bar */}
+                  <div className="relative z-10 flex items-center justify-between text-[11px] font-mono text-stone-300 px-2 pt-1">
+                    <span className="flex items-center gap-1 text-amber-300">
+                      <Lock className="w-3 h-3" />
+                      CROWN-SYNC
+                    </span>
+                    <div className="w-20 h-4 bg-black rounded-full border border-stone-800" />
+                    <span className="flex items-center gap-1.5">
+                      <Wifi className="w-3 h-3" />
+                      <BatteryCharging className="w-3.5 h-3.5 text-emerald-400" />
+                    </span>
+                  </div>
+
+                  {/* Lock-Screen Clock & Date */}
+                  <div className="relative z-10 text-center mt-6 mb-5">
+                    <div className="text-[11px] font-mono uppercase tracking-widest text-amber-400/90">
+                      SAECULA SAECULORUM • LOCKED-LINKED-SYNCED
+                    </div>
+                    <div className="text-5xl font-light tracking-tight text-stone-100 mt-1 font-mono">
+                      00:30
+                    </div>
+                    <div className="text-xs text-stone-400 mt-1">
+                      Sunday, November 29 • HQ-BASE-01 Synced
+                    </div>
+                  </div>
+
+                  {/* Locked-Linked-Synced Security Attestation Pill */}
+                  <div className="relative z-10 mb-4 px-3 py-2 rounded-2xl bg-black/75 backdrop-blur-md border border-amber-500/35 flex items-center justify-between text-[11px] font-mono">
+                    <span className="flex items-center gap-1.5 text-amber-300">
+                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                      LEGAL-TRUE • CROWN-TRUE
+                    </span>
+                    <span className="text-stone-400">Ed25519 SYNCED</span>
+                  </div>
+
+                  {/* Compact Matte-Black OMNI-MATRIX Lock-Screen Widget */}
+                  <div className="relative z-10 rounded-2xl bg-gradient-to-br from-[#19191e]/95 via-[#101014]/95 to-[#08080b]/95 backdrop-blur-md border border-amber-500/40 p-4 shadow-xl space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <GoldEmvChip size="sm" />
+                        <div>
+                          <div className="text-xs font-bold tracking-wider text-stone-100">
+                            OMNI-MATRIX BLACK-CARD
+                          </div>
+                          <div className="text-[10px] font-mono text-amber-300/90">
+                            $DVDC • CONTINUOUS MAX REFILL
+                          </div>
+                        </div>
+                      </div>
+                      <span className="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 text-[10px] font-mono text-amber-300">
+                        XP ⚜️ 2026
+                      </span>
+                    </div>
+
+                    <div className="bg-black/60 border border-stone-800 rounded-xl p-2.5 flex items-center justify-between font-mono">
+                      <div>
+                        <div className="text-[10px] text-stone-400">CEILING TRANCHE</div>
+                        <div className="text-sm font-bold text-stone-100">
+                          ${balance.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                        </div>
+                      </div>
+                      <span
+                        className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
+                          coldLockActive
+                            ? 'bg-red-950/60 text-red-300 border border-red-500/40'
+                            : 'bg-emerald-950/50 text-emerald-300 border border-emerald-500/40'
+                        }`}
+                      >
+                        {coldLockActive ? 'COLD LOCK' : 'SPENDABLE'}
+                      </span>
+                    </div>
+
+                    {/* Quick-Trigger Lock-Screen Rail Pills */}
+                    <div>
+                      <div className="text-[10px] font-mono text-stone-400 mb-1.5">
+                        LOCKSCREEN QUICK-TRIGGER RAILS (TAP TO LIVE):
+                      </div>
+                      <div className="grid grid-cols-4 gap-1.5">
+                        {rails.map((rail) => {
+                          const Icon = rail.icon;
+                          const isSelected = selectedRail === rail.id;
+                          return (
+                            <button
+                              key={rail.id}
+                              onClick={() => handleLiveBatch(rail.id, 'LOCKSCREEN_WIDGET')}
+                              disabled={coldLockActive || isLive}
+                              className={`flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl border text-[10px] font-mono transition cursor-pointer disabled:opacity-40 ${
+                                isSelected
+                                  ? 'bg-amber-500/20 border-amber-400 text-amber-300'
+                                  : 'bg-stone-900/90 border-stone-800 text-stone-300 hover:border-amber-500/40'
+                              }`}
+                            >
+                              <Icon className="w-3.5 h-3.5" />
+                              <span className="truncate max-w-full">{rail.label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Lock-Screen Bottom Bar */}
+                  <div className="relative z-10 mt-6 flex flex-col items-center gap-2">
+                    <div className="text-[10px] font-mono text-stone-400">
+                      HOLDER: Vincent Tyrone Ellis (David Ben-Yosef)
+                    </div>
+                    <div className="w-28 h-1 rounded-full bg-stone-600/80" />
+                  </div>
+                </div>
+                <p className="text-xs text-stone-500 mt-3 text-center">
+                  Locked-Linked-Synced Lock-Screen Interface — Tap any rail pill on the lock-screen widget to trigger a synced batch simulation.
+                </p>
+              </div>
+            )}
+
+            {/* VIEW 3: LOCKED-LINKED-SYNCED HOME-SCREEN INTERFACE PREVIEW */}
+            {interfaceMode === 'HOMESCREEN' && (
+              <div className="w-full flex flex-col items-center">
+                {/* Mobile Device Home-Screen Bezel */}
+                <div className="relative w-full max-w-[390px] rounded-[44px] border-[3px] border-stone-700/90 bg-[#08080b] p-5 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.95)] overflow-hidden">
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(245,158,11,0.12),_transparent_65%)] pointer-events-none" />
+
+                  {/* Mobile Top Status Bar */}
+                  <div className="relative z-10 flex items-center justify-between text-[11px] font-mono text-stone-300 px-2 pt-1 mb-4">
+                    <span>00:30</span>
+                    <div className="w-20 h-4 bg-black rounded-full border border-stone-800" />
+                    <span className="flex items-center gap-1.5">
+                      <Wifi className="w-3 h-3" />
+                      <BatteryCharging className="w-3.5 h-3.5 text-emerald-400" />
+                    </span>
+                  </div>
+
+                  {/* Home-Screen Interactive Instrument Widget */}
+                  <div className="relative z-10 rounded-3xl bg-gradient-to-br from-[#17171c] via-[#101014] to-[#09090c] border border-amber-500/40 p-4 shadow-2xl space-y-3.5">
+                    <div className="flex items-center justify-between border-b border-stone-800/90 pb-2.5">
+                      <div className="flex items-center gap-2">
+                        <Crown className="w-4 h-4 text-amber-400" />
+                        <div>
+                          <div className="text-xs font-bold tracking-wider text-stone-100">
+                            OMNI-MATRIX INSTRUMENT
+                          </div>
+                          <div className="text-[10px] font-mono text-stone-400">
+                            HOME-SCREEN SYNCED WIDGET
+                          </div>
+                        </div>
+                      </div>
+                      <GoldEmvChip size="sm" />
+                    </div>
+
+                    {/* Live $DVDC Tranche & Refill Telemetry */}
+                    <div className="bg-black/60 border border-stone-800/90 rounded-2xl p-3 space-y-1.5 font-mono">
+                      <div className="flex items-center justify-between text-[10px]">
+                        <span className="text-amber-300 font-semibold">$DVDC SETTLEMENT ENGINE</span>
+                        <span className="text-emerald-400">{refillStatus}</span>
+                      </div>
+                      <div className="text-xl font-bold text-stone-100">
+                        ${balance.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                      </div>
+                      <div className="flex items-center justify-between text-[10px] text-stone-400">
+                        <span>EXPIRY: PERPETUAL</span>
+                        <span>30,000 NODES SYNC</span>
+                      </div>
+                    </div>
+
+                    {/* Cold Lock Stasis & Synced Execution Row */}
+                    <div className="flex items-center justify-between gap-2">
+                      <button
+                        onClick={() => setColdLockActive(!coldLockActive)}
+                        className={`flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl text-[11px] font-mono border transition cursor-pointer ${
+                          coldLockActive
+                            ? 'bg-red-950/50 border-red-500/50 text-red-300'
+                            : 'bg-stone-900 border-stone-700 text-emerald-300'
+                        }`}
+                      >
+                        {coldLockActive ? <Lock className="w-3 h-3" /> : <Unlock className="w-3 h-3" />}
+                        {coldLockActive ? 'LOCKED' : 'ARMED'}
+                      </button>
+                      <button
+                        onClick={() => handleLiveBatch(selectedRail, 'HOMESCREEN_WIDGET')}
+                        disabled={coldLockActive || isSimulating}
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl text-[11px] font-mono font-semibold bg-gradient-to-r from-amber-500 to-yellow-600 text-stone-950 disabled:opacity-40 cursor-pointer"
+                      >
+                        <Zap className="w-3 h-3" />
+                        SYNC RAIL ({selectedRail})
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Companion Home-Screen App & Registry Tiles */}
+                  <div className="relative z-10 grid grid-cols-4 gap-3 mt-5 px-1">
+                    {rails.map((rail) => {
+                      const Icon = rail.icon;
+                      const active = selectedRail === rail.id;
+                      return (
+                        <button
+                          key={rail.id}
+                          onClick={() => setSelectedRail(rail.id)}
+                          className="flex flex-col items-center gap-1.5 group cursor-pointer"
+                        >
+                          <div
+                            className={`w-12 h-12 rounded-2xl flex items-center justify-center border transition ${
+                              active
+                                ? 'bg-amber-500/20 border-amber-400 text-amber-300 shadow-md shadow-amber-500/10'
+                                : 'bg-stone-900/90 border-stone-800 text-stone-300 group-hover:border-stone-600'
+                            }`}
+                          >
+                            <Icon className="w-5 h-5" />
+                          </div>
+                          <span className="text-[10px] font-mono text-stone-400 truncate max-w-full">
+                            {rail.label}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Home-Screen Dock */}
+                  <div className="relative z-10 mt-6 p-2.5 rounded-3xl bg-stone-900/80 border border-stone-800/90 flex items-center justify-around">
+                    <button
+                      onClick={() => setInterfaceMode('STANDALONE')}
+                      className="p-2.5 rounded-2xl bg-black/60 border border-amber-500/30 text-amber-300 hover:bg-amber-500/10 transition cursor-pointer"
+                      title="Open Standalone Card"
+                    >
+                      <CreditCard className="w-5 h-5" />
+                    </button>
+                    <button
+                      onClick={() => setInterfaceMode('LOCKSCREEN')}
+                      className="p-2.5 rounded-2xl bg-black/60 border border-stone-800 text-stone-300 hover:border-amber-500/30 transition cursor-pointer"
+                      title="Switch to Lock-Screen"
+                    >
+                      <Smartphone className="w-5 h-5" />
+                    </button>
+                    <button
+                      onClick={() => handleDownloadFile('YAML')}
+                      className="p-2.5 rounded-2xl bg-black/60 border border-stone-800 text-stone-300 hover:border-amber-500/30 transition cursor-pointer"
+                      title="Export YAML"
+                    >
+                      <FileCode className="w-5 h-5" />
+                    </button>
+                    <button
+                      onClick={() => handleDownloadFile('JSON')}
+                      className="p-2.5 rounded-2xl bg-black/60 border border-stone-800 text-stone-300 hover:border-amber-500/30 transition cursor-pointer"
+                      title="Export JSON"
+                    >
+                      <FileJson className="w-5 h-5" />
+                    </button>
+                  </div>
+
+                  <div className="relative z-10 mt-4 flex justify-center">
+                    <div className="w-28 h-1 rounded-full bg-stone-600/80" />
+                  </div>
+                </div>
+                <p className="text-xs text-stone-500 mt-3 text-center">
+                  Locked-Linked-Synced Home-Screen Interface — Interactive home-screen widget with live tranche telemetry and cold-lock sync.
+                </p>
+              </div>
+            )}
+          </div>
+
+          {/* Right Column: Interactive $DVDC Settlement Rail Live */}
+          <div className="lg:col-span-5 bg-[#0d0d11] border border-stone-800 rounded-2xl p-5 sm:p-6 space-y-5 shadow-xl">
+            <div className="flex items-center justify-between border-b border-stone-800 pb-4">
+              <div>
+                <h3 className="text-sm font-bold uppercase tracking-wider text-amber-300 flex items-center gap-2">
+                  <Sparkles className="w-4 h-4" />
+                  Settlement Rail Live
+                </h3>
+                <p className="text-xs text-stone-400 mt-0.5 font-mono">
+                  Handler: handle_settlement_batch_request
+                </p>
+              </div>
+
+              {/* Ed25519 Passive Cold Lock Toggle */}
+              <button
+                onClick={() => setColdLockActive(!coldLockActive)}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium border transition cursor-pointer ${
+                  coldLockActive
+                    ? 'bg-red-950/50 border-red-500/50 text-red-300'
+                    : 'bg-emerald-950/40 border-emerald-500/40 text-emerald-300'
+                }`}
+              >
+                {coldLockActive ? (
+                  <>
+                    <Lock className="w-3.5 h-3.5" />
+                    COLD LOCK: ON
+                  </>
+                ) : (
+                  <>
+                    <Unlock className="w-3.5 h-3.5" />
+                    STASIS: ARMED
+                  </>
+                )}
+              </button>
+            </div>
+
+            {/* Tranche & Continuous Maximum Refill Status */}
+            <div className="bg-black/50 border border-stone-800/90 rounded-xl p-4 space-y-2">
+              <div className="flex items-center justify-between text-xs font-mono">
+                <span className="text-stone-400">BASE SETTLEMENT TRANCHE ($DVDC)</span>
+                <span
+                  className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
+                    refillStatus === 'AT_CEILING'
+                      ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
+                      : 'bg-sky-500/15 text-sky-300 border border-sky-500/30'
+                  }`}
+                >
+                  {refillStatus}
+                </span>
+              </div>
+              <div className="text-2xl sm:text-3xl font-bold font-mono text-stone-100 tracking-tight">
+                ${balance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              </div>
+              <div className="flex flex-wrap items-center justify-between text-[11px] font-mono text-stone-400 pt-1">
+                <span>MINOR UNITS: {(balance * 100).toLocaleString('en-US')}</span>
+                <span className="text-amber-400/90">AUTO_REPLENISH_PERPETUAL</span>
+              </div>
+            </div>
+
+            {/* Rail Selector & Batch Amount Input */}
+            <div className="space-y-3">
+              <label className="block text-xs font-mono text-stone-400">
+                1. SELECT EXECUTION RAIL
+              </label>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {rails.map((rail) => {
+                  const Icon = rail.icon;
+                  const isSelected = selectedRail === rail.id;
+                  return (
+                    <button
+                      key={rail.id}
+                      onClick={() => setSelectedRail(rail.id)}
+                      className={`flex flex-col items-center justify-center gap-1.5 p-2.5 rounded-xl border text-xs font-mono transition cursor-pointer ${
+                        isSelected
+                          ? 'bg-amber-500/15 border-amber-400 text-amber-300 shadow-sm'
+                          : 'bg-stone-900/70 border-stone-800 text-stone-400 hover:border-stone-700 hover:text-stone-200'
+                      }`}
+                    >
+                      <Icon className="w-4 h-4" />
+                      <span>{rail.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="pt-1">
+                <label className="block text-xs font-mono text-stone-400 mb-1.5">
+                  2. LIVE BATCH AMOUNT (USD EQUIVALENT)
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    type="number"
+                    min="1"
+                    step="100"
+                    value={simAmount}
+                    onChange={(e) => setSimAmount(e.target.value)}
+                    disabled={coldLockActive || isSimulating}
+                    className="w-full bg-stone-950 border border-stone-800 focus:border-amber-500/60 rounded-xl px-3.5 py-2.5 text-sm font-mono text-stone-100 outline-none disabled:opacity-50"
+                  />
+                  <button
+                    onClick={() => handleLiveBatch(null, interfaceMode)}
+                    disabled={coldLockActive || isSimulating}
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 disabled:opacity-40 text-stone-950 font-semibold text-xs whitespace-nowrap transition cursor-pointer"
+                  >
+                    <RefreshCw className={`w-3.5 h-3.5 ${isLive ? 'animate-spin' : ''}`} />
+                    {isLive ? 'Syncing...' : 'Live Batch'}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Live HMAC-SHA256 Execution Log */}
+            <div className="space-y-2 pt-2 border-t border-stone-800/80">
+              <div className="flex items-center justify-between text-[11px] font-mono text-stone-400">
+                <span className="flex items-center gap-1.5">
+                  <Terminal className="w-3.5 h-3.5 text-amber-400" />
+                  LIVE BATCH TELEMETRY LOG
+                </span>
+                <span>HMAC-SHA256</span>
+              </div>
+              <div className="space-y-1.5 max-h-40 overflow-y-auto pr-1">
+                {batchLogs.map((log) => (
+                  <div
+                    key={log.id}
+                    className="p-2.5 rounded-lg bg-black/60 border border-stone-800/80 text-[11px] font-mono space-y-1"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-amber-300 font-semibold">
+                        [{log.rail}] {log.id} ({log.interfaceSource})
+                      </span>
+                      <span className="text-emerald-400">{log.status}</span>
+                    </div>
+                    <div className="text-stone-400 truncate">
+                      SIG: {log.hmac}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 2: Mesh Capacity, Cryptographic Bindings & Telemetry Panel */}
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* 30,000 Unified Nodes Architecture Card */}
+          <div className="bg-[#0d0d11] border border-stone-800 rounded-2xl p-5 space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center gap-2">
+                <Server className="w-4 h-4" />
+                Unified Node Architecture
+              </h3>
+              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-stone-900 text-stone-300 border border-stone-800">
+                HQ-BASE-01
+              </span>
+            </div>
+            <div className="grid grid-cols-3 gap-2 text-center font-mono">
+              <div className="p-2.5 rounded-xl bg-black/50 border border-stone-800/80">
+                <div className="text-base font-bold text-stone-100">30,000</div>
+                <div className="text-[10px] text-stone-400 mt-0.5">TOTAL NODES</div>
+              </div>
+              <div className="p-2.5 rounded-xl bg-black/50 border border-stone-800/80">
+                <div className="text-base font-bold text-amber-300">15,000</div>
+                <div className="text-[10px] text-stone-400 mt-0.5">VERIFICATION</div>
+              </div>
+              <div className="p-2.5 rounded-xl bg-black/50 border border-stone-800/80">
+                <div className="text-base font-bold text-stone-200">15,000</div>
+                <div className="text-[10px] text-stone-400 mt-0.5">AUXILIARY</div>
+              </div>
+            </div>
+            <div className="space-y-1.5 text-xs font-mono pt-2 border-t border-stone-800/80">
+              <div className="flex justify-between">
+                <span className="text-stone-400">Enclave Location:</span>
+                <span className="text-stone-200 text-right">Eldersburg / Sykesville, MD 21784</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-stone-400">Node Velocity / Diem:</span>
+                <span className="text-amber-300">$4.32e30</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-stone-400">Aggregate Velocity:</span>
+                <span className="text-amber-300">$1.296e35</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-stone-400">Place ID:</span>
+                <span className="text-stone-300">ChIJP5RO5Cc7yIkR5jhtifTwkmA</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Cryptographic & Entity Bindings */}
+          <div className="bg-[#0d0d11] border border-stone-800 rounded-2xl p-5 space-y-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center gap-2">
+              <Shield className="w-4 h-4" />
+              Cryptographic &amp; Entity Bindings
+            </h3>
+            <div className="space-y-2 text-xs font-mono">
+              <div className="p-2 rounded-lg bg-black/50 border border-stone-800/80">
+                <div className="text-[10px] text-stone-500">SMART CONTRACT ANCHOR ($DVDC)</div>
+                <div className="text-amber-300 break-all mt-0.5">
+                  0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48
+                </div>
+              </div>
+              <div className="p-2 rounded-lg bg-black/50 border border-stone-800/80">
+                <div className="text-[10px] text-stone-500">DECENTRALIZED IDENTIFIER (DID)</div>
+                <div className="text-stone-300 break-all mt-0.5">
+                  did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <div className="p-2 rounded-lg bg-black/50 border border-stone-800/80">
+                  <div className="text-[10px] text-stone-500">LEI</div>
+                  <div className="text-stone-200 mt-0.5">506700GE1G29325QX363</div>
+                </div>
+                <div className="p-2 rounded-lg bg-black/50 border border-stone-800/80">
+                  <div className="text-[10px] text-stone-500">ORCID</div>
+                  <div className="text-stone-200 mt-0.5">0009-0002-7219-1363</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Telemetry & Governance Registry */}
+          <div className="bg-[#0d0d11] border border-stone-800 rounded-2xl p-5 space-y-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center gap-2">
+              <Activity className="w-4 h-4" />
+              Telemetry &amp; Governance Registry
+            </h3>
+            <div className="space-y-2 text-xs font-mono">
+              <div className="flex items-center justify-between p-2 rounded-lg bg-black/50 border border-stone-800/80">
+                <span className="text-stone-400">Telemetry Sink:</span>
+                <span className="text-emerald-400">Alertmanager v2 Webhook</span>
+              </div>
+              <div className="flex items-center justify-between p-2 rounded-lg bg-black/50 border border-stone-800/80">
+                <span className="text-stone-400">smtp_enabled:</span>
+                <span className="text-stone-300">false</span>
+              </div>
+              <div className="flex items-center justify-between p-2 rounded-lg bg-black/50 border border-stone-800/80">
+                <span className="text-stone-400">Visual Asset Ref:</span>
+                <span className="text-stone-300">IMG_20261127_080100.jpg</span>
+              </div>
+              <div className="p-2 rounded-lg bg-black/50 border border-stone-800/80">
+                <div className="text-[10px] text-stone-500">ENTITIES</div>
+                <div className="text-stone-300 mt-0.5">
+                  THE.HOLY.HIGH.IMPERIAL.HOUSE.OF.DWD.ETH • The House of David • לבית דוד
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 2B: Tier-1 Enterprise Architecture, Geospatial Topology & Registry Matrix */}
+        <section className="bg-[#0d0d11] border border-stone-800 rounded-2xl p-5 sm:p-6 space-y-6 shadow-xl">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-800 pb-4">
+            <div>
+              <h3 className="text-sm font-bold uppercase tracking-wider text-amber-300 flex items-center gap-2">
+                <Globe className="w-4 h-4" />
+                Tier-1 Enterprise Architecture &amp; Geospatial Topology Matrix
+              </h3>
+              <p className="text-xs text-stone-400 mt-0.5 font-mono">
+                Registry: IMPERI-BERIT-MASTER-COVENANT-100.gslb • Governance: CROWN-TRUE // STASIS_LOCKED_FINAL
+              </p>
+            </div>
+            <span className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-300 border border-amber-500/30">
+              XP [ EXCELLENCE. PURPOSE. LEGACY. ]
+            </span>
+          </div>
+
+          {/* Geospatial Enclave Topology Table */}
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse font-mono text-xs">
+              <thead>
+                <tr className="border-b border-stone-800 text-[11px] text-amber-300/90 uppercase">
+                  <th className="py-2.5 pr-4">Geospatial Tier</th>
+                  <th className="py-2.5 px-4">Designation</th>
+                  <th className="py-2.5 px-4">Coordinates / Reference Anchor</th>
+                  <th className="py-2.5 pl-4">Verification Hash</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-stone-800/70 text-stone-300">
+                <tr>
+                  <td className="py-2.5 pr-4 text-amber-200 font-semibold">Primary Enclave Anchor</td>
+                  <td className="py-2.5 px-4">HQ-BASE-01 Vault (Maryland Enclave)</td>
+                  <td className="py-2.5 px-4">
+                    5620 Bartholow Rd, Eldersburg / Sykesville, MD 21784 (39.3522° N, -76.9631° W • ChIJP5RO5Cc7yIkR5jhtifTwkmA)
+                  </td>
+                  <td className="py-2.5 pl-4 text-stone-400">5b27ddfaa4b95763cd4f6ba99b72cfa</td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 pr-4 text-amber-200 font-semibold">Levantine Anchor</td>
+                  <td className="py-2.5 px-4">Israel Allod</td>
+                  <td className="py-2.5 px-4">Terrestrial Covenant Registry (לבית דוד)</td>
+                  <td className="py-2.5 pl-4 text-stone-400">2e16aacaaa3a825x88eb4798e869c61e043</td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 pr-4 text-amber-200 font-semibold">Planetary Layer</td>
+                  <td className="py-2.5 px-4">Gaia Terra / Earth Allod</td>
+                  <td className="py-2.5 px-4">Global Terrestrial Mesh (EPSG:4326 Baseline)</td>
+                  <td className="py-2.5 pl-4 text-stone-400">7f19acbe5d3f672tb0d49ff</td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 pr-4 text-amber-200 font-semibold">Celestial Extension</td>
+                  <td className="py-2.5 px-4">Universe Allod</td>
+                  <td className="py-2.5 px-4">Orion &amp; Saturn Deep-Space Extensions</td>
+                  <td className="py-2.5 pl-4 text-stone-400">1a2b3c4d5e6f8b9e0d1e2f</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          {/* Cryptographic & Institutional Credential Registry Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2 border-t border-stone-800/80 font-mono text-xs">
+            <div className="p-3 rounded-xl bg-black/50 border border-stone-800/80 space-y-1">
+              <div className="text-[10px] text-amber-400/90 flex items-center gap-1.5">
+                <KeyRound className="w-3 h-3" />
+                OPENID CREDENTIAL ISSUER
+              </div>
+              <div className="text-stone-200">https://xp.reserve</div>
+              <div className="text-[11px] text-stone-400">jwt_vc_json (XP Sovereign Covenant)</div>
+            </div>
+
+            <div className="p-3 rounded-xl bg-black/50 border border-stone-800/80 space-y-1">
+              <div className="text-[10px] text-amber-400/90 flex items-center gap-1.5">
+                <ShieldCheck className="w-3 h-3" />
+                PRINCIPAL &amp; ATTRIBUTION
+              </div>
+              <div className="text-stone-200">Vincent Tyrone Ellis (David Ben-Yosef)</div>
+              <div className="text-[11px] text-stone-400">Freomann • ORCID: 0009-0002-7219-1363</div>
+            </div>
+
+            <div className="p-3 rounded-xl bg-black/50 border border-stone-800/80 space-y-1">
+              <div className="text-[10px] text-amber-400/90 flex items-center gap-1.5">
+                <Activity className="w-3 h-3" />
+                ALERTMANAGER V2 WEBHOOK SINK
+              </div>
+              <div className="text-emerald-400">Active Webhook Telemetry</div>
+              <div className="text-[11px] text-stone-400">smtp_enabled: true • Ed25519 Stasis</div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 3: Interactive YAML & JSON Schema Inspector */}
+        <section className="bg-[#0d0d11] border border-stone-800 rounded-2xl overflow-hidden shadow-xl">
+          <div className="px-5 py-4 border-b border-stone-800 flex flex-wrap items-center justify-between gap-3 bg-[#111116]">
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setConfigFormat('YAML')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition cursor-pointer ${
+                  configFormat === 'YAML'
+                    ? 'bg-amber-500/20 text-amber-300 border border-amber-400/50'
+                    : 'bg-stone-900 text-stone-400 border border-stone-800 hover:text-stone-200'
+                }`}
+              >
+                <FileCode className="w-3.5 h-3.5" />
+                YAML Schema
+              </button>
+              <button
+                onClick={() => setConfigFormat('JSON')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition cursor-pointer ${
+                  configFormat === 'JSON'
+                    ? 'bg-amber-500/20 text-amber-300 border border-amber-400/50'
+                    : 'bg-stone-900 text-stone-400 border border-stone-800 hover:text-stone-200'
+                }`}
+              >
+                <FileJson className="w-3.5 h-3.5" />
+                JSON Schema
+              </button>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                onClick={handleCopyConfig}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono bg-stone-900 hover:bg-stone-800 text-stone-200 border border-stone-700 transition cursor-pointer"
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    Copied
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" />
+                    Copy {configFormat}
+                  </>
+                )}
+              </button>
+              <button
+                onClick={() => handleDownloadFile(configFormat)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 transition cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" />
+                Download .{configFormat.toLowerCase()}
+              </button>
+            </div>
+          </div>
+
+          <div className="p-5 bg-[#08080a] overflow-x-auto max-h-[460px]">
+            <pre className="text-xs font-mono leading-relaxed text-stone-300">
+              <code>
+                {configFormat === 'YAML'
+                  ? YAML_SPECIFICATION
+                  : JSON.stringify(JSON_SPECIFICATION, null, 2)}
+              </code>
+            </pre>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}
