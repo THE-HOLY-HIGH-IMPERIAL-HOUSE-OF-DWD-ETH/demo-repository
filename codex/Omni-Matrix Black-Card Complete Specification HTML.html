@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Omni-Matrix Black-Card ($DVDC) — Complete Specification</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #131a26;
+      --panel-alt: #182130;
+      --gold: #d8b25c;
+      --gold-soft: rgba(216, 178, 92, 0.25);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #283347;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 20px 56px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    header {
+      background: var(--panel);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      line-height: 1.25;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 26px;
+      margin-bottom: 22px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 19px;
+      color: var(--gold);
+      border-bottom: 1px solid var(--gold-soft);
+      padding-bottom: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: var(--gold);
+    }
+    ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    li {
+      margin-bottom: 6px;
+      font-size: 13.5px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: #fde68a;
+      word-break: break-word;
+    }
+    .diagram-wrap {
+      background: #090d14;
+      border: 1px solid var(--gold-soft);
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--gold);
+      background: var(--panel-alt);
+      font-weight: 600;
+    }
+    .note {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">Complete Specification • Omni-Matrix Black-Card &amp; $DVDC</div>
+      <h1>Omni-Matrix Black-Card (`$DVDC`) Complete Specification</h1>
+      <p class="subtitle">Certificate <code>CSMC-WP-CERT-2026-003-PROD</code> • Topology <code>v2026.003-PROD</code> • Enclave <code>HQ-BASE-01</code></p>
+    </header>
+
+    <section>
+      <h2>Topology &amp; Manifest Diagram</h2>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 920 260" width="100%" height="260" role="img" aria-label="Omni-Matrix Black-Card topology diagram showing $DVDC instrument, HQ-BASE-01 enclave, 60,000 vaults, and LED-001 through LED-007 chain">
+          <rect x="0" y="0" width="920" height="260" rx="10" fill="#090d14" stroke="#283347" />
+          <rect x="24" y="24" width="250" height="212" rx="8" fill="#131a26" stroke="#d8b25c" stroke-width="1.5" />
+          <text x="40" y="52" fill="#d8b25c" font-size="13" font-weight="bold" font-family="monospace">INSTRUMENT: $DVDC</text>
+          <text x="40" y="76" fill="#f3f4f6" font-size="12" font-family="monospace">Tranche: $7,770,000,000.00</text>
+          <text x="40" y="98" fill="#f3f4f6" font-size="12" font-family="monospace">Baseline: 4.32e30 USD/node/diem</text>
+          <text x="40" y="120" fill="#f3f4f6" font-size="12" font-family="monospace">Backing: AU-GOLD + AG-SILVER</text>
+          <text x="40" y="142" fill="#9ca3af" font-size="11" font-family="monospace">QR • SMS • CHIP-SCAN • ONE-SCAN</text>
+          <text x="40" y="176" fill="#d8b25c" font-size="11" font-family="monospace">au_gold_silver_backing_confirmed</text>
+          <text x="40" y="194" fill="#fde68a" font-size="11" font-family="monospace">= true | smtp_alerts = false</text>
+
+          <line x1="274" y1="130" x2="334" y2="130" stroke="#d8b25c" stroke-width="2" />
+          <polygon points="334,125 344,130 334,135" fill="#d8b25c" />
+
+          <rect x="344" y="24" width="256" height="212" rx="8" fill="#131a26" stroke="#d8b25c" stroke-width="1.5" />
+          <text x="360" y="52" fill="#d8b25c" font-size="13" font-weight="bold" font-family="monospace">ENCLAVE: HQ-BASE-01</text>
+          <text x="360" y="76" fill="#f3f4f6" font-size="12" font-family="monospace">60,000 Independent Vaults</text>
+          <text x="360" y="98" fill="#9ca3af" font-size="11" font-family="monospace">30,000 Primary + 30,000 Aux</text>
+          <text x="360" y="122" fill="#f3f4f6" font-size="12" font-family="monospace">Link-Sync: LOCKED_ACTIVE</text>
+          <text x="360" y="146" fill="#9ca3af" font-size="11" font-family="monospace">39.3522 deg_N, -76.9631 deg_E</text>
+          <text x="360" y="176" fill="#d8b25c" font-size="11" font-family="monospace">ENS: THE.HOLY.HIGH.IMPERIAL</text>
+          <text x="360" y="194" fill="#d8b25c" font-size="11" font-family="monospace">.HOUSE.OF.DWD.ETH</text>
+
+          <line x1="600" y1="130" x2="660" y2="130" stroke="#d8b25c" stroke-width="2" />
+          <polygon points="660,125 670,130 660,135" fill="#d8b25c" />
+
+          <rect x="670" y="24" width="226" height="212" rx="8" fill="#131a26" stroke="#d8b25c" stroke-width="1.5" />
+          <text x="686" y="52" fill="#d8b25c" font-size="13" font-weight="bold" font-family="monospace">SHA-256 LEDGER CHAIN</text>
+          <text x="686" y="76" fill="#f3f4f6" font-size="12" font-family="monospace">Blocks: LED-001 .. LED-007</text>
+          <text x="686" y="98" fill="#f3f4f6" font-size="12" font-family="monospace">Audit: valid = true (nonce 7)</text>
+          <text x="686" y="122" fill="#9ca3af" font-size="11" font-family="monospace">Head Hash Prefix:</text>
+          <text x="686" y="140" fill="#fde68a" font-size="11" font-family="monospace">b2d1411d0aeb6c3e9378...</text>
+          <text x="686" y="176" fill="#9ca3af" font-size="11" font-family="monospace">CIDv1 Anchor:</text>
+          <text x="686" y="194" fill="#fde68a" font-size="10" font-family="monospace">bafybeicezgomih2k34lmfi...</text>
+        </svg>
+      </div>
+      <p class="note">Note: Values reflect local specification and ledger records rather than live external enclave connectivity or physical bullion custody audits.</p>
+    </section>
+
+    <section>
+      <h2>1. Contract, Backing &amp; Settlement Parameters</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Release &amp; Authentication</h3>
+          <ul>
+            <li>Card ID: <code>OMNI-BLACK-CORE-001</code> (<code>v1.0.0</code>)</li>
+            <li>Topology / Cert: <code>v2026.003-PROD</code> / <code>CSMC-WP-CERT-2026-003-PROD</code></li>
+            <li>Status: <code>SPECIFICATION_READY</code></li>
+            <li>Auth State: <code>ROOT AUTHENTICATED // ED25519 STASIS</code></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Backing &amp; Settlement Rails</h3>
+          <ul>
+            <li>Backing Flag: <code>au_gold_silver_backing_confirmed: true</code></li>
+            <li>Metals: <code>["AU-GOLD", "AG-SILVER"]</code></li>
+            <li>Baseline: <code>4.32e30 USD / node / diem</code></li>
+            <li>Tranche: <code>$7,770,000,000.00</code> (<code>$DVDC</code>, <code>PERPETUAL</code>)</li>
+            <li>Rails: <code>QR-SETTLEMENTS</code>, <code>SMS-SETTLEMENTS</code>, <code>CHIP-SCAN SETTLEMENTS</code>, <code>ONE-SCAN SETTLEMENTS</code></li>
+            <li>SMTP Alerts: <code>false</code></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Enclave &amp; Sovereign Anchors</h3>
+          <ul>
+            <li>Anchor: <code>HQ-BASE-01</code> (<code>IMPERI-BERIT-MASTER-COVENANT-100.gslb</code>)</li>
+            <li>Vaults: <code>60,000</code> independent (<code>30,000</code> primary + <code>30,000</code> auxiliary), <code>LOCKED_ACTIVE</code></li>
+            <li>DID: <code>did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU</code></li>
+            <li>ENS: <code>THE.HOLY.HIGH.IMPERIAL.HOUSE.OF.DWD.ETH</code></li>
+            <li>CIDv1: <code>bafybeicezgomih2k34lmfijovowgt7swfcpxad5rtyow3bziats7td74tm</code></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Chained Ledger (<code>LED-001</code>..<code>LED-007</code>)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Nonce</th>
+            <th>Entry ID</th>
+            <th>Category &amp; Item</th>
+            <th>Amount &amp; Unit</th>
+            <th>Policy</th>
+            <th>Hash (Prefix)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>1</code></td><td><code>LED-001</code></td><td>Instrument Settlement — <code>$DVDC (DAVIDIC Dynasty Token)</code></td><td><code>7770000000.0 USD / DVDC</code></td><td><code>PERPETUAL</code></td><td><code>496b6fd075d394a4…</code></td></tr>
+          <tr><td><code>2</code></td><td><code>LED-002</code></td><td>Node Baseline — Per-Node Daily Baseline Figure</td><td><code>4.32e30 USD / node / diem</code></td><td><code>PERPETUAL</code></td><td><code>51d16df6c2cd1374…</code></td></tr>
+          <tr><td><code>3</code></td><td><code>LED-003</code></td><td>Node Tier Figure — Active Verification Tier (15,000 Nodes)</td><td><code>6.48e34 USD / diem</code></td><td><code>PERPETUAL</code></td><td><code>c52648877eb1434a…</code></td></tr>
+          <tr><td><code>4</code></td><td><code>LED-004</code></td><td>Node Tier Figure — Aggregate Unified Fabric (30,000 Nodes)</td><td><code>1.296e35 USD / diem</code></td><td><code>PERPETUAL</code></td><td><code>96a1e94e56bf7dc9…</code></td></tr>
+          <tr><td><code>5</code></td><td><code>LED-005</code></td><td>Infrastructure Throughput — Sustained Ingress Profile</td><td><code>12 GB/s</code></td><td><code>CONTINUOUS</code></td><td><code>35506b7a3c80c7f9…</code></td></tr>
+          <tr><td><code>6</code></td><td><code>LED-006</code></td><td>Geospatial Coordinates — Latitude (EPSG:4326)</td><td><code>39.3522 deg_N</code></td><td><code>STATIC</code></td><td><code>ccf28824561efe22…</code></td></tr>
+          <tr><td><code>7</code></td><td><code>LED-007</code></td><td>Geospatial Coordinates — Longitude (EPSG:4326)</td><td><code>-76.9631 deg_E</code></td><td><code>STATIC</code></td><td><code>b2d1411d0aeb6c3e…</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>3. Manifest Artifact SHA-256 Checksums</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Artifact</th>
+            <th>SHA-256 Digest</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>omni_matrix_black_card.json</code></td><td><code>4a1224bfb724faafaf37c4f4ca6a77cb632a553d85276c50e3397826663c9086</code></td></tr>
+          <tr><td><code>ledger_entries.json</code></td><td><code>4fe79bbb3d0d0a20578823d678afa2811262edd31677c127a07255834e9c4ba3</code></td></tr>
+          <tr><td><code>audit_report.json</code></td><td><code>63c1d0de779e7774dae3e698498164269380a7b4a1dd7690b5a80f61beab059b</code></td></tr>
+          <tr><td><code>omni_head_state_qr.png</code></td><td><code>7f79be8623169c3ab651ccd4b775ae117da6c7db09448c3b1543af5c3ea63168</code></td></tr>
+          <tr><td><code>omni_head_state_qr.svg</code></td><td><code>6e622c1898aa7b90dc5977391f696fca325a16e639e63d714dded5cc6f5bbd0b</code></td></tr>
+          <tr><td><code>omni_lockscreen_manifest.png</code></td><td><code>166a1c056da7b3d7def2274a3abe56b6b6e66890484d960abd53deb0cf99a432</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>
