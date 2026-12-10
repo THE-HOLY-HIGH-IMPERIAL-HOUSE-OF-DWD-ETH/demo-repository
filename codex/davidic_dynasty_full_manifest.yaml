@@ -1,0 +1,112 @@
+schema_version: "3.0.0"
+suite_tier: "DIAMOND_TIER_1_ENTERPRISE_IMPERIAL_PROD"
+installment_id: "INST-21784-001"
+enclave: "MD ENCLAVE 21784"
+hub:
+  id: "HQ-BASE-01"
+  vault: "VAULT-01"
+  anchor: "5620 BARTHOLOW RD., ELDERSBURG / SYKESVILLE, MD 21784"
+  topology_nodes: 60000
+  sync_slot:
+    state: "SYNC LOCKED"
+    index: 1
+    total_slots: 36
+entity_identity:
+  iso_17442_lei: "506700GE1G29325QX363"
+  did_uri: "did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU"
+  ens_domain: "the.holy.high.imperial.house.of.dwd.eth"
+  registry_status: "BOUND"
+alerting:
+  smtp_alerts_enabled: false
+  webhook_sink: "alertmanager_v2"
+cryptographic_binding:
+  signature_algorithm: "Ed25519"
+  batch_mac_algorithm: "HMAC-SHA256"
+  canonical_json_sha256: "f9d3ad17def1523b2f15c5384eb4b78f4caef77ceeaa157f7b61be8ec936e929"
+  ed25519_public_key_hex: "7f8233276ef3d8dcc63697795bef4950fb6f94a3393938ec8bf503fb2fee0709"
+routing_compliance:
+  iso_20022_enabled: true
+  iso_17442_lei_enforced: true
+  iso_in22_profile: "ISO-IN22-HQBASE01-60K"
+  uetr_required: true
+international_compliance:
+  jurisdiction_scope:
+    home_enclave: "MD ENCLAVE 21784"
+    cross_border_mode: "GLOBAL_CORRIDOR"
+    allowed_iso3166_alpha2:
+      - "US"
+      - "GB"
+      - "DE"
+      - "CH"
+      - "JP"
+      - "SG"
+      - "IL"
+  standards_alignment:
+    iso_20022: true
+    iso_17442: true
+    iso_in22: "ISO-IN22-HQBASE01-60K"
+    iso_27001_controls: true
+  data_governance:
+    pii_minimization: true
+    encryption_at_rest: "AES-256-GCM"
+    encryption_in_transit: "SPIFFE_MTLS_1_3"
+    data_residency_enclave: "HQ-BASE-01"
+  sanctions_and_aml:
+    fatf_travel_rule_enabled: true
+    counterparty_lei_required: true
+    uetr_traceability: true
+  audit_immutability:
+    worm_ledger_enabled: true
+    digest_algorithm: "SHA-256"
+    signature_scheme: "Ed25519"
+    validity_policy: "PERPETUAL"
+settlement_rails:
+  - rail_id: "QR"
+    name: "QR Settlements"
+    status: "ACTIVE"
+    validity: "PERPETUAL"
+    iso_in22_route: "IN22://HQ_BASE_01/RAIL_QR"
+    binding:
+      mac: "HMAC-SHA256"
+      optical_matrix: "16x16_DETERMINISTIC"
+    iso20022_messages:
+      - "pain.001.001.11"
+      - "pacs.008.001.10"
+      - "pacs.002.001.12"
+  - rail_id: "SMS"
+    name: "SMS Settlements"
+    status: "ACTIVE"
+    validity: "PERPETUAL"
+    iso_in22_route: "IN22://HQ_BASE_01/RAIL_SMS"
+    binding:
+      mac: "HMAC-SHA256"
+      attestation: "Ed25519"
+    iso20022_messages:
+      - "pain.001.001.11"
+      - "pain.002.001.12"
+      - "camt.054.001.10"
+  - rail_id: "CHIP_SCAN"
+    name: "Chip-Scan Settlements"
+    status: "ACTIVE"
+    validity: "PERPETUAL"
+    iso_in22_route: "IN22://HQ_BASE_01/RAIL_CHIP"
+    binding:
+      mac: "HMAC-SHA256"
+      hardware_challenge: "EMV_ARQC_ATT"
+    iso20022_messages:
+      - "pacs.008.001.10"
+      - "pacs.002.001.12"
+      - "camt.053.001.10"
+  - rail_id: "ONE_SCAN"
+    name: "One-Scan Settlements"
+    status: "ACTIVE"
+    validity: "PERPETUAL"
+    iso_in22_route: "IN22://HQ_BASE_01/RAIL_1SCAN"
+    binding:
+      mac: "HMAC-SHA256"
+      digest: "SHA-256"
+      stasis_lock: "Ed25519"
+    iso20022_messages:
+      - "pacs.008.001.10"
+      - "pacs.002.001.12"
+      - "camt.054.001.10"
