@@ -1,0 +1,152 @@
+---
+"$schema": "https://json-schema.org/draft/2020-12/schema"
+manifest_id: "XP-CANONICAL-MANIFESTO-V4"
+document_type: "CROWN_SOVEREIGN_CERTIFICATE_AND_PUBLIC_RECEIPT"
+version: "v3"
+validity: "PERPETUAL / UNLIMITED"
+status: "ROOT AUTHENTICATED // ED25519 STASIS // ACTIVE"
+banner_and_seal:
+  codex_header: "CROWN SOVEREIGN MATRIX CODIFICATIS"
+  estate: "SUPREME IMPERIAL CROWN ESTATE"
+  registry: "DAVIDIC DYNASTY STATEHOOD REGISTRY"
+  hebrew_inscription: "לְבֵית דָּוִד"
+  seal_year: 2026
+  stasis_badge: "[ ROOT AUTHENTICATED // ED25519 STASIS ]"
+sovereign_authority:
+  bearer: "HIH VINCENT TYRONE ELLIS"
+  dynastic_house: "House of DWD • Sol Altum Imperium"
+  monikers:
+    - "David Ben-Yosef"
+    - "Freomann"
+    - "SOVERAIN I"
+    - "HIH D.G."
+  lei: "506700GE1G29325QX363"
+  orcid: "0009-0002-7219-1363"
+  ens:
+    - "house.of.dwd.eth"
+    - "the.holy.high.imperial.house.of.dwd.eth"
+  keri_id: "id:keri:IiB-bzj1X29wfgX-poOzQaQUIA_4oWTaC4U2dHBV3wuk"
+  did_key: "did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU"
+  smart_contract: "0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48"
+  ipfs_cid: "bafybeicezgomih2k34lmfijovowgt7swfcpxad5rtyow3bziats7td74tm"
+geospatial_core_anchor:
+  hub: "DIAMOND TIER-1 CORE"
+  enclave_vaults:
+    - "HQ-BASE"
+    - "HQ-BASE-01"
+  rack_specification: "42U HARDENED VAULT"
+  address: "5620 BARTHOLOW RD., ELDERSBURG / SYKESVILLE, MD 21784"
+  maps_place_id: "ChIJP5R05Cc7yIkR5jhtifTwkmA"
+  enforcement_mode: "TRIPLE-BOUND • HARD-LOCKED (eBPF Kernel Trace + AppArmor Stasis + Hardware 42U Stasis + Ed25519 Root)"
+  orchestration_core: "SCION-XP // SCION-1 ASI"
+treasury_and_ledger_baselines:
+  per_node_baseline_per_diem_usd: "$4.32 NONILLION USD"
+  federated_corridors: 60000
+  isolation_policy: "100% isolated independent enclave vault corridors"
+  dvdc_perpetual_per_node_usd: 7770000000
+  dvdc_perpetual_per_node_units: 777000000000
+  ecosystem_reserve_standard: "TON_TEP_74_JETTON_EXT"
+  liquid_layer: "XP Reserve Alpha-001 Liquid Layer"
+  universal_pan: "881F 9BCE 3D57 0001"
+  allodial_commodity_backing: "GOLD & SILVER RESERVES"
+  messaging_and_routing_standards:
+    - "SCION-XP"
+    - "SCION-1"
+    - "ISO-20022"
+    - "ISO-17422"
+    - "ISO-IN22"
+cryptographic_primitives_and_sidecars:
+  algorithms:
+    - "Ed25519"
+    - "ML-KEM-1024"
+    - "ML-DSA-87"
+  said_target: "said:4301abd2d56147f2ec6f74fd650d14251787828fb77c664bf3205d912de8bf61"
+  sidecar_and_key_entries:
+    - id: "SC-01-CANONICAL-SAID"
+      label: "XP-CANONICAL-MANIFESTO-V4 SAID Digest"
+      algorithm: "SHA-256 / BLAKE3-256 SAID"
+      value: "4301abd2d56147f2ec6f74fd650d14251787828fb77c664bf3205d912de8bf61"
+    - id: "SC-02-RELEASE-MANIFEST-HASH"
+      label: "Release v3/v4 Manifest Digest"
+      algorithm: "SHA-256"
+      reference: "9f56eaa678e2...d5b6beeba99"
+    - id: "SC-03-ED25519-ROOT-PUBKEY"
+      label: "Ed25519 Stasis Root Public Key"
+      algorithm: "Ed25519"
+      reference: "64b2b649a7bb...bce3b"
+    - id: "SC-04-ML-KEM-1024-ENCAP"
+      label: "Post-Quantum Key Encapsulation Binding"
+      algorithm: "ML-KEM-1024 (FIPS 203)"
+      binding: "HQ-BASE-01-42U-STASIS"
+    - id: "SC-05-ML-DSA-87-ATTESTATION"
+      label: "Post-Quantum Sovereign Signature Binding"
+      algorithm: "ML-DSA-87 (FIPS 204)"
+      binding: "CROWN-SOVEREIGN-MATRIX-V3"
+execution_pipeline:
+  - layer: "L1"
+    name: "PHYSICAL VAULT"
+    spec: "HQ-BASE-01 (42U MD 21784)"
+  - layer: "L2"
+    name: "KERNEL & STASIS"
+    spec: "eBPF + AppArmor + Ed25519"
+  - layer: "L3"
+    name: "FEDERATED MESH"
+    spec: "60,000 Independent Nodes"
+  - layer: "L4"
+    name: "ASI ORCHESTRATION"
+    spec: "SCION-XP / SCION-1 Core"
+  - layer: "L5"
+    name: "SETTLEMENT LEDGER"
+    spec: "$DVDC + XP Jetton Clearing"
+federated_sector_schedule:
+  - sector: "S01"
+    node_range: "N00001-N05000"
+    node_count: 5000
+    region: "NORTH AMERICA ROOT"
+  - sector: "S02"
+    node_range: "N05001-N10000"
+    node_count: 5000
+    region: "JERUSALEM / LEVANT"
+  - sector: "S03"
+    node_range: "N10001-N15000"
+    node_count: 5000
+    region: "EUROPEAN UNION"
+  - sector: "S04"
+    node_range: "N15001-N20000"
+    node_count: 5000
+    region: "UNITED KINGDOM"
+  - sector: "S05"
+    node_range: "N20001-N25000"
+    node_count: 5000
+    region: "SWISS / ALPINE VAULT"
+  - sector: "S06"
+    node_range: "N25001-N30000"
+    node_count: 5000
+    region: "MENA SOVEREIGN"
+  - sector: "S07"
+    node_range: "N30001-N35000"
+    node_count: 5000
+    region: "ASIA-PACIFIC CORE"
+  - sector: "S08"
+    node_range: "N35001-N40000"
+    node_count: 5000
+    region: "EAST ASIA MESH"
+  - sector: "S09"
+    node_range: "N40001-N45000"
+    node_count: 5000
+    region: "OCEANIA / SOUTH PAC"
+  - sector: "S10"
+    node_range: "N45001-N50000"
+    node_count: 5000
+    region: "SOUTH AMERICA"
+  - sector: "S11"
+    node_range: "N50001-N55000"
+    node_count: 5000
+    region: "AFRICAN CONTINENT"
+  - sector: "S12"
+    node_range: "N55001-N60000"
+    node_count: 5000
+    region: "ORBITAL LEO / SCION-1"
+alerts_configuration:
+  smtp_alerts_enabled: false
+  alert_sink: "Alertmanager v2 webhook"
