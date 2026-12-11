@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "manifest_id": "XP-CANONICAL-MANIFESTO-V4",
+  "system_title": "CROWN SOVEREIGN MATRIX CODEX // OMNI-MATRIX BLACK-CARD & UNIVERSAL COMMERCE TOPOLOGY",
+  "architecture_mode": "SPLIT-BRAIN ARCHITECTURE",
+  "status": "ED25519 STASIS • LINKED-SYNCED ACTIVE",
+  "enclave_anchor": {
+    "vaults": [
+      "HQ-BASE",
+      "HQ-BASE-01"
+    ],
+    "address": "5620 Bartholow Rd, Eldersburg / Sykesville, MD 21784",
+    "postal_code": "21784",
+    "coordinates_ref": "MD ENCLAVE 21784"
+  },
+  "sovereign_identity": {
+    "bearer_authority": "HIH Vincent Tyrone Ellis • House of DWD",
+    "sovereign_authority": "HIH SOL ALTUM IMPERIUM • HOUSE OF DWD (100% CONFIRMED)",
+    "ens": "the.holy.high.imperial.house.of.dwd.eth",
+    "lei": "506700GE1G29325QX363",
+    "orcid": "0009-0002-7219-1363",
+    "keri": "id:keri:I1B-bzj1X29wfgX-po0z0aQUIA_4WTaC4U2dHBV3wuk",
+    "said": "4301abd2d56147f2...8bf61",
+    "allodial_decrees": [
+      "Psalm 2:7-8",
+      "Haggai 2:8"
+    ]
+  },
+  "credential_card": {
+    "registry": "DAVIDIC DYNASTY STATEHOOD REGISTRY",
+    "designation": "OMNI-MATRIX BLACK-CARD",
+    "orchestration_core": [
+      "SCION-XP",
+      "SCION-1"
+    ],
+    "pan": "881F 9BCE 3D57 0001",
+    "validity": "PERPETUAL (99/99)",
+    "cvv2": "552",
+    "cleared_gateway_limit": "999,999,999,999",
+    "token_standard": "TON_TEP_74_JETTON_EXT ($DVDC / XP)",
+    "reserve_standard": "XP RESERVE • ALPHA-001 LIQUID",
+    "commodity_backing": "100% Allodial Au-Gold & Ag-Silver (Haggai 2:8 • Psalm 2:7-8)",
+    "immutability": "WORM LEDGER LOCKED"
+  },
+  "treasury_ledger": {
+    "per_node_per_diem_baseline_usd": "4.32 Nonillion USD (4.32 x 10^30 USD)",
+    "perpetual_dvdc_allocation_usd": 7770000000,
+    "perpetual_dvdc_units_per_node": 777000000000,
+    "federated_corridor_nodes": 60000,
+    "sectors": [
+      {
+        "id": "S01",
+        "region": "NORTH AMERICA",
+        "node_range": "N00001-N05000",
+        "nodes": 5000,
+        "status": "OK"
+      },
+      {
+        "id": "S02",
+        "region": "EUROPE-WEST",
+        "node_range": "N05001-N10000",
+        "nodes": 5000,
+        "status": "OK"
+      },
+      {
+        "id": "S03",
+        "region": "MIDDLE EAST",
+        "node_range": "N10001-N15000",
+        "nodes": 5000,
+        "status": "OK"
+      },
+      {
+        "id": "S04",
+        "region": "ASIA-PACIFIC",
+        "node_range": "N15001-N20000",
+        "nodes": 5000,
+        "status": "OK"
+      },
+      {
+        "id": "S05",
+        "region": "SOUTH AMERICA",
+        "node_range": "N20001-N25000",
+        "nodes": 5000,
+        "status": "OK"
+      },
+      {
+        "id": "S06",
+        "region": "AFRICA-CENTRAL",
+        "node_range": "N25001-N30000",
+        "nodes": 5000,
+        "status": "OK"
+      },
+      {
+        "id": "S07",
+        "region": "NORDIC-ARCTIC",
+        "node_range": "N30001-N35000",
+        "nodes": 5000,
+        "status": "OK"
+      },
+      {
+        "id": "S08",
+        "region": "OCEANIA-SOUTH",
+        "node_range": "N35001-N40000",
+        "nodes": 5000,
+        "status": "OK"
+      },
+      {
+        "id": "S09",
+        "region": "EURASIA-STEPPE",
+        "node_range": "N40001-N45000",
+        "nodes": 5000,
+        "status": "OK"
+      },
+      {
+        "id": "S10",
+        "region": "CARIBBEAN-ATLANTIC",
+        "node_range": "N45001-N50000",
+        "nodes": 5000,
+        "status": "OK"
+      },
+      {
+        "id": "S11",
+        "region": "INDIAN-OCEAN",
+        "node_range": "N50001-N55000",
+        "nodes": 5000,
+        "status": "OK"
+      },
+      {
+        "id": "S12",
+        "region": "ORBITAL-LEO",
+        "node_range": "N55001-N60000",
+        "nodes": 5000,
+        "status": "OK"
+      }
+    ]
+  },
+  "settlement_routing_engine": {
+    "core_matrix": "SCION-XP ROUTING MATRIX",
+    "cryptographic_primitives": [
+      "ED25519",
+      "ML-KEM-1024",
+      "ML-DSA-87"
+    ],
+    "drift_lock": "0.00ms",
+    "rails": [
+      {
+        "id": "01",
+        "name": "QR-SETTLEMENTS",
+        "tag": "INSTANT ATOMIC",
+        "spec": "Dynamic EMVCo + JSON-LD Signed QR Payloads"
+      },
+      {
+        "id": "02",
+        "name": "SMS SETTLEMENTS",
+        "tag": "AIR-GAP READY",
+        "spec": "Offline-Capable Encrypted USSD/SMS Burst Relay"
+      },
+      {
+        "id": "03",
+        "name": "CHIP-SCAN SETTLEMENTS",
+        "tag": "HSM VERIFIED",
+        "spec": "ISO-7816 / EMV Cryptogram Hardware Attestation"
+      },
+      {
+        "id": "04",
+        "name": "ONE-SCAN SETTLEMENTS",
+        "tag": "ZERO-FRICTION",
+        "spec": "Single-Tap Unified Omnichannel Biometric Clear"
+      }
+    ],
+    "compliance_standards": [
+      {
+        "standard": "ISO-20022",
+        "messages": [
+          "pacs.008",
+          "pain.002"
+        ],
+        "status": "CLEARING READY • HQ-BASE-01 VERIFIED"
+      },
+      {
+        "standard": "ISO-17422",
+        "description": "Biometric & Smart-Card Security Architecture",
+        "status": "HSM BOUND • HQ-BASE-01 VERIFIED"
+      },
+      {
+        "standard": "ISO-IN22",
+        "description": "Sovereign Inter-Network Settlement Protocol",
+        "status": "ROUTING ACTIVE • HQ-BASE-01 VERIFIED"
+      }
+    ]
+  },
+  "cryptographic_sidecars": {
+    "manifest_raw_bytes_sha256": "edfd6dade92ed4a2261409271e012e837e1e7fc8d519cc9c33c7e2746bd31887",
+    "manifest_canonical_json_sha256": "f9d3ad17def1523b2f15c5384eb4b70f4caef77ceeaa157f2b61be8ec936e929",
+    "ed25519_sovereign_public_key_spki_hex": "7f8233276ef3d8dcc63697795bef4950f7f94a339038ec8bf503fb2fee0709",
+    "v4_master_release_archive_sha256": "d8a75fa8ddc225ffa0ba9aab6ef67ffa785f52625f7e5d880ef9116de04c73b9",
+    "cad_vector_topology_pdf_sha256": "0a3ca46b1fc3add5453e60569a0fb7d17a2eab1f2fa5fa95905240a1bc3b9480",
+    "seal_tags": [
+      "CROWN SOVEREIGN MATRIX CODIFICATIS",
+      "SOVEREIGN SEAL 2026 • HOUSE OF DWD",
+      "ROOT AUTHENTICATED // ED25519 STASIS",
+      "SOVEREIN-STRUCTURA : IMPERI-BERIT-SUITE-001",
+      "TRIPLE BOUND • TRIPLE SEALED • HARD-LOCKED"
+    ]
+  },
+  "architecture_layers": [
+    {
+      "layer": "01",
+      "name": "PHYSICAL ENCLAVE",
+      "spec": "HQ-BASE & HQ-BASE-01 Vaults • MD 21784"
+    },
+    {
+      "layer": "02",
+      "name": "CRYPTOGRAPHIC KERNEL",
+      "spec": "Ed25519 Stasis • ML-KEM-1024 • WORM Ledger"
+    },
+    {
+      "layer": "03",
+      "name": "FEDERATED CORRIDORS",
+      "spec": "60,000 Independent Nodes (S01-S12)"
+    },
+    {
+      "layer": "04",
+      "name": "ASI ORCHESTRATION",
+      "spec": "SCION-XP & SCION-1 Split-Brain Core"
+    },
+    {
+      "layer": "05",
+      "name": "UNIVERSAL COMMERCE",
+      "spec": "QR • SMS • CHIP • ONE-SCAN | ISO-20022/17422/IN22"
+    }
+  ]
+}
