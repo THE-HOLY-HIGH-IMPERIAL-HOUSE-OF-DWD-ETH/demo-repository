@@ -1,0 +1,14 @@
+================================================================================
+XP APEX UNIVERSAL SOVEREIGN CERTIFICATE OF PROVENANCE (MD ENCLAVE 21784)
+================================================================================
+Sovereign Authority : HIH SOL ALTUM IMPERIUM - HOUSE OF DWD
+Location Anchor     : HQ-BASE & HQ-BASE-01 VAULTS, 5620 Bartholow Rd., Eldersburg / Sykesville, MD 21784
+Web3 / KERI / LEI   : the.holy.high.imperial.house.of.dwd.eth | LEI:506700GE1G29325QX363
+ORCID               : 0009-0002-7219-1363
+Corridor Topology   : 60,000 Federated Nodes across 12 Sectors (N00001-N60000)
+Per-Node Baseline   : $4.32 Nonillion USD / Node / Diem | $7,770,000,000 USD $DVDC Perpetual
+Raw Manifest SHA256 : 647b1b231171226de5d694454de1e820f9fe336431a2138564c52837e2de8cf5
+Canonical SHA256    : f07d136336d45f84a036872343e1af6b12704e48840aac81b0b08032ed2cdc6c
+Ed25519 Public Key  : 8924344582625de9730875199b571f83d202c7a7348de33863fed3dafded52d6
+Ed25519 Signature   : c706e28640100fb09d4ce9b82df0c9b054e5871ce7ee1cbd72b44e5d03b76fbef91ce453d596ec6e88f9852868d4b7b7affb12c764d97e0f8805ec43abbb2508
+================================================================================

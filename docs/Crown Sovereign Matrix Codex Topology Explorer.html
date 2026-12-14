@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crown Sovereign Matrix Codex // Davidic Dynasty Architecture Topology Map</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            codexBg: '#04070d',
+            codexPanel: '#080e1a',
+            codexCard: '#0c1526',
+            codexCyan: '#22d3ee',
+            codexGold: '#facc15',
+            codexCrimson: '#f43f5e',
+            codexEmerald: '#34d399',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Tactical subtle blueprint grid and ambient depth */
+    .codex-grid-bg {
+      background-color: #04070d;
+      background-image:
+        linear-gradient(to right, rgba(34, 211, 238, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(34, 211, 238, 0.045) 1px, transparent 1px),
+        radial-gradient(circle at 50% 42%, rgba(34, 211, 238, 0.09), transparent 58%);
+      background-size: 28px 28px, 28px 28px, 100% 100%;
+    }
+
+    @keyframes pulseRing {
+      0% {
+        transform: scale(0.985);
+        opacity: 0.75;
+      }
+      50% {
+        transform: scale(1.015);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(0.985);
+        opacity: 0.75;
+      }
+    }
+
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -48;
+      }
+    }
+
+    .pulse-ring {
+      transform-origin: center;
+      animation: pulseRing 3.6s ease-in-out infinite;
+    }
+
+    .flow-line-cyan {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 2.6s linear infinite;
+    }
+
+    .flow-line-crimson {
+      stroke-dasharray: 4 6;
+      animation: dashFlow 3.2s linear infinite reverse;
+    }
+
+    /* Custom sleek scrollbars */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060b14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="codex-grid-bg text-slate-100 font-sans min-h-screen antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+  <!-- Top Command Header Frame -->
+  <div class="max-w-[1680px] mx-auto px-3 sm:px-5 pt-3 sm:pt-4 pb-6">
+    <header class="rounded-xl border border-gold-400/60 bg-codexPanel/95 shadow-[0_0_30px_rgba(250,204,21,0.08)] p-3.5 sm:p-4 mb-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono uppercase tracking-wider bg-cyan-500/15 text-cyan-300 border border-cyan-400/40">
+              Topology Codex v4.0
+            </span>
+            <span class="text-xs font-mono text-amber-300/90">
+              ANCHOR: HQ-BASE &amp; HQ-BASE-01 VAULTS
+            </span>
+            <span class="hidden sm:inline text-slate-600">|</span>
+            <span class="text-xs font-mono text-slate-300">
+              5620 BARTHOLOW RD., ELDERSBURG / SYKESVILLE, MD 21784
+            </span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-mono font-bold tracking-wide text-white uppercase">
+            CROWN SOVEREIGN MATRIX CODEX <span class="text-cyan-400">//</span> DAVIDIC DYNASTY ARCHITECTURE TOPOLOGY MAP
+          </h1>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] sm:text-xs font-mono text-slate-400">
+            <span>LEI: <strong class="text-cyan-300 font-semibold">506700GE1G29325QX363</strong></span>
+            <span>ORCID: <strong class="text-cyan-300 font-semibold">0009-0002-7219-1363</strong></span>
+            <span>FEDERATION: <strong class="text-amber-300 font-semibold">60,000 NODES (S01–S12)</strong></span>
+          </div>
+        </div>
+
+        <!-- Right Status & Mode Switcher -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 self-start lg:self-center">
+          <button
+            id="btnViewTopology"
+            type="button"
+            onclick="setWorkspaceMode('topology')"
+            class="px-3 py-1.5 rounded-lg font-mono text-xs font-semibold border transition cursor-pointer bg-cyan-400/20 text-cyan-200 border-cyan-400 shadow-[0_0_15px_rgba(34,211,238,0.2)]"
+          >
+            TOPOLOGY MAP
+          </button>
+          <button
+            id="btnViewSchema"
+            type="button"
+            onclick="setWorkspaceMode('schema')"
+            class="px-3 py-1.5 rounded-lg font-mono text-xs font-semibold border transition cursor-pointer bg-slate-900/80 text-slate-300 border-slate-700 hover:border-amber-400/60 hover:text-amber-200"
+          >
+            SCHEMA / CODE (&lt;/&gt;)
+          </button>
+          <button
+            id="btnToggleMotion"
+            type="button"
+            onclick="toggleAnimation()"
+            class="px-3 py-1.5 rounded-lg font-mono text-xs font-semibold border transition cursor-pointer bg-slate-900/80 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/10"
+            title="Toggle signal flow animations"
+          >
+            PULSE: LIVE
+          </button>
+          <div class="px-3.5 py-1.5 rounded-lg border border-emerald-400/60 bg-emerald-950/50 text-emerald-300 font-mono text-xs font-bold tracking-wider flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            ED25519 STASIS • ACTIVE
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Interactive Workspace -->
+    <div id="topologyWorkspace" class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+      <!-- LEFT PANEL: TREASURY & LEDGER BASELINES (3 cols on xl) -->
+      <aside class="xl:col-span-3 rounded-xl border border-amber-400/60 bg-codexPanel/90 p-3.5 space-y-3 shadow-[0_0_24px_rgba(250,204,21,0.06)]">
+        <div class="flex items-center justify-between border-b border-amber-400/25 pb-2">
+          <h2 class="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-amber-300">
+            TREASURY &amp; LEDGER BASELINES
+          </h2>
+          <span class="text-[10px] font-mono text-slate-400">6 ITEMS</span>
+        </div>
+        <div id="treasuryList" class="space-y-2.5"></div>
+      </aside>
+
+      <!-- CENTER COLUMN: INTERACTIVE TOPOLOGY MAP + L1-L5 PIPELINE (6 cols on xl) -->
+      <main class="xl:col-span-6 space-y-4">
+        <section class="rounded-xl border border-cyan-500/35 bg-codexPanel/85 p-3 sm:p-4 relative overflow-hidden shadow-[0_0_35px_rgba(34,211,238,0.08)]">
+          <!-- Map Top Telemetry Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2 text-[11px] font-mono">
+            <div class="flex items-center gap-2">
+              <span class="text-cyan-300 font-semibold">INTERACTIVE RING &amp; RADIAL MESH</span>
+              <span class="text-slate-500">•</span>
+              <span class="text-slate-400">Click Core, Sector S01–S12, or Pipeline L1–L5 to inspect</span>
+            </div>
+            <button
+              type="button"
+              onclick="selectEntity('core', 'DIAMOND_CORE')"
+              class="px-2 py-0.5 rounded border border-amber-400/40 bg-amber-400/10 text-amber-200 hover:bg-amber-400/20 transition cursor-pointer"
+            >
+              FOCUS TIER-1 CORE
+            </button>
+          </div>
+
+          <!-- Sector Quick Jump Chips for Touch & Mobile Ergonomics -->
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-2 mb-2">
+            <span class="text-[10px] font-mono text-slate-400 shrink-0 mr-1">SECTORS:</span>
+            <div id="sectorQuickChips" class="flex items-center gap-1.5"></div>
+          </div>
+
+          <!-- Responsive SVG Topology Canvas -->
+          <div class="w-full rounded-lg border border-slate-800/90 bg-[#050912]/90 relative overflow-hidden">
+            <svg
+              id="topologySvg"
+              viewBox="0 0 920 760"
+              class="w-full h-auto block select-none"
+              role="img"
+              aria-label="Crown Sovereign Matrix Codex Interactive Topology Map"
+            >
+              <defs>
+                <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#facc15" stop-opacity="0.22" />
+                  <stop offset="55%" stop-color="#22d3ee" stop-opacity="0.08" />
+                  <stop offset="100%" stop-color="#04070d" stop-opacity="0" />
+                </radialGradient>
+                <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                </filter>
+              </defs>
+
+              <!-- Ambient Radial Glow -->
+              <circle cx="460" cy="380" r="355" fill="url(#coreGlow)" />
+
+              <!-- Outer & Inner Concentric Orbital Rings -->
+              <circle
+                cx="460" cy="380" r="338"
+                fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="4 5"
+              />
+              <circle
+                cx="460" cy="380" r="286"
+                fill="none" stroke="#22d3ee" stroke-opacity="0.28" stroke-width="1.2"
+              />
+              <circle
+                cx="460" cy="380" r="228"
+                fill="none" stroke="#facc15" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="2 4"
+              />
+              <circle
+                cx="460" cy="380" r="172"
+                fill="none" stroke="#f43f5e" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 5"
+                class="flow-line-crimson"
+              />
+              <circle
+                cx="460" cy="380" r="134"
+                fill="none" stroke="#22d3ee" stroke-opacity="0.35" stroke-width="1"
+              />
+
+              <!-- Dynamic Radial Spokes & Relay Diamonds Layer -->
+              <g id="svgLinksLayer"></g>
+
+              <!-- Dynamic 12 Sector Nodes Layer -->
+              <g id="svgSectorsLayer"></g>
+
+              <!-- Central DIAMOND TIER-1 CORE Octagon -->
+              <g
+                id="svgCoreGroup"
+                class="cursor-pointer group"
+                onclick="selectEntity('core', 'DIAMOND_CORE')"
+                tabindex="0"
+                role="button"
+                aria-label="Diamond Tier-1 Core HQ-BASE and HQ-BASE-01 Vaults"
+              >
+                <polygon
+                  points="406,294 514,294 562,342 562,418 514,466 406,466 358,418 358,342"
+                  fill="none" stroke="#facc15" stroke-opacity="0.35" stroke-width="2"
+                  class="pulse-ring"
+                />
+                <polygon
+                  id="corePolygon"
+                  points="410,300 510,300 554,344 554,416 510,460 410,460 366,416 366,344"
+                  fill="#091120" stroke="#facc15" stroke-width="2.5"
+                />
+                <polygon
+                  points="415,307 505,307 546,348 546,412 505,453 415,453 374,412 374,348"
+                  fill="none" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1"
+                />
+                <text x="460" y="334" text-anchor="middle" fill="#facc15" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="1.2">
+                  DIAMOND TIER-1 CORE
+                </text>
+                <text x="460" y="357" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">
+                  HQ-BASE &amp; HQ-BASE-01
+                </text>
+                <text x="460" y="376" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">
+                  MD ENCLAVE 21784
+                </text>
+                <text x="460" y="395" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10.5">
+                  42U HARDENED VAULT
+                </text>
+                <text x="460" y="415" text-anchor="middle" fill="#f43f5e" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">
+                  TRIPLE-BOUND • HARD-LOCKED
+                </text>
+                <text x="460" y="435" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">
+                  SCION-XP // SCION-1 ASI
+                </text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Legend Bar below SVG -->
+          <div class="mt-3 pt-2.5 border-t border-slate-800/90 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-slate-300">
+            <div class="flex flex-wrap items-center gap-4">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-sm border-2 border-amber-400 bg-amber-400/20 inline-block"></span>
+                Tier-1 Core Vault
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-sm border-2 border-cyan-400 bg-cyan-400/20 inline-block"></span>
+                Federated Sector (5,000 Nodes ea.)
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rotate-45 bg-amber-400 inline-block"></span>
+                Relay / Stasis Checkpoint
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-4 h-0.5 bg-rose-500 inline-block"></span>
+                Hard-Lock Boundary
+              </span>
+            </div>
+            <span id="activeSelectionBadge" class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 font-semibold">
+              SELECTED: DIAMOND TIER-1 CORE
+            </span>
+          </div>
+        </section>
+
+        <!-- Bottom L1-L5 Orchestration & Settlement Pipeline -->
+        <section class="rounded-xl border border-amber-400/55 bg-codexPanel/90 p-3">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-300">
+              EXECUTION &amp; SETTLEMENT PIPELINE (L1 &rarr; L5)
+            </span>
+            <span class="text-[10px] font-mono text-slate-400">CLICK STAGE TO INSPECT</span>
+          </div>
+          <div id="pipelineRow" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2"></div>
+        </section>
+      </main>
+
+      <!-- RIGHT PANEL: CRYPTOGRAPHIC & REGISTRY ROOT (3 cols on xl) -->
+      <aside class="xl:col-span-3 rounded-xl border border-cyan-400/60 bg-codexPanel/90 p-3.5 space-y-3 shadow-[0_0_24px_rgba(34,211,238,0.06)]">
+        <div class="flex items-center justify-between border-b border-cyan-400/25 pb-2">
+          <h2 class="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-cyan-300">
+            CRYPTOGRAPHIC &amp; REGISTRY ROOT
+          </h2>
+          <span class="text-[10px] font-mono text-slate-400">6 ITEMS</span>
+        </div>
+        <div id="cryptoList" class="space-y-2.5"></div>
+      </aside>
+    </div>
+
+    <!-- Inspector Drawer / Card for Selected Node, Treasury Baseline, Crypto Root, or Pipeline Stage -->
+    <section
+      id="inspectorSection"
+      class="mt-4 rounded-xl border border-cyan-400/50 bg-codexPanel/95 p-4 sm:p-5 shadow-[0_0_30px_rgba(34,211,238,0.08)]"
+    >
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-800 pb-3 mb-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="inspectorCategoryTag" class="px-2 py-0.5 rounded text-[11px] font-mono font-bold uppercase bg-amber-400/15 text-amber-300 border border-amber-400/40">
+              CORE ENCLAVE
+            </span>
+            <span id="inspectorCodeTag" class="text-xs font-mono text-cyan-300">
+              HQ-BASE &amp; HQ-BASE-01
+            </span>
+          </div>
+          <h3 id="inspectorTitle" class="text-base sm:text-xl font-mono font-bold text-white mt-1">
+            DIAMOND TIER-1 CORE — MD ENCLAVE 21784
+          </h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="copyInspectorPayload()"
+            class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-cyan-500/15 text-cyan-200 border border-cyan-400/40 hover:bg-cyan-500/25 transition cursor-pointer"
+          >
+            COPY RECORD
+          </button>
+          <button
+            type="button"
+            onclick="setWorkspaceMode('schema')"
+            class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-amber-400/15 text-amber-200 border border-amber-400/40 hover:bg-amber-400/25 transition cursor-pointer"
+          >
+            VIEW FULL SCHEMA
+          </button>
+        </div>
+      </div>
+
+      <div id="inspectorBody" class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs font-mono"></div>
+    </section>
+
+    <!-- Structured JSON / YAML Schema Inspector Modal/Panel -->
+    <section
+      id="schemaWorkspace"
+      class="hidden mt-4 rounded-xl border border-amber-400/60 bg-codexPanel/95 p-4 sm:p-5 shadow-[0_0_35px_rgba(250,204,21,0.1)]"
+    >
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 border-b border-slate-800 pb-3.5 mb-4">
+        <div>
+          <span class="text-[11px] font-mono uppercase tracking-wider text-amber-300 font-bold">
+            STRUCTURED CODEX SCHEMA &amp; EXPORT ENGINE
+          </span>
+          <h2 class="text-lg sm:text-xl font-mono font-bold text-white">
+            Crown Sovereign Matrix Codex — Machine-Readable Topology Specification
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-lg border border-slate-700 bg-slate-900 p-0.5 font-mono text-xs">
+            <button
+              id="btnFormatJson"
+              type="button"
+              onclick="setSchemaFormat('json')"
+              class="px-3 py-1 rounded-md font-semibold bg-cyan-400/20 text-cyan-200 border border-cyan-400/50 cursor-pointer"
+            >
+              JSON
+            </button>
+            <button
+              id="btnFormatYaml"
+              type="button"
+              onclick="setSchemaFormat('yaml')"
+              class="px-3 py-1 rounded-md font-semibold text-slate-300 hover:text-white cursor-pointer"
+            >
+              YAML
+            </button>
+          </div>
+          <button
+            type="button"
+            onclick="copySchemaCode()"
+            class="px-3 py-1.5 rounded-lg font-mono text-xs font-semibold bg-emerald-500/15 text-emerald-200 border border-emerald-400/40 hover:bg-emerald-500/25 transition cursor-pointer"
+          >
+            COPY SCHEMA
+          </button>
+          <button
+            type="button"
+            onclick="downloadSchemaFile()"
+            class="px-3 py-1.5 rounded-lg font-mono text-xs font-semibold bg-amber-400/15 text-amber-200 border border-amber-400/40 hover:bg-amber-400/25 transition cursor-pointer"
+          >
+            DOWNLOAD FILE
+          </button>
+          <button
+            type="button"
+            onclick="setWorkspaceMode('topology')"
+            class="px-3 py-1.5 rounded-lg font-mono text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-600 hover:bg-slate-700 transition cursor-pointer"
+          >
+            BACK TO MAP
+          </button>
+        </div>
+      </div>
+
+      <pre
+        id="schemaCodeOutput"
+        class="w-full max-h-[620px] overflow-auto rounded-lg border border-slate-800 bg-[#03060c] p-4 text-xs font-mono text-cyan-100 leading-relaxed"
+      ></pre>
+    </section>
+
+    <!-- Non-blocking Toast / Status Banner (replaces alert()) -->
+    <div
+      id="statusBanner"
+      class="fixed bottom-4 right-4 z-50 hidden max-w-sm rounded-lg border border-cyan-400/60 bg-slate-900/95 px-4 py-2.5 text-xs font-mono text-cyan-200 shadow-xl"
+      role="status"
+      aria-live="polite"
+    ></div>
+  </div>
+
+  <script>
+    /**
+     * Crown Sovereign Matrix Codex // Davidic Dynasty Architecture Topology Data Model
+     * All identifiers, baselines, sector ranges, pipeline stages, and registry anchors are structured
+     * here as the single source of truth for the interactive SVG map, panels, inspector, and schema exporter.
+     */
+    const CODEX_TOPOLOGY = {
+      codexTitle: "CROWN SOVEREIGN MATRIX CODEX // DAVIDIC DYNASTY ARCHITECTURE TOPOLOGY MAP",
+      status: "ED25519 STASIS • ACTIVE",
+      anchor: {
+        vaults: "HQ-BASE & HQ-BASE-01 VAULTS",
+        address: "5620 BARTHOLOW RD., ELDERSBURG / SYKESVILLE, MD 21784",
+        lei: "506700GE1G29325QX363",
+        orcid: "0009-0002-7219-1363",
+      },
+      core: {
+        id: "DIAMOND_CORE",
+        tier: "DIAMOND TIER-1 CORE",
+        vaultName: "HQ-BASE & HQ-BASE-01",
+        enclave: "MD ENCLAVE 21784",
+        rackSpec: "42U HARDENED VAULT",
+        binding: "TRIPLE-BOUND • HARD-LOCKED",
+        orchestration: "SCION-XP // SCION-1 ASI",
+        totalFederatedNodes: 60000,
+        sectorCount: 12,
+        nodesPerSector: 5000,
+        isolationMode: "100% isolated independent enclave vault corridors",
+        summary:
+          "Primary sovereign root enclave anchoring the 60,000-node Davidic Dynasty federated ring, enforcing hardware 42U stasis, eBPF/AppArmor kernel containment, and SCION-XP / SCION-1 ASI routing.",
+      },
+      sectors: [
+        { id: "S01", range: "N00001–N05000", region: "NORTH AMERICA ROOT", angleDeg: -90, corridor: "NA-ROOT-01", latencyMs: 1.4 },
+        { id: "S02", range: "N05001–N10000", region: "JERUSALEM / LEVANT", angleDeg: -60, corridor: "LVT-JRS-02", latencyMs: 18.2 },
+        { id: "S03", range: "N10001–N15000", region: "EUROPEAN UNION", angleDeg: -30, corridor: "EU-BRU-03", latencyMs: 14.8 },
+        { id: "S04", range: "N15001–N20000", region: "UNITED KINGDOM", angleDeg: 0, corridor: "UK-LON-04", latencyMs: 12.6 },
+        { id: "S05", range: "N20001–N25000", region: "SWISS / ALPINE VAULT", angleDeg: 30, corridor: "CH-ALP-05", latencyMs: 13.9 },
+        { id: "S06", range: "N25001–N30000", region: "MENA SOVEREIGN", angleDeg: 60, corridor: "MENA-SOV-06", latencyMs: 21.5 },
+        { id: "S07", range: "N30001–N35000", region: "ASIA-PACIFIC CORE", angleDeg: 90, corridor: "APAC-CORE-07", latencyMs: 29.1 },
+        { id: "S08", range: "N35001–N40000", region: "EAST ASIA MESH", angleDeg: 120, corridor: "EA-MESH-08", latencyMs: 26.7 },
+        { id: "S09", range: "N40001–N45000", region: "OCEANIA / SOUTH PAC", angleDeg: 150, corridor: "OCN-SPAC-09", latencyMs: 31.4 },
+        { id: "S10", range: "N45001–N50000", region: "SOUTH AMERICA", angleDeg: 180, corridor: "SA-COR-10", latencyMs: 22.8 },
+        { id: "S11", range: "N50001–N55000", region: "AFRICAN CONTINENT", angleDeg: -150, corridor: "AFR-CONT-11", latencyMs: 24.3 },
+        { id: "S12", range: "N55001–N60000", region: "ORBITAL LEO / SCION-1", angleDeg: -120, corridor: "LEO-SCION-12", latencyMs: 8.9 },
+      ],
+      treasuryBaselines: [
+        {
+          id: "per_node_baseline",
+          label: "PER-NODE BASELINE / PER-DIEM",
+          value: "$4.32 NONILLION USD",
+          subtext: "Federated across 60,000 independent enclave vault corridors (100% isolated).",
+          metricDetail: "60,000 corridors × $4.32 Nonillion USD per-node/per-diem baseline",
+          enforcement: "100% Enclave Corridor Isolation",
+        },
+        {
+          id: "dvdc_perpetual",
+          label: "$DVDC PERPETUAL PER-NODE",
+          value: "$7,770,000,000 USD",
+          subtext: "777,000,000,000 $DVDC token units locked per node under Davidic Covenant.",
+          metricDetail: "777,000,000,000 $DVDC units per node ($7.77B USD valuation per node)",
+          enforcement: "Davidic Covenant Perpetual Lock",
+        },
+        {
+          id: "ecosystem_reserve",
+          label: "ECOSYSTEM RESERVE STANDARD",
+          value: "TON_TEP_74_JETTON_EXT",
+          subtext: "XP Reserve Alpha-001 Liquid Layer • Universal PAN: 881F 9BCE 3D57 0001",
+          metricDetail: "Standard: TON_TEP_74_JETTON_EXT | Liquid Layer: XP Reserve Alpha-001",
+          enforcement: "Universal PAN: 881F 9BCE 3D57 0001",
+        },
+        {
+          id: "allodial_backing",
+          label: "ALLODIAL COMMODITY BACKING",
+          value: "GOLD & SILVER RESERVES",
+          subtext: "Sovereign Allodial Deeds & Treasury Covenant • House of DWD Registry",
+          metricDetail: "Bullion & Allodial Sovereign Deeds backing reserve liquidity",
+          enforcement: "House of DWD Registry Covenant",
+        },
+        {
+          id: "geospatial_nexus",
+          label: "GEOSPATIAL NEXUS ANCHOR",
+          value: "5620 BARTHOLOW RD.",
+          subtext: "Eldersburg / Sykesville, MD 21784 • Maps ID: ChIJP5R05Cc7yIkR5jhtifTwkmA",
+          metricDetail: "Eldersburg / Sykesville, MD 21784 (42U Hardened Enclave)",
+          enforcement: "Google Maps Place ID: ChIJP5R05Cc7yIkR5jhtifTwkmA",
+        },
+        {
+          id: "security_enforcement",
+          label: "SECURITY ENFORCEMENT",
+          value: "TRIPLE SEALED / BOUND",
+          subtext: "eBPF Kernel Trace + AppArmor Stasis • Hardware 42U Stasis + Ed25519 Root",
+          metricDetail: "eBPF Kernel Trace + AppArmor Stasis + Hardware 42U Stasis",
+          enforcement: "Ed25519 Root Cryptographic Seal",
+        },
+      ],
+      cryptographicRoot: [
+        {
+          id: "sovereign_authority",
+          label: "SOVEREIGN AUTHORITY",
+          value: "HIH VINCENT TYRONE ELLIS",
+          subtext: "House of DWD • Sol Altum Imperium • Sovereign Seal (2026)",
+          identifier: "House of DWD • Sol Altum Imperium",
+          verification: "Sovereign Seal • Year 2026",
+        },
+        {
+          id: "gleif_lei",
+          label: "GLOBAL CORPORATE ROOT (GLEIF)",
+          value: "LEI: 506700GE1G29325QX363",
+          subtext: "Upstream Legal Entity Identifier • Verified Institutional Trust Anchor",
+          identifier: "506700GE1G29325QX363",
+          verification: "GLEIF Institutional Trust Anchor",
+        },
+        {
+          id: "steward_orcid",
+          label: "RESEARCH & STEWARD ORCID",
+          value: "0009-0002-7219-1363",
+          subtext: "Persistent Registry Record Anchor • Bound to Canonical Manifesto V4",
+          identifier: "0009-0002-7219-1363",
+          verification: "Bound to XP-CANONICAL-MANIFESTO-V4",
+        },
+        {
+          id: "keri_id",
+          label: "WEB3 & DECENTRALIZED KERI ID",
+          value: "house.of.dwd.eth",
+          subtext: "id:keri:IiB-bzj1X29wfgX-poOzQaQUIA_4oWTaC4U2dHBV3wuk (AMBIE-VERIFIED)",
+          identifier: "id:keri:IiB-bzj1X29wfgX-poOzQaQUIA_4oWTaC4U2dHBV3wuk",
+          verification: "ENS: house.of.dwd.eth • AMBIE-VERIFIED",
+        },
+        {
+          id: "unified_manifest",
+          label: "UNIFIED MANIFESTO TARGET",
+          value: "XP-CANONICAL-MANIFESTO-V4",
+          subtext: "said:4301abd2d56147f2ec6f74fd650d14251787828fb77c664bf3205d912de8bf61",
+          identifier: "said:4301abd2d56147f2ec6f74fd650d14251787828fb77c664bf3205d912de8bf61",
+          verification: "Self-Addressing Identifier (SAID) V4",
+        },
+        {
+          id: "release_manifest",
+          label: "RELEASE v3/v4 MANIFEST SHA-256",
+          value: "9f56eaa678e2...d5b6beeba99",
+          subtext: "Ed25519 PubKey: 64b2b649a7bb...bce3b • Continuous CI/CD & WORM Ledger Sync",
+          identifier: "SHA-256: 9f56eaa678e2...d5b6beeba99",
+          verification: "Ed25519 PubKey: 64b2b649a7bb...bce3b | WORM Sync",
+        },
+      ],
+      pipelineStages: [
+        {
+          id: "L1",
+          code: "L1: PHYSICAL VAULT",
+          title: "HQ-BASE-01 (42U MD 21784)",
+          accent: "amber",
+          detail: "Hardened 42U physical vault enclave at 5620 Bartholow Rd., Eldersburg / Sykesville, MD 21784.",
+          controls: "Physical Enclave Access + Hardware 42U Stasis",
+        },
+        {
+          id: "L2",
+          code: "L2: KERNEL & STASIS",
+          title: "eBPF + AppArmor + Ed25519",
+          accent: "crimson",
+          detail: "Runtime kernel telemetry, mandatory access control stasis, and Ed25519 cryptographic root enforcement.",
+          controls: "eBPF Kernel Trace + AppArmor Stasis + Ed25519",
+        },
+        {
+          id: "L3",
+          code: "L3: FEDERATED MESH",
+          title: "60,000 Independent Nodes",
+          accent: "cyan",
+          detail: "Twelve 5,000-node sectors (S01–S12, N00001–N60000) spanning terrestrial and orbital LEO corridors.",
+          controls: "S01–S12 Ring • 100% Isolated Corridors",
+        },
+        {
+          id: "L4",
+          code: "L4: ASI ORCHESTRATION",
+          title: "SCION-XP / SCION-1 Core",
+          accent: "emerald",
+          detail: "Path-aware sovereign routing and autonomous orchestration across SCION-XP and SCION-1 ASI planes.",
+          controls: "SCION-XP // SCION-1 ASI Control Plane",
+        },
+        {
+          id: "L5",
+          code: "L5: SETTLEMENT LEDGER",
+          title: "$DVDC + XP Jetton Clearing",
+          accent: "amber",
+          detail: "Final settlement and clearing across $DVDC perpetual units, TON_TEP_74_JETTON_EXT, and WORM ledgers.",
+          controls: "$DVDC + XP Reserve Alpha-001 Jetton Clearing",
+        },
+      ],
+    };
+
+    // UI Application State
+    const appState = {
+      selectedType: "core",
+      selectedId: "DIAMOND_CORE",
+      workspaceMode: "topology", // "topology" | "schema"
+      schemaFormat: "json", // "json" | "yaml"
+      animationEnabled: true,
+    };
+
+    let bannerTimeoutId = null;
+
+    /**
+     * Displays a non-blocking status message in the bottom-right corner.
+     */
+    function showBanner(message) {
+      const banner = document.getElementById("statusBanner");
+      if (!banner) return;
+      banner.textContent = message;
+      banner.classList.remove("hidden");
+      clearTimeout(bannerTimeoutId);
+      bannerTimeoutId = setTimeout(() => {
+        banner.classList.add("hidden");
+      }, 3200);
+    }
+
+    /**
+     * Toggles signal flow SVG animations on/off.
+     */
+    function toggleAnimation() {
+      appState.animationEnabled = !appState.animationEnabled;
+      const btn = document.getElementById("btnToggleMotion");
+      const flowCyan = document.querySelectorAll(".flow-line-cyan");
+      const flowCrimson = document.querySelectorAll(".flow-line-crimson");
+      const pulseRings = document.querySelectorAll(".pulse-ring");
+
+      const playState = appState.animationEnabled ? "running" : "paused";
+      [...flowCyan, ...flowCrimson, ...pulseRings].forEach((el) => {
+        el.style.animationPlayState = playState;
+      });
+
+      if (btn) {
+        btn.textContent = appState.animationEnabled ? "PULSE: LIVE" : "PULSE: PAUSED";
+        btn.className = appState.animationEnabled
+          ? "px-3 py-1.5 rounded-lg font-mono text-xs font-semibold border transition cursor-pointer bg-slate-900/80 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/10"
+          : "px-3 py-1.5 rounded-lg font-mono text-xs font-semibold border transition cursor-pointer bg-slate-900/80 text-slate-400 border-slate-700 hover:text-slate-200";
+      }
+      showBanner(appState.animationEnabled ? "Topology signal pulse resumed." : "Topology signal pulse paused.");
+    }
+
+    /**
+     * Switches between interactive Topology Map and Structured Schema / Code view.
+     */
+    function setWorkspaceMode(mode) {
+      appState.workspaceMode = mode;
+      const topologyEl = document.getElementById("topologyWorkspace");
+      const inspectorEl = document.getElementById("inspectorSection");
+      const schemaEl = document.getElementById("schemaWorkspace");
+      const btnTopo = document.getElementById("btnViewTopology");
+      const btnSchema = document.getElementById("btnViewSchema");
+
+      if (mode === "schema") {
+        topologyEl.classList.add("hidden");
+        inspectorEl.classList.add("hidden");
+        schemaEl.classList.remove("hidden");
+        btnSchema.className =
+          "px-3 py-1.5 rounded-lg font-mono text-xs font-semibold border transition cursor-pointer bg-amber-400/20 text-amber-200 border-amber-400 shadow-[0_0_15px_rgba(250,204,21,0.2)]";
+        btnTopo.className =
+          "px-3 py-1.5 rounded-lg font-mono text-xs font-semibold border transition cursor-pointer bg-slate-900/80 text-slate-300 border-slate-700 hover:border-cyan-400/60 hover:text-cyan-200";
+        renderSchemaOutput();
+      } else {
+        topologyEl.classList.remove("hidden");
+        inspectorEl.classList.remove("hidden");
+        schemaEl.classList.add("hidden");
+        btnTopo.className =
+          "px-3 py-1.5 rounded-lg font-mono text-xs font-semibold border transition cursor-pointer bg-cyan-400/20 text-cyan-200 border-cyan-400 shadow-[0_0_15px_rgba(34,211,238,0.2)]";
+        btnSchema.className =
+          "px-3 py-1.5 rounded-lg font-mono text-xs font-semibold border transition cursor-pointer bg-slate-900/80 text-slate-300 border-slate-700 hover:border-amber-400/60 hover:text-amber-200";
+      }
+    }
+
+    /**
+     * Renders the left Treasury & Ledger Baselines cards.
+     */
+    function renderTreasuryPanel() {
+      const container = document.getElementById("treasuryList");
+      if (!container) return;
+
+      container.innerHTML = CODEX_TOPOLOGY.treasuryBaselines
+        .map((item) => {
+          const isSelected = appState.selectedType === "treasury" && appState.selectedId === item.id;
+          return `
+            <button
+              type="button"
+              onclick="selectEntity('treasury', '${item.id}')"
+              class="w-full text-left rounded-lg border p-2.5 transition cursor-pointer ${
+                isSelected
+                  ? "border-amber-300 bg-amber-400/15 shadow-[0_0_16px_rgba(250,204,21,0.18)]"
+                  : "border-slate-800 bg-codexCard/90 hover:border-amber-400/50 hover:bg-slate-900/90"
+              }"
+            >
+              <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">${item.label}</div>
+              <div class="text-xs sm:text-[13px] font-mono font-bold text-amber-300 mt-0.5 break-words">${item.value}</div>
+              <p class="text-[11px] text-slate-300/90 mt-1 leading-snug">${item.subtext}</p>
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    /**
+     * Renders the right Cryptographic & Registry Root cards.
+     */
+    function renderCryptoPanel() {
+      const container = document.getElementById("cryptoList");
+      if (!container) return;
+
+      container.innerHTML = CODEX_TOPOLOGY.cryptographicRoot
+        .map((item) => {
+          const isSelected = appState.selectedType === "crypto" && appState.selectedId === item.id;
+          return `
+            <button
+              type="button"
+              onclick="selectEntity('crypto', '${item.id}')"
+              class="w-full text-left rounded-lg border p-2.5 transition cursor-pointer ${
+                isSelected
+                  ? "border-cyan-300 bg-cyan-500/15 shadow-[0_0_16px_rgba(34,211,238,0.18)]"
+                  : "border-slate-800 bg-codexCard/90 hover:border-cyan-400/50 hover:bg-slate-900/90"
+              }"
+            >
+              <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">${item.label}</div>
+              <div class="text-xs sm:text-[13px] font-mono font-bold text-cyan-300 mt-0.5 break-all">${item.value}</div>
+              <p class="text-[11px] font-mono text-slate-300/90 mt-1 leading-snug break-all">${item.subtext}</p>
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    /**
+     * Renders the bottom L1-L5 pipeline stages.
+     */
+    function renderPipelineRow() {
+      const container = document.getElementById("pipelineRow");
+      if (!container) return;
+
+      const accentMap = {
+        amber: {
+          border: "border-amber-400/60",
+          activeBorder: "border-amber-300 ring-1 ring-amber-300/60 bg-amber-400/15",
+          text: "text-amber-300",
+        },
+        crimson: {
+          border: "border-rose-500/60",
+          activeBorder: "border-rose-400 ring-1 ring-rose-400/60 bg-rose-500/15",
+          text: "text-rose-400",
+        },
+        cyan: {
+          border: "border-cyan-400/60",
+          activeBorder: "border-cyan-300 ring-1 ring-cyan-300/60 bg-cyan-400/15",
+          text: "text-cyan-300",
+        },
+        emerald: {
+          border: "border-emerald-400/60",
+          activeBorder: "border-emerald-300 ring-1 ring-emerald-300/60 bg-emerald-400/15",
+          text: "text-emerald-300",
+        },
+      };
+
+      container.innerHTML = CODEX_TOPOLOGY.pipelineStages
+        .map((stage) => {
+          const isSelected = appState.selectedType === "pipeline" && appState.selectedId === stage.id;
+          const style = accentMap[stage.accent] || accentMap.cyan;
+          return `
+            <button
+              type="button"
+              onclick="selectEntity('pipeline', '${stage.id}')"
+              class="text-left rounded-lg border p-2.5 transition cursor-pointer bg-codexCard/90 hover:bg-slate-900 ${
+                isSelected ? style.activeBorder : style.border
+              }"
+            >
+              <div class="text-[10px] font-mono font-bold uppercase ${style.text}">${stage.code}</div>
+              <div class="text-[11px] font-mono font-semibold text-white mt-0.5 leading-snug">${stage.title}</div>
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    /**
+     * Renders sector quick-jump chips above the SVG map.
+     */
+    function renderSectorChips() {
+      const container = document.getElementById("sectorQuickChips");
+      if (!container) return;
+
+      container.innerHTML = CODEX_TOPOLOGY.sectors
+        .map((sector) => {
+          const isSelected = appState.selectedType === "sector" && appState.selectedId === sector.id;
+          return `
+            <button
+              type="button"
+              onclick="selectEntity('sector', '${sector.id}')"
+              class="px-2 py-1 rounded text-[10px] font-mono font-bold shrink-0 border transition cursor-pointer ${
+                isSelected
+                  ? "bg-cyan-400/25 text-cyan-200 border-cyan-300"
+                  : "bg-slate-900/90 text-slate-300 border-slate-700/80 hover:border-cyan-400/50 hover:text-cyan-200"
+              }"
+            >
+              ${sector.id}
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    /**
+     * Computes SVG coordinates and renders radial spokes, relay diamonds, and the 12 sector nodes.
+     */
+    function renderSvgTopology() {
+      const linksLayer = document.getElementById("svgLinksLayer");
+      const sectorsLayer = document.getElementById("svgSectorsLayer");
+      if (!linksLayer || !sectorsLayer) return;
+
+      const cx = 460;
+      const cy = 380;
+      const innerR = 92;
+      const diamondR = 172;
+      const nodeR = 294;
+
+      let linksHtml = "";
+      let nodesHtml = "";
+
+      CODEX_TOPOLOGY.sectors.forEach((sector) => {
+        const rad = (sector.angleDeg * Math.PI) / 180;
+        const x1 = cx + innerR * Math.cos(rad);
+        const y1 = cy + innerR * Math.sin(rad);
+        const x2 = cx + nodeR * Math.cos(rad);
+        const y2 = cy + nodeR * Math.sin(rad);
+
+        const dx = cx + diamondR * Math.cos(rad);
+        const dy = cy + diamondR * Math.sin(rad);
+
+        const isSelected = appState.selectedType === "sector" && appState.selectedId === sector.id;
+        const strokeColor = isSelected ? "#facc15" : "#22d3ee";
+        const strokeOpacity = isSelected ? "0.95" : "0.42";
+        const strokeWidth = isSelected ? "2.4" : "1.3";
+
+        // Radial link spoke
+        linksHtml += `
+          <line
+            x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}"
+            x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"
+            stroke="${strokeColor}" stroke-opacity="${strokeOpacity}" stroke-width="${strokeWidth}"
+            class="${isSelected ? "flow-line-cyan" : ""}"
+          />
+        `;
+
+        // Relay diamond checkpoint along inner ring
+        linksHtml += `
+          <polygon
+            points="${dx.toFixed(1)},${(dy - 5.5).toFixed(1)} ${(dx + 5.5).toFixed(1)},${dy.toFixed(1)} ${dx.toFixed(1)},${(dy + 5.5).toFixed(1)} ${(dx - 5.5).toFixed(1)},${dy.toFixed(1)}"
+            fill="${isSelected ? "#22d3ee" : "#facc15"}"
+            fill-opacity="${isSelected ? "1" : "0.85"}"
+          />
+        `;
+
+        // Sector pill box centered at (x2, y2)
+        const boxW = 148;
+        const boxH = 44;
+        const bx = x2 - boxW / 2;
+        const by = y2 - boxH / 2;
+
+        nodesHtml += `
+          <g
+            class="cursor-pointer"
+            onclick="selectEntity('sector', '${sector.id}')"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEntity('sector','${sector.id}');}"
+            tabindex="0"
+            role="button"
+            aria-label="${sector.id} ${sector.range} ${sector.region}"
+          >
+            <rect
+              x="${bx.toFixed(1)}" y="${by.toFixed(1)}"
+              width="${boxW}" height="${boxH}" rx="7"
+              fill="${isSelected ? "#0e2238" : "#081222"}"
+              stroke="${isSelected ? "#facc15" : "#22d3ee"}"
+              stroke-width="${isSelected ? "2.4" : "1.5"}"
+            />
+            <text
+              x="${x2.toFixed(1)}" y="${(y2 - 4).toFixed(1)}"
+              text-anchor="middle"
+              fill="${isSelected ? "#facc15" : "#e0f2fe"}"
+              font-family="JetBrains Mono, monospace"
+              font-size="10.2"
+              font-weight="700"
+            >
+              ${sector.id} • ${sector.range}
+            </text>
+            <text
+              x="${x2.toFixed(1)}" y="${(y2 + 12).toFixed(1)}"
+              text-anchor="middle"
+              fill="${isSelected ? "#ffffff" : "#7dd3fc"}"
+              font-family="JetBrains Mono, monospace"
+              font-size="9.2"
+              font-weight="600"
+            >
+              ${sector.region}
+            </text>
+          </g>
+        `;
+      });
+
+      linksLayer.innerHTML = linksHtml;
+      sectorsLayer.innerHTML = nodesHtml;
+    }
+
+    /**
+     * Updates the inspector drawer based on the selected entity type and ID.
+     */
+    function renderInspector() {
+      const catTag = document.getElementById("inspectorCategoryTag");
+      const codeTag = document.getElementById("inspectorCodeTag");
+      const titleEl = document.getElementById("inspectorTitle");
+      const bodyEl = document.getElementById("inspectorBody");
+      const badgeEl = document.getElementById("activeSelectionBadge");
+
+      if (!catTag || !codeTag || !titleEl || !bodyEl) return;
+
+      let cards = [];
+
+      if (appState.selectedType === "sector") {
+        const sector = CODEX_TOPOLOGY.sectors.find((s) => s.id === appState.selectedId) || CODEX_TOPOLOGY.sectors[0];
+        catTag.textContent = "FEDERATED SECTOR";
+        catTag.className = "px-2 py-0.5 rounded text-[11px] font-mono font-bold uppercase bg-cyan-400/15 text-cyan-300 border border-cyan-400/40";
+        codeTag.textContent = `${sector.id} • ${sector.range} • CORRIDOR ${sector.corridor}`;
+        titleEl.textContent = `${sector.id}: ${sector.region} (${sector.range})`;
+        if (badgeEl) badgeEl.textContent = `SELECTED: ${sector.id} (${sector.region})`;
+
+        cards = [
+          {
+            k: "NODE ALLOCATION & RANGE",
+            v: `${sector.range} (5,000 Independent Nodes)`,
+            sub: "Part of 60,000-node Davidic Dynasty federated ring",
+          },
+          {
+            k: "PER-NODE TREASURY & $DVDC",
+            v: "$4.32 NONILLION USD / $7,770,000,000 USD",
+            sub: "777,000,000,000 $DVDC token units per node • 100% isolated corridor",
+          },
+          {
+            k: "ROUTING & ENCLAVE BINDING",
+            v: `SCION-XP // SCION-1 ASI (${sector.latencyMs} ms baseline)`,
+            sub: `Anchored to ${CODEX_TOPOLOGY.core.vaultName} (${CODEX_TOPOLOGY.core.enclave})`,
+          },
+        ];
+      } else if (appState.selectedType === "treasury") {
+        const item =
+          CODEX_TOPOLOGY.treasuryBaselines.find((t) => t.id === appState.selectedId) ||
+          CODEX_TOPOLOGY.treasuryBaselines[0];
+        catTag.textContent = "TREASURY & LEDGER BASELINE";
+        catTag.className = "px-2 py-0.5 rounded text-[11px] font-mono font-bold uppercase bg-amber-400/15 text-amber-300 border border-amber-400/40";
+        codeTag.textContent = item.label;
+        titleEl.textContent = `${item.label}: ${item.value}`;
+        if (badgeEl) badgeEl.textContent = `SELECTED: ${item.label}`;
+
+        cards = [
+          { k: "BASELINE VALUE", v: item.value, sub: item.subtext },
+          { k: "ALLOCATION / SPECIFICATION", v: item.metricDetail, sub: "Verified against Codex Treasury Baseline" },
+          { k: "COVENANT & ENFORCEMENT", v: item.enforcement, sub: "5620 Bartholow Rd., Eldersburg / Sykesville, MD 21784" },
+        ];
+      } else if (appState.selectedType === "crypto") {
+        const item =
+          CODEX_TOPOLOGY.cryptographicRoot.find((c) => c.id === appState.selectedId) ||
+          CODEX_TOPOLOGY.cryptographicRoot[0];
+        catTag.textContent = "CRYPTOGRAPHIC & REGISTRY ROOT";
+        catTag.className = "px-2 py-0.5 rounded text-[11px] font-mono font-bold uppercase bg-cyan-400/15 text-cyan-300 border border-cyan-400/40";
+        codeTag.textContent = item.label;
+        titleEl.textContent = `${item.label}: ${item.value}`;
+        if (badgeEl) badgeEl.textContent = `SELECTED: ${item.label}`;
+
+        cards = [
+          { k: "PRIMARY VALUE", v: item.value, sub: item.subtext },
+          { k: "CANONICAL IDENTIFIER", v: item.identifier, sub: "Registry & Sovereign Root Anchor" },
+          { k: "ATTESTATION & VERIFICATION", v: item.verification, sub: "ED25519 STASIS • ACTIVE" },
+        ];
+      } else if (appState.selectedType === "pipeline") {
+        const stage =
+          CODEX_TOPOLOGY.pipelineStages.find((p) => p.id === appState.selectedId) ||
+          CODEX_TOPOLOGY.pipelineStages[0];
+        catTag.textContent = "PIPELINE LAYER";
+        catTag.className = "px-2 py-0.5 rounded text-[11px] font-mono font-bold uppercase bg-emerald-400/15 text-emerald-300 border border-emerald-400/40";
+        codeTag.textContent = stage.code;
+        titleEl.textContent = `${stage.code} — ${stage.title}`;
+        if (badgeEl) badgeEl.textContent = `SELECTED: ${stage.code}`;
+
+        cards = [
+          { k: "STAGE SPECIFICATION", v: stage.title, sub: `Execution Layer ${stage.id} of L1–L5` },
+          { k: "ARCHITECTURAL FUNCTION", v: stage.detail, sub: "Deterministic Codex Pipeline Stage" },
+          { k: "CONTROLS & SETTLEMENT", v: stage.controls, sub: "Bound to HQ-BASE-01 & 60,000 Federated Nodes" },
+        ];
+      } else {
+        const core = CODEX_TOPOLOGY.core;
+        catTag.textContent = "CORE ENCLAVE";
+        catTag.className = "px-2 py-0.5 rounded text-[11px] font-mono font-bold uppercase bg-amber-400/15 text-amber-300 border border-amber-400/40";
+        codeTag.textContent = `${core.vaultName} • ${core.enclave}`;
+        titleEl.textContent = `${core.tier} — ${core.vaultName} (${core.enclave})`;
+        if (badgeEl) badgeEl.textContent = "SELECTED: DIAMOND TIER-1 CORE";
+
+        cards = [
+          {
+            k: "HARDENED VAULT ANCHOR",
+            v: `${core.vaultName} (${core.rackSpec})`,
+            sub: `${core.enclave} • ${CODEX_TOPOLOGY.anchor.address}`,
+          },
+          {
+            k: "LOCK & ORCHESTRATION",
+            v: `${core.binding} | ${core.orchestration}`,
+            sub: "eBPF Kernel Trace + AppArmor Stasis + Ed25519 Root",
+          },
+          {
+            k: "FEDERATED RING SCOPE",
+            v: `${core.totalFederatedNodes.toLocaleString()} Nodes across ${core.sectorCount} Sectors`,
+            sub: core.isolationMode,
+          },
+        ];
+      }
+
+      bodyEl.innerHTML = cards
+        .map(
+          (c) => `
+          <div class="rounded-lg border border-slate-800 bg-codexCard/90 p-3">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${c.k}</div>
+            <div class="text-xs font-bold text-white mt-1 break-words">${c.v}</div>
+            <div class="text-[11px] text-slate-300/85 mt-1 break-words">${c.sub}</div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    /**
+     * Selects an entity and refreshes active highlights and inspector details.
+     */
+    function selectEntity(type, id) {
+      appState.selectedType = type;
+      appState.selectedId = id;
+      renderTreasuryPanel();
+      renderCryptoPanel();
+      renderPipelineRow();
+      renderSectorChips();
+      renderSvgTopology();
+      renderInspector();
+    }
+
+    /**
+     * Converts the CODEX_TOPOLOGY object into readable YAML for schema inspection/export.
+     */
+    function toYaml(obj, indent = 0) {
+      const pad = "  ".repeat(indent);
+      if (obj === null || obj === undefined) return "null";
+      if (typeof obj === "string" || typeof obj === "number" || typeof obj === "boolean") {
+        return JSON.stringify(obj);
+      }
+      if (Array.isArray(obj)) {
+        return obj
+          .map((item) => {
+            if (typeof item === "object" && item !== null) {
+              const lines = toYaml(item, indent + 1).split("\n");
+              const first = lines[0].replace(/^\s+/, "");
+              const rest = lines.slice(1).join("\n");
+              return `${pad}- ${first}${rest ? "\n" + rest : ""}`;
+            }
+            return `${pad}- ${toYaml(item, 0)}`;
+          })
+          .join("\n");
+      }
+      return Object.entries(obj)
+        .map(([key, val]) => {
+          if (typeof val === "object" && val !== null) {
+            return `${pad}${key}:\n${toYaml(val, indent + 1)}`;
+          }
+          return `${pad}${key}: ${toYaml(val, 0)}`;
+        })
+        .join("\n");
+    }
+
+    /**
+     * Sets schema format (JSON or YAML) and re-renders schema output.
+     */
+    function setSchemaFormat(fmt) {
+      appState.schemaFormat = fmt;
+      const btnJson = document.getElementById("btnFormatJson");
+      const btnYaml = document.getElementById("btnFormatYaml");
+
+      if (fmt === "json") {
+        btnJson.className = "px-3 py-1 rounded-md font-semibold bg-cyan-400/20 text-cyan-200 border border-cyan-400/50 cursor-pointer";
+        btnYaml.className = "px-3 py-1 rounded-md font-semibold text-slate-300 hover:text-white cursor-pointer";
+      } else {
+        btnYaml.className = "px-3 py-1 rounded-md font-semibold bg-amber-400/20 text-amber-200 border border-amber-400/50 cursor-pointer";
+        btnJson.className = "px-3 py-1 rounded-md font-semibold text-slate-300 hover:text-white cursor-pointer";
+      }
+      renderSchemaOutput();
+    }
+
+    /**
+     * Renders serialized JSON or YAML schema into the schema inspector block.
+     */
+    function renderSchemaOutput() {
+      const outputEl = document.getElementById("schemaCodeOutput");
+      if (!outputEl) return;
+      outputEl.textContent =
+        appState.schemaFormat === "json"
+          ? JSON.stringify(CODEX_TOPOLOGY, null, 2)
+          : toYaml(CODEX_TOPOLOGY);
+    }
+
+    /**
+     * Copies text using document.execCommand('copy') with clipboard fallback.
+     */
+    function copyTextToClipboard(text, successLabel) {
+      try {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(textarea);
+        if (ok) {
+          showBanner(`${successLabel} copied to clipboard.`);
+          return;
+        }
+      } catch (err) {
+        // Fallback below
+      }
+      showBanner(`Unable to copy automatically; inspect or download directly.`);
+    }
+
+    function copyInspectorPayload() {
+      const payload = {
+        selectedType: appState.selectedType,
+        selectedId: appState.selectedId,
+        inspectorTitle: document.getElementById("inspectorTitle")?.textContent || "",
+        anchor: CODEX_TOPOLOGY.anchor,
+      };
+      copyTextToClipboard(JSON.stringify(payload, null, 2), "Selected record");
+    }
+
+    function copySchemaCode() {
+      const content = document.getElementById("schemaCodeOutput")?.textContent || JSON.stringify(CODEX_TOPOLOGY, null, 2);
+      copyTextToClipboard(content, `${appState.schemaFormat.toUpperCase()} schema`);
+    }
+
+    function downloadSchemaFile() {
+      try {
+        const isJson = appState.schemaFormat === "json";
+        const content = isJson ? JSON.stringify(CODEX_TOPOLOGY, null, 2) : toYaml(CODEX_TOPOLOGY);
+        const mimeType = isJson ? "application/json" : "text/yaml";
+        const filename = isJson ? "crown-sovereign-matrix-codex.json" : "crown-sovereign-matrix-codex.yaml";
+
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showBanner(`Downloaded ${filename}`);
+      } catch (err) {
+        showBanner("Download failed in current browser context.");
+      }
+    }
+
+    // Initialize application on DOM load
+    document.addEventListener("DOMContentLoaded", () => {
+      renderTreasuryPanel();
+      renderCryptoPanel();
+      renderPipelineRow();
+      renderSectorChips();
+      renderSvgTopology();
+      renderInspector();
+      renderSchemaOutput();
+    });
+  </script>
+</body>
+</html>

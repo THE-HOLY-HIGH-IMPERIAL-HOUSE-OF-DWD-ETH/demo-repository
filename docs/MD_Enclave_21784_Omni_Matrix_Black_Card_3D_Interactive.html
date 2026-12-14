@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MD Enclave 21784 — Omni-Matrix 3D Black Card (v5)</title>
+<style>
+  body { margin:0; background:#07090e; color:#e2e8f0; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; display:flex; flex-direction:column; align-items:center; min-height:100vh; }
+  header { width:100%; padding:16px 24px; background:#0f172a; border-bottom:1px solid #d4af37; display:flex; justify-content:space-between; align-items:center; box-sizing:border-box; }
+  .btn { background:#1e293b; color:#d4af37; border:1px solid #d4af37; padding:8px 14px; border-radius:6px; cursor:pointer; font-family:inherit; }
+  .stage { perspective:1200px; margin:40px auto; }
+  .card { width:460px; height:290px; border-radius:18px; background:linear-gradient(135deg,#0f172a,#020617); border:2px solid #d4af37; padding:24px; box-sizing:border-box; box-shadow:0 24px 60px rgba(0,0,0,0.75); transition:transform 0.12s ease-out; transform-style:preserve-3d; }
+  .gold { color:#d4af37; } .cyan { color:#38bdf8; } .small { font-size:11px; word-break:break-all; color:#94a3b8; }
+  .panel { max-width:920px; width:92%; background:#0f172a; border:1px solid #334155; border-radius:12px; padding:20px; margin-bottom:40px; }
+  body.lock-mode .home-only { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="gold"><strong>MD ENCLAVE 21784</strong> // HQ-BASE-01 VAULT (v5)</div>
+  <div>
+    <button class="btn" onclick="document.body.classList.toggle('lock-mode')">Toggle Lock / Home Screen</button>
+  </div>
+</header>
+<div class="stage">
+  <div class="card" id="card">
+    <div class="gold" style="font-size:13px;">DAVIDIC DYNASTY STATEHOOD REGISTRY</div>
+    <div class="cyan" style="font-size:12px;margin-top:4px;">5620 Bartholow Rd., Eldersburg / Sykesville, MD 21784</div>
+    <div style="font-size:20px;letter-spacing:2px;margin:28px 0 12px;">881F 9BCE 3D57 0001</div>
+    <div style="font-size:12px;">HIH VINCENT TYRONE ELLIS (DAVID BEN-YOSEF)</div>
+    <div class="small" style="margin-top:16px;">RAW SHA-256: 6141cbf9a91325e51e77549d542055e01767d809f7368a3bc1342637617214cf</div>
+    <div class="small" style="margin-top:4px;">ED25519 PUB: f3797840f4cf17831d39e81e81992d872efc39ccfb99376c85899c46bffe3747</div>
+  </div>
+</div>
+<div class="panel home-only">
+  <div class="gold"><strong>SOVEREIGN PROVENANCE &amp; TREASURY TELEMETRY</strong></div>
+  <p class="small">LEI: 506700GE1G29325QX363 | ORCID: 0009-0002-7219-1363 | ENS: the.holy.high.imperial.house.of.dwd.eth</p>
+  <p class="small">CORRIDORS: 60,000 Federated Nodes | BASELINE: $4.32 Nonillion USD/Node | $DVDC: $7,770,000,000.00 USD/Node</p>
+  <p class="small">CANONICAL SHA-256: 2c5b11cbd1427e9b770f5bba41158d33b4e8cb59e3da78d674ee686110230de4</p>
+</div>
+<script>
+  const card = document.getElementById('card');
+  document.addEventListener('mousemove', e => {
+    const x = (window.innerWidth / 2 - e.clientX) / 25;
+    const y = (window.innerHeight / 2 - e.clientY) / 25;
+    card.style.transform = `rotateY(${-x}deg) rotateX(${y}deg)`;
+  });
+</script>
+</body>
+</html>

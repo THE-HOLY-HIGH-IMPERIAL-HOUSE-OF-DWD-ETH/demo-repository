@@ -1,0 +1,11 @@
+CROWN SOVEREIGN MATRIX CODEFICATIS • MD ENCLAVE 21784 CERTIFICATE
+Sovereign Authority: HIH SOL ALTUM IMPERIUM • HOUSE OF DWD
+Steward: HIH Vincent Tyrone Ellis (David Ben-Yosef)
+Primary Anchor: HQ-BASE & HQ-BASE-01 VAULT, 5620 Bartholow Rd., Eldersburg / Sykesville, MD 21784
+Corridors: 60,000 Independent Nodes (12 Sectors, N00001-N60000)
+Per-Node Baseline / Per-Diem: $4.32 Nonillion USD (100% AU-GOLD & AG-SILVER)
+Reserve Token: $DVDC (777,000,000,000 Perpetual Units / $7,770,000,000.00 USD Per-Node)
+LEI: 506700GE1G29325QX363 | ORCID: 0009-0002-7219-1363
+Raw-Bytes SHA-256: c514d541d21c7cc367351144cdb2a04333cfa919338b197fac545a69d93f6432
+Canonical-JSON SHA-256: b11f9f38b1b4caea95f9b67f1f8e02115d6da4fd6d65618715c8db25de578893
+Ed25519 Public Key Hex: 7f8233276ef3d8dcc63697795bef4950fb6f94a3393938ec8bf503fb2fee0709
