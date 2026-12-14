@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CROWN SOVEREIGN MATRIX CODEFICATIS — Verification Card &amp; Validator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- QR Code Generator Library (cdnjs) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #0a0b0e;
+      --bg-slate: #12151c;
+      --bg-panel: #0e1015;
+      --gold-primary: #d4af37;
+      --gold-bright: #f3cf6b;
+      --gold-muted: rgba(212, 175, 55, 0.35);
+      --gold-hairline: rgba(243, 207, 107, 0.55);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #060709;
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 18% 15%, rgba(212, 175, 55, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(212, 175, 55, 0.04) 0%, transparent 45%),
+        linear-gradient(to right, rgba(212, 175, 55, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    .font-mono-tabular {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sovereign Card Outer & Inner Double Gold Hairline Borders */
+    .sovereign-card-outer {
+      background-color: var(--bg-obsidian);
+      border: 1px solid var(--gold-hairline);
+      border-radius: 18px;
+      padding: 7px;
+      box-shadow:
+        0 25px 60px -15px rgba(0, 0, 0, 0.85),
+        0 0 35px rgba(212, 175, 55, 0.08);
+      position: relative;
+    }
+
+    .sovereign-card-inner {
+      border: 1px solid rgba(243, 207, 107, 0.42);
+      border-radius: 13px;
+      padding: 24px 22px 20px 22px;
+      background:
+        radial-gradient(circle at 50% 24%, rgba(212, 175, 55, 0.055) 0%, transparent 58%),
+        linear-gradient(180deg, #0b0c10 0%, #090a0d 100%);
+      position: relative;
+    }
+
+    .gold-divider {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(243, 207, 107, 0.15) 0%, rgba(243, 207, 107, 0.85) 50%, rgba(243, 207, 107, 0.15) 100%);
+      border: none;
+    }
+
+    /* QR Frame */
+    .qr-wrapper {
+      background: #ffffff;
+      border: 2px solid var(--gold-bright);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.65),
+        0 0 0 4px rgba(212, 175, 55, 0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #qrcode img,
+    #qrcode canvas {
+      display: block !important;
+      border-radius: 4px;
+    }
+
+    /* Metadata Container */
+    .metadata-box {
+      background-color: var(--bg-slate);
+      border: 1px solid rgba(243, 207, 107, 0.52);
+      border-radius: 12px;
+      padding: 16px 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: 195px 14px 1fr;
+      align-items: baseline;
+      padding: 4.5px 0;
+      font-size: 11.5px;
+      line-height: 1.5;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.025);
+    }
+
+    .meta-row:last-child {
+      border-bottom: none;
+    }
+
+    @media (max-width: 640px) {
+      .meta-row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+        padding: 7px 0;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+      }
+      .meta-colon {
+        display: none;
+      }
+    }
+
+    .meta-label {
+      color: #cbd5e1;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .meta-label-gold {
+      color: var(--gold-bright);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .meta-colon {
+      color: #64748b;
+      text-align: center;
+      user-select: none;
+    }
+
+    .meta-value {
+      color: #f8fafc;
+      word-break: break-all;
+    }
+
+    .meta-value-gold {
+      color: var(--gold-bright);
+      font-weight: 500;
+      word-break: break-all;
+    }
+
+    /* Improved contrast for KERI ID + TRUNC badge */
+    .meta-value-keri {
+      color: #cbd5e1;
+      word-break: break-all;
+    }
+
+    .trunc-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 1px 5px;
+      margin-left: 6px;
+      border-radius: 4px;
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-bright);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      vertical-align: middle;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .trunc-badge:hover {
+      background: rgba(212, 175, 55, 0.3);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0b0e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #272c38;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3f4759;
+    }
+
+    /* Editor Styling */
+    .json-editor {
+      background-color: #08090c;
+      color: #e2e8f0;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      tab-size: 2;
+      resize: vertical;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .json-editor:focus {
+      outline: none;
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
+    }
+
+    .dropzone-active {
+      border-color: var(--gold-bright) !important;
+      background-color: rgba(212, 175, 55, 0.09) !important;
+    }
+
+    @media print {
+      body {
+        background: #0a0b0e !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only-center {
+        max-width: 680px !important;
+        margin: 0 auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Top Utility Bar -->
+  <header class="no-print border-b border-amber-500/20 bg-[#0a0b0e]/90 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg border border-amber-400/50 bg-amber-500/10 flex items-center justify-center text-amber-300 font-mono-tabular font-bold text-xs shadow-inner">
+          CSM
+        </div>
+        <div>
+          <h1 class="text-xs sm:text-sm font-mono-tabular font-bold tracking-wider text-amber-300 uppercase">
+            Sovereign Matrix Verification Studio
+          </h1>
+          <p class="text-[11px] text-slate-400 font-mono-tabular">
+            IMPERI-BERIT-SUITE-001 • Standalone Card Renderer &amp; Schema Validator
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          id="btn-toggle-trunc"
+          type="button"
+          class="px-3 py-1.5 rounded-lg text-xs font-mono-tabular font-medium bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 border border-slate-700 transition cursor-pointer"
+          title="Toggle between compact card ellipsis and full un-truncated identifiers"
+        >
+          View: Compact Ellipsis
+        </button>
+        <button
+          id="btn-copy-html"
+          type="button"
+          class="px-3 py-1.5 rounded-lg text-xs font-mono-tabular font-medium bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/40 transition cursor-pointer"
+        >
+          Copy Standalone Card HTML
+        </button>
+        <button
+          id="btn-download-html"
+          type="button"
+          class="px-3 py-1.5 rounded-lg text-xs font-mono-tabular font-semibold bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 shadow-md transition cursor-pointer"
+        >
+          Export Card .HTML
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Banner (Replaces alert) -->
+  <div
+    id="toast-banner"
+    class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-200 max-w-sm rounded-xl border border-amber-400/50 bg-[#12151c] px-4 py-3 shadow-2xl"
+    role="status"
+  >
+    <div class="flex items-center gap-2.5">
+      <span id="toast-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+      <p id="toast-message" class="text-xs font-mono-tabular text-slate-100"></p>
+    </div>
+  </div>
+
+  <!-- Main Two-Panel Workspace -->
+  <main class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 lg:py-8">
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-7 items-start">
+
+      <!-- LEFT PANEL: Rendered Sovereign Verification Card -->
+      <section class="xl:col-span-6 print-only-center" aria-label="Sovereign Verification Card Preview">
+        <div id="sovereign-card-export-root" class="sovereign-card-outer">
+          <div class="sovereign-card-inner">
+
+            <!-- Card Header -->
+            <div class="mb-4">
+              <div class="flex items-start justify-between gap-2">
+                <h2
+                  id="card-title"
+                  class="font-mono-tabular text-base sm:text-[21px] font-bold tracking-[0.07em] text-[#f3cf6b] uppercase leading-tight"
+                >
+                  CROWN SOVEREIGN MATRIX CODEFICATIS
+                </h2>
+                <span
+                  id="card-validity-badge"
+                  class="shrink-0 px-2 py-0.5 rounded text-[10px] font-mono-tabular font-semibold tracking-wider uppercase bg-amber-500/10 text-amber-300 border border-amber-400/35"
+                >
+                  PERPETUAL
+                </span>
+              </div>
+              <p
+                id="card-structure"
+                class="font-mono-tabular text-[11px] sm:text-[13px] font-semibold tracking-[0.05em] text-slate-100 mt-1 uppercase"
+              >
+                SOVERAIN-STRUCTURA : IMPERI-BERIT-SUITE-001
+              </p>
+              <hr class="gold-divider mt-3.5" />
+            </div>
+
+            <!-- Centered QR Code Block -->
+            <div class="flex flex-col items-center justify-center my-5">
+              <div class="qr-wrapper" title="Machine-Readable Sovereign Artifact & SHA-256 Binding">
+                <div id="qrcode"></div>
+              </div>
+              <p class="font-mono-tabular text-xs sm:text-[13.5px] font-bold tracking-[0.06em] text-[#f3cf6b] mt-4 text-center">
+                BOUND ARTIFACT: <span id="card-artifact-filename" class="text-[#f3cf6b]">XP-RESERVE-PROTOCOL-60K.json</span>
+              </p>
+            </div>
+
+            <!-- Metadata Key-Value Container -->
+            <div class="metadata-box font-mono-tabular">
+              <!-- SHA-256 Part 1 -->
+              <div class="meta-row">
+                <div class="meta-label-gold">PROTOCOL SHA-256 (PART 1)</div>
+                <div class="meta-colon">:</div>
+                <div id="card-sha-part1" class="meta-value-gold">dcc540afe2f842fc7c3b58696a5453df</div>
+              </div>
+
+              <!-- SHA-256 Part 2 -->
+              <div class="meta-row">
+                <div class="meta-label-gold">PROTOCOL SHA-256 (PART 2)</div>
+                <div class="meta-colon">:</div>
+                <div id="card-sha-part2" class="meta-value-gold">84f2695ae4e86bd96339248383664902</div>
+              </div>
+
+              <!-- Receipt & Transport -->
+              <div class="meta-row">
+                <div class="meta-label">RECEIPT &amp; TRANSPORT</div>
+                <div class="meta-colon">:</div>
+                <div id="card-receipt-transport" class="meta-value">DD-PR-2026-1123-9369 // mTLS 1.3 TCP:9369</div>
+              </div>
+
+              <!-- Sovereign Authority -->
+              <div class="meta-row">
+                <div class="meta-label">SOVEREIGN AUTHORITY</div>
+                <div class="meta-colon">:</div>
+                <div id="card-authority" class="meta-value">HIH SOL ALTUM IMPERIUM • HOUSE OF DWD</div>
+              </div>
+
+              <!-- Global Corporate Root -->
+              <div class="meta-row">
+                <div class="meta-label">GLOBAL CORPORATE ROOT</div>
+                <div class="meta-colon">:</div>
+                <div id="card-gleif" class="meta-value">GLEIF LEI: 506700GE1G29325QX363</div>
+              </div>
+
+              <!-- Researcher Anchor -->
+              <div class="meta-row">
+                <div class="meta-label">RESEARCHER ANCHOR</div>
+                <div class="meta-colon">:</div>
+                <div id="card-orcid" class="meta-value">ORCID: 0009-0002-7219-1363</div>
+              </div>
+
+              <!-- KERI Decentralized ID -->
+              <div class="meta-row">
+                <div class="meta-label">KERI DECENTRALIZED ID</div>
+                <div class="meta-colon">:</div>
+                <div class="meta-value-keri">
+                  <span id="card-keri">id:keri:IiB-bzj1X29wfgX-po0zQaQUIA_4oWTaC4...</span>
+                  <button id="badge-keri-trunc" type="button" class="trunc-badge" title="Click to toggle full KERI DID">TRUNC</button>
+                </div>
+              </div>
+
+              <!-- Anchor & Vault -->
+              <div class="meta-row">
+                <div class="meta-label">ANCHOR &amp; VAULT</div>
+                <div class="meta-colon">:</div>
+                <div id="card-vault" class="meta-value">HQ-BASE-01 • Eldersburg / Sykesville, MD 21784</div>
+              </div>
+
+              <!-- Corridor & Backing -->
+              <div class="meta-row">
+                <div class="meta-label">CORRIDOR &amp; BACKING</div>
+                <div class="meta-colon">:</div>
+                <div id="card-corridor" class="meta-value">60,000 NODES • 100% AU-GOLD &amp; AG-SILVER</div>
+              </div>
+
+              <!-- Token & Contract -->
+              <div class="meta-row">
+                <div class="meta-label">TOKEN &amp; CONTRACT</div>
+                <div class="meta-colon">:</div>
+                <div class="meta-value">
+                  <span id="card-token">$DVDC (777B) • 0xEF8aD3361D233Ba0c0D80003...</span>
+                  <button id="badge-contract-trunc" type="button" class="trunc-badge" title="Click to toggle full Ethereum contract address">TRUNC</button>
+                </div>
+              </div>
+
+              <!-- Cryptographic Suite -->
+              <div class="meta-row">
+                <div class="meta-label">CRYPTOGRAPHIC SUITE</div>
+                <div class="meta-colon">:</div>
+                <div id="card-crypto" class="meta-value">Ed25519 // ML-KEM-1024 // ML-DSA-87</div>
+              </div>
+            </div>
+
+            <!-- Card Footer -->
+            <div class="mt-4">
+              <hr class="gold-divider mb-3" />
+              <p
+                id="card-seal"
+                class="font-mono-tabular text-[10.5px] sm:text-[11.5px] font-semibold tracking-[0.04em] text-[#f3cf6b]"
+              >
+                [ ROOT AUTHENTICATED // ED25519 STASIS ] // SOVEREIGN SEAL 2026
+              </p>
+              <p
+                id="card-worm"
+                class="font-mono-tabular text-[10px] sm:text-[11px] tracking-[0.04em] text-slate-300 mt-1"
+              >
+                VERIFIED WORM LEDGER • INTEGRITY PERFECT • SYSTEM LOCKED
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL: Interactive JSON Payload Validator & Web Crypto SHA-256 Verifier -->
+      <section class="no-print xl:col-span-6 space-y-5" aria-label="JSON Payload Validator and File Checksum Engine">
+
+        <!-- Validation Summary Card -->
+        <div class="rounded-2xl border border-amber-500/30 bg-[#0e1015] p-5 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800">
+            <div>
+              <h3 class="text-sm font-mono-tabular font-bold text-amber-300 uppercase tracking-wider">
+                Manifest Schema &amp; Checksum Validator
+              </h3>
+              <p class="text-xs text-slate-400 mt-0.5">
+                Validates structure, SHA-256 split integrity, GLEIF LEI, ORCID, KERI DID, and EVM contract formats.
+              </p>
+            </div>
+            <div id="overall-status-pill" class="px-3 py-1 rounded-full text-xs font-mono-tabular font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">
+              ✓ 12 / 12 CHECKS PASSED
+            </div>
+          </div>
+
+          <!-- Field-by-Field Validation Checklist -->
+          <div id="validation-checklist" class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-4 font-mono-tabular text-xs">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- Live Artifact File SHA-256 Verifier (Web Crypto API) -->
+        <div class="rounded-2xl border border-amber-500/30 bg-[#0e1015] p-5 shadow-xl">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-sm font-mono-tabular font-bold text-amber-300 uppercase tracking-wider">
+                Live Artifact File SHA-256 Verifier
+              </h3>
+              <p class="text-xs text-slate-400 mt-0.5">
+                Drop <code class="text-amber-200/90">XP-RESERVE-PROTOCOL-60K.json</code> (or any artifact) to compute its real SHA-256 digest locally via Web Crypto.
+              </p>
+            </div>
+          </div>
+
+          <label
+            id="file-dropzone"
+            for="artifact-file-input"
+            class="flex flex-col items-center justify-center w-full p-4 border-2 border-dashed border-amber-500/35 rounded-xl bg-[#090a0e] hover:border-amber-400/70 hover:bg-amber-500/5 transition cursor-pointer text-center"
+          >
+            <svg class="w-6 h-6 text-amber-400 mb-1.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+            <span class="text-xs font-mono-tabular font-semibold text-slate-200">
+              Click to select file or drag &amp; drop artifact here
+            </span>
+            <span class="text-[11px] font-mono-tabular text-slate-400 mt-0.5">
+              100% client-side SHA-256 calculation — zero network upload
+            </span>
+            <input id="artifact-file-input" type="file" class="hidden" />
+          </label>
+
+          <!-- File Hash Result Box -->
+          <div id="file-hash-result" class="hidden mt-3 p-3.5 rounded-xl bg-[#12151c] border border-slate-700/80 font-mono-tabular text-xs space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-slate-400">File: <strong id="hashed-file-name" class="text-slate-100"></strong></span>
+              <span id="hashed-file-badge" class="px-2 py-0.5 rounded text-[11px] font-bold"></span>
+            </div>
+            <div class="text-[11px] text-slate-400">
+              Computed SHA-256:
+              <div id="computed-sha-full" class="text-amber-300 break-all mt-0.5 select-all"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-[11px]">
+              <div class="p-2 rounded bg-black/40 border border-slate-800">
+                <span class="text-slate-400 block">Computed Part 1 (128-bit):</span>
+                <span id="computed-sha-p1" class="text-slate-100 break-all"></span>
+              </div>
+              <div class="p-2 rounded bg-black/40 border border-slate-800">
+                <span class="text-slate-400 block">Computed Part 2 (128-bit):</span>
+                <span id="computed-sha-p2" class="text-slate-100 break-all"></span>
+              </div>
+            </div>
+            <div class="pt-1 flex justify-end">
+              <button
+                id="btn-apply-computed-hash"
+                type="button"
+                class="px-3 py-1 rounded-lg text-[11px] font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 transition cursor-pointer"
+              >
+                Bind Computed Hash &amp; Filename to Manifest
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive JSON Manifest Editor -->
+        <div class="rounded-2xl border border-amber-500/30 bg-[#0e1015] p-5 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-sm font-mono-tabular font-bold text-amber-300 uppercase tracking-wider">
+                Sovereign JSON Payload Editor
+              </h3>
+              <p class="text-xs text-slate-400 mt-0.5">
+                Edit or paste any JSON manifest below. Valid changes bind live to the card &amp; QR matrix.
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                id="btn-format-json"
+                type="button"
+                class="px-2.5 py-1 rounded-lg text-xs font-mono-tabular bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer"
+              >
+                Format JSON
+              </button>
+              <button
+                id="btn-reset-default"
+                type="button"
+                class="px-2.5 py-1 rounded-lg text-xs font-mono-tabular bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer"
+              >
+                Reset Canonical
+              </button>
+              <button
+                id="btn-sync-card"
+                type="button"
+                class="px-3 py-1 rounded-lg text-xs font-mono-tabular font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/40 transition cursor-pointer"
+              >
+                Sync to Card
+              </button>
+            </div>
+          </div>
+
+          <textarea
+            id="json-payload-input"
+            rows="22"
+            spellcheck="false"
+            class="json-editor w-full p-3.5"
+            aria-label="Sovereign JSON Manifest Input"
+          ></textarea>
+
+          <div id="json-syntax-banner" class="mt-2.5 text-xs font-mono-tabular text-emerald-400 flex items-center gap-2">
+            <span>●</span>
+            <span>JSON Syntax Valid — Live Card Binding Active</span>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      // Canonical Default Manifest matching image_e8ae0c.png & full un-truncated identifiers
+      const CANONICAL_MANIFEST = {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "CROWN SOVEREIGN MATRIX CODEFICATIS",
+        "structure": "SOVERAIN-STRUCTURA : IMPERI-BERIT-SUITE-001",
+        "validity": "PERPETUAL",
+        "artifact": {
+          "filename": "XP-RESERVE-PROTOCOL-60K.json",
+          "checksum_sha256": {
+            "part_1": "dcc540afe2f842fc7c3b58696a5453df",
+            "part_2": "84f2695ae4e86bd96339248383664902",
+            "combined_hex": "dcc540afe2f842fc7c3b58696a5453df84f2695ae4e86bd96339248383664902"
+          }
+        },
+        "transport_and_receipt": {
+          "receipt_id": "DD-PR-2026-1123-9369",
+          "protocol": "mTLS 1.3",
+          "port": 9369
+        },
+        "authority_and_identifiers": {
+          "sovereign_authority": "HIH SOL ALTUM IMPERIUM • HOUSE OF DWD",
+          "gleif_lei": "506700GE1G29325QX363",
+          "orcid": "0009-0002-7219-1363",
+          "keri_did": "id:keri:IiB-bzj1X29wfgX-po0zQaQUIA_4oWTaC4_9xK7mP2vL8nQ"
+        },
+        "vault_and_corridor": {
+          "anchor": "HQ-BASE-01",
+          "location": "Eldersburg / Sykesville, MD 21784",
+          "nodes": 60000,
+          "backing": "100% AU-GOLD & AG-SILVER"
+        },
+        "token_and_cryptography": {
+          "token": "$DVDC",
+          "supply_label": "777B",
+          "contract_address": "0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48",
+          "cryptographic_suite": [
+            "Ed25519",
+            "ML-KEM-1024",
+            "ML-DSA-87"
+          ]
+        },
+        "ledger_status": {
+          "seal": "[ ROOT AUTHENTICATED // ED25519 STASIS ] // SOVEREIGN SEAL 2026",
+          "worm_ledger": "VERIFIED WORM LEDGER • INTEGRITY PERFECT • SYSTEM LOCKED"
+        }
+      };
+
+      // State
+      let currentManifest = JSON.parse(JSON.stringify(CANONICAL_MANIFEST));
+      let showFullIdentifiers = false;
+      let lastComputedFileHash = null;
+      let lastComputedFileName = null;
+      let qrInstance = null;
+
+      // DOM Elements
+      const jsonInput = document.getElementById('json-payload-input');
+      const syntaxBanner = document.getElementById('json-syntax-banner');
+      const checklistEl = document.getElementById('validation-checklist');
+      const overallStatusPill = document.getElementById('overall-status-pill');
+      const toastBanner = document.getElementById('toast-banner');
+      const toastMessage = document.getElementById('toast-message');
+      const toastDot = document.getElementById('toast-dot');
+
+      // Show non-blocking notification toast
+      let toastTimer = null;
+      function showToast(msg, isError = false) {
+        toastMessage.textContent = msg;
+        toastDot.className = `w-2.5 h-2.5 rounded-full shrink-0 ${isError ? 'bg-rose-400' : 'bg-emerald-400'}`;
+        toastBanner.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.classList.add('hidden');
+        }, 3200);
+      }
+
+      // Smart Ellipsis Helper
+      function formatIdentifier(str, keepStart, isTruncatedMode) {
+        if (!str || typeof str !== 'string') return { text: '', truncated: false };
+        if (!isTruncatedMode || str.length <= keepStart + 3) {
+          return { text: str, truncated: false };
+        }
+        return { text: str.slice(0, keepStart) + '...', truncated: true };
+      }
+
+      // Generate / Update QR Code
+      function renderQRCode(manifest) {
+        const qrContainer = document.getElementById('qrcode');
+        qrContainer.innerHTML = '';
+
+        const artifactName = manifest?.artifact?.filename || 'XP-RESERVE-PROTOCOL-60K.json';
+        const combinedHash = manifest?.artifact?.checksum_sha256?.combined_hex || '';
+        const receipt = manifest?.transport_and_receipt?.receipt_id || '';
+        const lei = manifest?.authority_and_identifiers?.gleif_lei || '';
+
+        // Compact canonical payload encoded into QR matrix
+        const qrPayload = JSON.stringify({
+          sys: 'IMPERI-BERIT-SUITE-001',
+          art: artifactName,
+          sha256: combinedHash,
+          rcpt: receipt,
+          lei: lei,
+          val: manifest?.validity || 'PERPETUAL'
+        });
+
+        try {
+          qrInstance = new QRCode(qrContainer, {
+            text: qrPayload,
+            width: 224,
+            height: 224,
+            colorDark: '#0a0b0e',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        } catch (err) {
+          qrContainer.innerHTML = '<div class="p-4 text-xs text-slate-900 font-mono-tabular">QR Matrix Overflow</div>';
+        }
+      }
+
+      // Render Manifest Data onto the Left Verification Card
+      function renderCard(manifest) {
+        document.getElementById('card-title').textContent =
+          manifest.title || 'CROWN SOVEREIGN MATRIX CODEFICATIS';
+        document.getElementById('card-structure').textContent =
+          manifest.structure || 'SOVERAIN-STRUCTURA : IMPERI-BERIT-SUITE-001';
+        document.getElementById('card-validity-badge').textContent =
+          manifest.validity || 'PERPETUAL';
+
+        const artifact = manifest.artifact || {};
+        const sha = artifact.checksum_sha256 || {};
+        document.getElementById('card-artifact-filename').textContent =
+          artifact.filename || 'UNBOUND_ARTIFACT.json';
+        document.getElementById('card-sha-part1').textContent =
+          sha.part_1 || '—';
+        document.getElementById('card-sha-part2').textContent =
+          sha.part_2 || '—';
+
+        const transport = manifest.transport_and_receipt || {};
+        const receiptText = [
+          transport.receipt_id || 'N/A',
+          `${transport.protocol || 'mTLS 1.3'} TCP:${transport.port ?? 9369}`
+        ].join(' // ');
+        document.getElementById('card-receipt-transport').textContent = receiptText;
+
+        const auth = manifest.authority_and_identifiers || {};
+        document.getElementById('card-authority').textContent =
+          auth.sovereign_authority || '—';
+        document.getElementById('card-gleif').textContent =
+          `GLEIF LEI: ${auth.gleif_lei || '—'}`;
+        document.getElementById('card-orcid').textContent =
+          `ORCID: ${auth.orcid || '—'}`;
+
+        // KERI DID with smart truncation & TRUNC badge
+        const rawKeri = auth.keri_did || auth.keri_did_prefix || '';
+        const keriFormatted = formatIdentifier(rawKeri, 44, !showFullIdentifiers);
+        document.getElementById('card-keri').textContent = keriFormatted.text || '—';
+        const keriBadge = document.getElementById('badge-keri-trunc');
+        if (keriFormatted.truncated) {
+          keriBadge.classList.remove('hidden');
+          keriBadge.textContent = 'TRUNC';
+        } else if (rawKeri.length > 47) {
+          keriBadge.classList.remove('hidden');
+          keriBadge.textContent = 'FULL';
+        } else {
+          keriBadge.classList.add('hidden');
+        }
+
+        const vault = manifest.vault_and_corridor || {};
+        document.getElementById('card-vault').textContent =
+          `${vault.anchor || 'HQ-BASE-01'} • ${vault.location || '—'}`;
+
+        const nodeFormatted = typeof vault.nodes === 'number'
+          ? vault.nodes.toLocaleString('en-US')
+          : (vault.nodes || '0');
+        document.getElementById('card-corridor').textContent =
+          `${nodeFormatted} NODES • ${vault.backing || '—'}`;
+
+        // Token & Contract with smart truncation & TRUNC badge
+        const tok = manifest.token_and_cryptography || {};
+        const rawContract = tok.contract_address || tok.contract_prefix || '';
+        const contractFormatted = formatIdentifier(rawContract, 26, !showFullIdentifiers);
+        document.getElementById('card-token').textContent =
+          `${tok.token || '$DVDC'} (${tok.supply_label || '777B'}) • ${contractFormatted.text}`;
+
+        const contractBadge = document.getElementById('badge-contract-trunc');
+        if (contractFormatted.truncated) {
+          contractBadge.classList.remove('hidden');
+          contractBadge.textContent = 'TRUNC';
+        } else if (rawContract.length > 29) {
+          contractBadge.classList.remove('hidden');
+          contractBadge.textContent = 'FULL';
+        } else {
+          contractBadge.classList.add('hidden');
+        }
+
+        const suiteArr = Array.isArray(tok.cryptographic_suite)
+          ? tok.cryptographic_suite
+          : [];
+        document.getElementById('card-crypto').textContent =
+          suiteArr.length > 0 ? suiteArr.join(' // ') : '—';
+
+        const ledger = manifest.ledger_status || {};
+        document.getElementById('card-seal').textContent =
+          ledger.seal || '[ ROOT AUTHENTICATED // ED25519 STASIS ] // SOVEREIGN SEAL 2026';
+        document.getElementById('card-worm').textContent =
+          ledger.worm_ledger || 'VERIFIED WORM LEDGER • INTEGRITY PERFECT • SYSTEM LOCKED';
+
+        renderQRCode(manifest);
+      }
+
+      // Comprehensive Schema & Cryptographic Format Validator
+      function validateManifest(data) {
+        const hex32Regex = /^[0-9a-fA-F]{32}$/;
+        const hex64Regex = /^[0-9a-fA-F]{64}$/;
+        const leiRegex = /^[0-9A-Z]{18}[0-9]{2}$/;
+        const orcidRegex = /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/;
+        const ethAddressRegex = /^0x[0-9a-fA-F]{40}$/;
+
+        const shaObj = data?.artifact?.checksum_sha256 || {};
+        const p1 = (shaObj.part_1 || '').trim();
+        const p2 = (shaObj.part_2 || '').trim();
+        const combined = (shaObj.combined_hex || '').trim();
+
+        const part1Valid = hex32Regex.test(p1);
+        const part2Valid = hex32Regex.test(p2);
+        const combinedValid = hex64Regex.test(combined);
+        const splitMatchesCombined =
+          part1Valid &&
+          part2Valid &&
+          combinedValid &&
+          (p1 + p2).toLowerCase() === combined.toLowerCase();
+
+        const keriVal = data?.authority_and_identifiers?.keri_did || '';
+        const contractVal = data?.token_and_cryptography?.contract_address || '';
+        const suite = data?.token_and_cryptography?.cryptographic_suite;
+
+        const checks = [
+          {
+            label: 'Title & Structure',
+            pass: Boolean(data?.title && data?.structure),
+            detail: data?.structure ? 'Header & suite present' : 'Missing title/structure'
+          },
+          {
+            label: 'Validity Mode',
+            pass: data?.validity === 'PERPETUAL',
+            detail: `validity = "${data?.validity || 'missing'}"`
+          },
+          {
+            label: 'Bound Artifact Name',
+            pass: typeof data?.artifact?.filename === 'string' && data.artifact.filename.endsWith('.json'),
+            detail: data?.artifact?.filename || 'Expected .json artifact'
+          },
+          {
+            label: 'SHA-256 Part 1 (128-bit)',
+            pass: part1Valid,
+            detail: part1Valid ? '32 hex chars valid' : 'Must be 32 hex chars'
+          },
+          {
+            label: 'SHA-256 Part 2 (128-bit)',
+            pass: part2Valid,
+            detail: part2Valid ? '32 hex chars valid' : 'Must be 32 hex chars'
+          },
+          {
+            label: 'SHA-256 Full Concatenation',
+            pass: splitMatchesCombined,
+            detail: splitMatchesCombined ? 'Part 1 + Part 2 == combined_hex' : 'Split parts do not match 64-char hash'
+          },
+          {
+            label: 'mTLS Receipt & Port',
+            pass: Boolean(data?.transport_and_receipt?.receipt_id) && Number.isInteger(data?.transport_and_receipt?.port),
+            detail: `TCP:${data?.transport_and_receipt?.port ?? 'invalid'}`
+          },
+          {
+            label: 'GLEIF LEI (ISO 17442)',
+            pass: leiRegex.test(data?.authority_and_identifiers?.gleif_lei || ''),
+            detail: data?.authority_and_identifiers?.gleif_lei || 'Invalid 20-char LEI'
+          },
+          {
+            label: 'ORCID Researcher ID',
+            pass: orcidRegex.test(data?.authority_and_identifiers?.orcid || ''),
+            detail: data?.authority_and_identifiers?.orcid || 'Expected 0000-0000-0000-0000'
+          },
+          {
+            label: 'KERI Decentralized ID',
+            pass: typeof keriVal === 'string' && keriVal.startsWith('id:keri:') && keriVal.length >= 24,
+            detail: keriVal.startsWith('id:keri:') ? 'Valid id:keri: prefix' : 'Must start with id:keri:'
+          },
+          {
+            label: 'EVM Token Contract',
+            pass: ethAddressRegex.test(contractVal),
+            detail: ethAddressRegex.test(contractVal) ? 'Valid 42-char 0x address' : 'Requires 0x + 40 hex chars'
+          },
+          {
+            label: 'PQC Cryptographic Suite',
+            pass: Array.isArray(suite) && suite.length >= 1,
+            detail: Array.isArray(suite) ? `${suite.length} algorithms registered` : 'Expected array of algorithms'
+          }
+        ];
+
+        const passedCount = checks.filter(c => c.pass).length;
+
+        // Render Checklist UI
+        checklistEl.innerHTML = checks.map(item => `
+          <div class="flex items-start justify-between gap-2 p-2.5 rounded-lg border ${
+            item.pass
+              ? 'bg-emerald-950/20 border-emerald-500/25 text-slate-200'
+              : 'bg-rose-950/25 border-rose-500/40 text-rose-200'
+          }">
+            <div class="min-w-0">
+              <div class="font-semibold text-[11px] flex items-center gap-1.5">
+                <span class="${item.pass ? 'text-emerald-400' : 'text-rose-400'}">${item.pass ? '✓' : '✕'}</span>
+                <span class="truncate">${item.label}</span>
+              </div>
+              <div class="text-[10px] text-slate-400 truncate mt-0.5">${item.detail}</div>
+            </div>
+          </div>
+        `).join('');
+
+        // Update Top Pill
+        if (passedCount === checks.length) {
+          overallStatusPill.className =
+            'px-3 py-1 rounded-full text-xs font-mono-tabular font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40';
+          overallStatusPill.textContent = `✓ ${passedCount} / ${checks.length} CHECKS PASSED`;
+        } else {
+          overallStatusPill.className =
+            'px-3 py-1 rounded-full text-xs font-mono-tabular font-bold bg-amber-500/15 text-amber-300 border border-amber-500/40';
+          overallStatusPill.textContent = `⚠ ${passedCount} / ${checks.length} CHECKS PASSED`;
+        }
+
+        // Re-check file hash comparison if user dropped a file earlier
+        if (lastComputedFileHash) {
+          compareComputedHashToManifest(lastComputedFileHash, lastComputedFileName);
+        }
+
+        return passedCount === checks.length;
+      }
+
+      // Parse Editor Text and Update Live State
+      function handleEditorInput(notifyOnSuccess = false) {
+        const raw = jsonInput.value;
+        try {
+          const parsed = JSON.parse(raw);
+          currentManifest = parsed;
+          syntaxBanner.className = 'mt-2.5 text-xs font-mono-tabular text-emerald-400 flex items-center gap-2';
+          syntaxBanner.innerHTML = '<span>●</span><span>JSON Syntax Valid — Live Card Binding Active</span>';
+          validateManifest(parsed);
+          renderCard(parsed);
+          if (notifyOnSuccess) {
+            showToast('Manifest synced to Sovereign Verification Card.');
+          }
+        } catch (err) {
+          syntaxBanner.className = 'mt-2.5 text-xs font-mono-tabular text-rose-400 flex items-center gap-2';
+          syntaxBanner.innerHTML = `<span>▲</span><span>JSON Syntax Error: ${err.message}</span>`;
+        }
+      }
+
+      // Compute Real SHA-256 Digest of Dropped/Selected File via Web Crypto API
+      async function computeFileSHA256(file) {
+        if (!file) return;
+        try {
+          const buffer = await file.arrayBuffer();
+          const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
+          const hashArray = Array.from(new Uint8Array(hashBuffer));
+          const hexFull = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+
+          lastComputedFileHash = hexFull;
+          lastComputedFileName = file.name;
+
+          const part1 = hexFull.slice(0, 32);
+          const part2 = hexFull.slice(32, 64);
+
+          document.getElementById('file-hash-result').classList.remove('hidden');
+          document.getElementById('hashed-file-name').textContent = file.name;
+          document.getElementById('computed-sha-full').textContent = hexFull;
+          document.getElementById('computed-sha-p1').textContent = part1;
+          document.getElementById('computed-sha-p2').textContent = part2;
+
+          compareComputedHashToManifest(hexFull, file.name);
+        } catch (err) {
+          showToast('Unable to hash file: ' + err.message, true);
+        }
+      }
+
+      function compareComputedHashToManifest(hexFull, fileName) {
+        const expected = (currentManifest?.artifact?.checksum_sha256?.combined_hex || '').toLowerCase();
+        const badge = document.getElementById('hashed-file-badge');
+        if (expected && hexFull.toLowerCase() === expected) {
+          badge.className = 'px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+          badge.textContent = '✓ EXACT SHA-256 MATCH';
+        } else {
+          badge.className = 'px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40';
+          badge.textContent = '≠ DIFFERS FROM CARD DIGEST';
+        }
+      }
+
+      // Build Standalone Exportable HTML String of Just the Rendered Card
+      function generateStandaloneCardHTML() {
+        const cardMarkup = document.getElementById('sovereign-card-export-root').outerHTML;
+        return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${currentManifest.title || 'CROWN SOVEREIGN MATRIX CODEFICATIS'}</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background-color: #060709;
+      color: #f1f5f9;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .sovereign-card-outer {
+      width: 100%;
+      max-width: 680px;
+      background-color: #0a0b0e;
+      border: 1px solid rgba(243, 207, 107, 0.55);
+      border-radius: 18px;
+      padding: 7px;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85);
+    }
+    .sovereign-card-inner {
+      border: 1px solid rgba(243, 207, 107, 0.42);
+      border-radius: 13px;
+      padding: 24px 22px 20px 22px;
+      background: linear-gradient(180deg, #0b0c10 0%, #090a0d 100%);
+    }
+    h2 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 0.07em;
+      color: #f3cf6b;
+      text-transform: uppercase;
+    }
+    p { margin: 6px 0; }
+    .gold-divider {
+      height: 1px;
+      border: none;
+      background: linear-gradient(90deg, rgba(243, 207, 107, 0.15) 0%, rgba(243, 207, 107, 0.85) 50%, rgba(243, 207, 107, 0.15) 100%);
+      margin: 14px 0;
+    }
+    .qr-wrapper {
+      background: #ffffff;
+      border: 2px solid #f3cf6b;
+      border-radius: 16px;
+      padding: 14px;
+      display: inline-flex;
+      margin: 10px auto;
+    }
+    .metadata-box {
+      background-color: #12151c;
+      border: 1px solid rgba(243, 207, 107, 0.52);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .meta-row {
+      display: grid;
+      grid-template-columns: 195px 14px 1fr;
+      align-items: baseline;
+      padding: 4.5px 0;
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+    .meta-label { color: #cbd5e1; font-weight: 500; }
+    .meta-label-gold { color: #f3cf6b; font-weight: 600; }
+    .meta-colon { color: #64748b; text-align: center; }
+    .meta-value { color: #f8fafc; word-break: break-all; }
+    .meta-value-gold { color: #f3cf6b; word-break: break-all; }
+    .meta-value-keri { color: #cbd5e1; word-break: break-all; }
+    .trunc-badge { display: none; }
+    .hidden { display: none; }
+    #card-validity-badge {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(243, 207, 107, 0.4);
+      color: #f3cf6b;
+      float: right;
+    }
+    #card-artifact-filename, #card-seal { color: #f3cf6b; font-weight: 600; }
+    #card-worm { color: #cbd5e1; font-size: 11px; }
+  </style>
+</head>
+<body>
+  ${cardMarkup}
+</body>
+</html>`;
+      }
+
+      // Event Listeners
+      jsonInput.addEventListener('input', () => handleEditorInput(false));
+
+      document.getElementById('btn-sync-card').addEventListener('click', () => {
+        handleEditorInput(true);
+      });
+
+      document.getElementById('btn-format-json').addEventListener('click', () => {
+        try {
+          const parsed = JSON.parse(jsonInput.value);
+          jsonInput.value = JSON.stringify(parsed, null, 2);
+          handleEditorInput(false);
+          showToast('JSON formatted cleanly.');
+        } catch (err) {
+          showToast('Cannot format invalid JSON: ' + err.message, true);
+        }
+      });
+
+      document.getElementById('btn-reset-default').addEventListener('click', () => {
+        jsonInput.value = JSON.stringify(CANONICAL_MANIFEST, null, 2);
+        handleEditorInput(false);
+        showToast('Restored canonical manifest.');
+      });
+
+      // Toggle Truncated vs Full Identifier Display
+      function toggleIdentifierMode() {
+        showFullIdentifiers = !showFullIdentifiers;
+        document.getElementById('btn-toggle-trunc').textContent =
+          showFullIdentifiers ? 'View: Full Un-truncated' : 'View: Compact Ellipsis';
+        renderCard(currentManifest);
+      }
+
+      document.getElementById('btn-toggle-trunc').addEventListener('click', toggleIdentifierMode);
+      document.getElementById('badge-keri-trunc').addEventListener('click', toggleIdentifierMode);
+      document.getElementById('badge-contract-trunc').addEventListener('click', toggleIdentifierMode);
+
+      // Copy Standalone HTML to Clipboard using execCommand fallback
+      document.getElementById('btn-copy-html').addEventListener('click', () => {
+        const standaloneHtml = generateStandaloneCardHTML();
+        const tempArea = document.createElement('textarea');
+        tempArea.value = standaloneHtml;
+        tempArea.style.position = 'fixed';
+        tempArea.style.opacity = '0';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        try {
+          document.execCommand('copy');
+          showToast('Standalone card HTML copied to clipboard.');
+        } catch (err) {
+          showToast('Copy failed — use Export Card .HTML instead.', true);
+        }
+        document.body.removeChild(tempArea);
+      });
+
+      // Download Standalone HTML File
+      document.getElementById('btn-download-html').addEventListener('click', () => {
+        const standaloneHtml = generateStandaloneCardHTML();
+        const blob = new Blob([standaloneHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'crown-sovereign-matrix-card.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Exported crown-sovereign-matrix-card.html');
+      });
+
+      // File Input & Drag-and-Drop Checksum Verification
+      const fileInput = document.getElementById('artifact-file-input');
+      const dropzone = document.getElementById('file-dropzone');
+
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          computeFileSHA256(e.target.files[0]);
+        }
+      });
+
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('dropzone-active');
+      });
+
+      dropzone.addEventListener('dragleave', () => {
+        dropzone.classList.remove('dropzone-active');
+      });
+
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dropzone-active');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          computeFileSHA256(e.dataTransfer.files[0]);
+        }
+      });
+
+      // Bind Computed File SHA-256 directly into Manifest Editor
+      document.getElementById('btn-apply-computed-hash').addEventListener('click', () => {
+        if (!lastComputedFileHash) return;
+        currentManifest.artifact = currentManifest.artifact || {};
+        currentManifest.artifact.filename = lastComputedFileName || currentManifest.artifact.filename;
+        currentManifest.artifact.checksum_sha256 = {
+          part_1: lastComputedFileHash.slice(0, 32),
+          part_2: lastComputedFileHash.slice(32, 64),
+          combined_hex: lastComputedFileHash
+        };
+        jsonInput.value = JSON.stringify(currentManifest, null, 2);
+        handleEditorInput(false);
+        showToast(`Bound ${lastComputedFileName} & SHA-256 to card.`);
+      });
+
+      // Initialize on Load
+      window.addEventListener('DOMContentLoaded', () => {
+        jsonInput.value = JSON.stringify(CANONICAL_MANIFEST, null, 2);
+        validateManifest(CANONICAL_MANIFEST);
+        renderCard(CANONICAL_MANIFEST);
+      });
+    })();
+  </script>
+</body>
+</html>

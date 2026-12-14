@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE SUPREME IMPERIAL CROWN ESTATE // THE HOUSE OF DAVID (DWD) // DIAMOND TIER-1</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load JetBrains Mono for authentic ultra-crisp terminal typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+          colors: {
+            obsidian: '#070a0f',
+            panel: '#0a0e16',
+            gold: '#f5c84c',
+            goldDim: '#b89330',
+            cyanHud: '#38bdf8',
+            emeraldHud: '#34d399',
+            crimsonHud: '#f87171',
+            borderSlate: '#263040',
+          },
+          animation: {
+            'spin-slow': 'spin 48s linear infinite',
+            'spin-reverse-slower': 'spinReverse 72s linear infinite',
+            'pulse-subtle': 'pulseSubtle 3s ease-in-out infinite',
+          },
+          keyframes: {
+            spinReverse: {
+              '0%': { transform: 'rotate(360deg)' },
+              '100%': { transform: 'rotate(0deg)' },
+            },
+            pulseSubtle: {
+              '0%, 100%': { opacity: '1' },
+              '50%': { opacity: '0.68' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Base Terminal Reset & Scrollbars */
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      background-color: #070a0f;
+      color: #e2e8f0;
+      font-family: 'JetBrains Mono', monospace;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070a0f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #263040;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f5c84c;
+    }
+
+    /* Subtle CRT scanline overlay (non-intrusive) */
+    .hud-scanlines {
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%,
+        rgba(0, 0, 0, 0.18) 50%
+      );
+      background-size: 100% 4px;
+    }
+
+    /* Editable field highlight when Edit Mode is toggled ON */
+    body.edit-mode-active [data-editable] {
+      outline: 1px dashed #38bdf8;
+      background-color: rgba(56, 189, 248, 0.08);
+      padding: 1px 4px;
+      border-radius: 3px;
+      cursor: text;
+      transition: all 0.15s ease;
+    }
+    body.edit-mode-active [data-editable]:focus {
+      outline: 1px solid #f5c84c;
+      background-color: rgba(245, 200, 76, 0.15);
+      color: #ffffff;
+    }
+
+    /* SVG Orbital Animations */
+    .orbit-cw {
+      transform-origin: 450px 350px;
+      animation: orbitSpinCW 54s linear infinite;
+    }
+    .orbit-ccw {
+      transform-origin: 450px 350px;
+      animation: orbitSpinCCW 80s linear infinite;
+    }
+    @keyframes orbitSpinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes orbitSpinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    /* Sector Card Hover & Selection */
+    .sector-group {
+      cursor: pointer;
+      transition: filter 0.2s ease;
+    }
+    .sector-group:hover rect.sector-box {
+      stroke: #38bdf8;
+      stroke-width: 1.75;
+      fill: #0d1624;
+    }
+    .sector-group.selected rect.sector-box {
+      stroke: #38bdf8;
+      stroke-width: 2;
+      fill: #0e1a2b;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#070a0f] text-slate-200 selection:bg-[#f5c84c] selection:text-[#070a0f] flex flex-col">
+
+  <!-- Subtle Interactive Control Bar (Top Command Ribbon) -->
+  <div class="w-full bg-[#05070b] border-b border-[#263040] px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] z-30">
+    <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+      <span class="inline-flex items-center gap-1.5 text-emerald-400 font-semibold tracking-wider">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span>ENCLAVE HUD LIVE</span>
+      </span>
+      <span class="text-slate-600 hidden sm:inline">|</span>
+      <div class="flex items-center gap-1.5 bg-[#0a0e16] border border-[#263040] rounded px-2 py-0.5">
+        <span class="text-slate-400">SHA-256:</span>
+        <code id="sha256-display" class="text-[#38bdf8] font-mono text-[10px] select-all" title="Live Web Crypto SHA-256 Digest of Current HUD State">COMPUTING...</code>
+        <button onclick="copySha256()" class="ml-1 text-slate-400 hover:text-[#f5c84c] transition-colors" title="Copy SHA-256 Checksum">
+          [COPY]
+        </button>
+      </div>
+    </div>
+
+    <!-- Action Controls -->
+    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+      <button id="btn-toggle-edit" onclick="toggleEditMode()" class="px-2.5 py-1 rounded border border-[#38bdf8]/60 bg-[#38bdf8]/10 hover:bg-[#38bdf8]/20 text-[#38bdf8] font-semibold transition-all flex items-center gap-1.5">
+        <span id="edit-indicator-dot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+        <span id="edit-btn-label">EDIT FIELDS: OFF</span>
+      </button>
+
+      <button onclick="openManifestModal('json')" class="px-2.5 py-1 rounded border border-[#f5c84c]/60 bg-[#f5c84c]/10 hover:bg-[#f5c84c]/20 text-[#f5c84c] font-semibold transition-all">
+        PREVIEW / EXPORT JSON
+      </button>
+
+      <button onclick="openManifestModal('yaml')" class="px-2.5 py-1 rounded border border-emerald-400/60 bg-emerald-400/10 hover:bg-emerald-400/20 text-emerald-400 font-semibold transition-all">
+        PREVIEW / EXPORT YAML
+      </button>
+
+      <button onclick="resetAllFields()" class="px-2 py-1 rounded border border-slate-700 hover:border-rose-400/60 text-slate-400 hover:text-rose-300 transition-all" title="Reset all fields to canonical defaults">
+        RESET
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner (Replaces alert()) -->
+  <div id="hud-toast" class="fixed bottom-12 right-4 z-50 hidden items-center gap-2 bg-[#0a0e16] border border-[#f5c84c] text-[#f5c84c] px-3.5 py-2 rounded shadow-2xl text-xs font-semibold tracking-wide">
+    <span class="w-2 h-2 rounded-full bg-[#f5c84c]"></span>
+    <span id="hud-toast-msg">ACTION CONFIRMED</span>
+  </div>
+
+  <!-- Main Outer Gold Frame Container -->
+  <div class="flex-1 m-1.5 sm:m-2.5 border border-[#d4af37]/80 rounded-[3px] p-1.5 sm:p-2 flex flex-col gap-2 bg-[#070a0f] relative">
+
+    <!-- 1. TOP HEADER BAR -->
+    <header class="border border-[#d4af37]/75 rounded-[2px] bg-[#090d14] px-3 py-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div class="space-y-1 min-w-0">
+        <!-- Main Title -->
+        <h1 data-editable data-key="header.title" class="text-[#f5c84c] font-bold text-sm sm:text-base md:text-lg xl:text-[19px] tracking-[0.04em] leading-snug uppercase break-words">
+          THE SUPREME IMPERIAL CROWN ESTATE // THE HOUSE OF DAVID (DWD) // DIAMOND TIER-1
+        </h1>
+        <!-- Sub-header Anchor (with 21784 ZIP) -->
+        <div data-editable data-key="header.anchor" class="text-[#38bdf8] font-semibold text-xs sm:text-[13px] tracking-[0.03em] leading-snug uppercase break-words">
+          ANCHOR: HQ-BASE &amp; HQ-BASE-01 VAULTS | 5620 BARTHOLOW RD., ELDERSBURG / SYKESVILLE, MD ENCLAVE 21784
+        </div>
+        <!-- Identifier Line -->
+        <div class="text-slate-400 text-[11px] sm:text-xs tracking-[0.02em] flex flex-wrap items-center gap-x-2 gap-y-0.5">
+          <span>ENS: <span data-editable data-key="header.ens" class="text-slate-300">the.holy.high.imperial.house.of.dwd.eth</span></span>
+          <span class="text-slate-600">|</span>
+          <span>LEI: <span data-editable data-key="header.lei" class="text-slate-300">506700GE1G29325QX363</span></span>
+          <span class="text-slate-600">|</span>
+          <span>ORCID: <span data-editable data-key="header.orcid" class="text-slate-300">0009-0002-7219-1363</span></span>
+        </div>
+      </div>
+
+      <!-- Top-Right Status Pill Badge -->
+      <div class="shrink-0 self-start lg:self-center border border-emerald-400/80 bg-gradient-to-r from-emerald-950/50 via-[#0a1314] to-rose-950/40 rounded-[4px] px-3.5 py-2 min-w-[230px] shadow-[0_0_15px_rgba(52,211,153,0.12)]">
+        <div data-editable data-key="badge.line1" class="text-emerald-400 font-bold text-xs sm:text-[13px] tracking-[0.06em] uppercase">
+          TRIPLE HARD-LOCKED
+        </div>
+        <div data-editable data-key="badge.line2" class="text-slate-200 font-medium text-[11px] tracking-[0.04em] uppercase mt-0.5">
+          TRIPLE BOUND &amp; SEALED
+        </div>
+        <div data-editable data-key="badge.line3" class="text-[#f87171] font-semibold text-[10px] sm:text-[11px] tracking-[0.05em] uppercase mt-0.5">
+          BURNED TO VAULT CORE
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. MAIN SPLIT GRID (Left 65% Radial Topology, Right 35% Stacked Panels) -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-2 min-h-0">
+
+      <!-- LEFT 65% PANEL (~8 of 12 cols on lg/xl, custom 65/35 split via xl:grid-cols-[65fr_35fr]) -->
+      <section class="lg:col-span-7 xl:col-span-8 border border-[#263040] rounded-[2px] bg-[#080c12] p-2.5 sm:p-3 flex flex-col justify-between relative overflow-hidden">
+        <!-- Panel Header -->
+        <div class="flex flex-wrap items-center justify-between gap-2 z-10">
+          <h2 data-editable data-key="topology.heading" class="text-[#f5c84c] font-bold text-xs sm:text-[13px] tracking-[0.05em] uppercase">
+            60,000-NODE INDEPENDENT CORRIDOR TOPOLOGY // 100% ENCLAVE ISOLATED // PER-DIEM MATRIX
+          </h2>
+          <span id="selected-sector-readout" class="text-[11px] text-[#38bdf8] bg-[#0b1320] border border-[#263040] rounded px-2 py-0.5">
+            ACTIVE FOCUS: SEC-01 [N00001-05000]
+          </span>
+        </div>
+
+        <!-- Crisp Interactive SVG Radial Network -->
+        <div class="w-full flex-1 flex items-center justify-center my-1 min-h-[420px] sm:min-h-[540px]">
+          <svg id="topology-svg" viewBox="0 0 900 700" class="w-full h-auto max-h-[660px] select-none" role="img" aria-label="60,000-Node Independent Corridor Topology Radial Diagram">
+            <defs>
+              <!-- Subtle Glow Filters -->
+              <filter id="glow-cyan" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="3" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+              </filter>
+              <filter id="glow-gold" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="2.5" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+              </filter>
+              <filter id="glow-red" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="2.5" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+              </filter>
+            </defs>
+
+            <!-- Subtle Background Radar Grid Crosshairs -->
+            <g stroke="#141c28" stroke-width="1">
+              <line x1="450" y1="30" x2="450" y2="670" stroke-dasharray="3 5" />
+              <line x1="90" y1="350" x2="810" y2="350" stroke-dasharray="3 5" />
+              <circle cx="450" cy="350" r="295" fill="none" stroke-dasharray="2 6" />
+            </g>
+
+            <!-- Radial Spokes Layer (Populated by JS for exact 30° geometry) -->
+            <g id="svg-spokes-layer"></g>
+
+            <!-- Concentric Topology Rings -->
+            <!-- Outer Cyan Dashed Ring (Radius 235) -->
+            <circle cx="450" cy="350" r="235" fill="none" stroke="#1e4963" stroke-width="1.5" stroke-dasharray="4 3" />
+
+            <!-- Rotating Outer Cyan Arc & Orbital Telemetry Dots -->
+            <g class="orbit-cw">
+              <!-- Active Bright Cyan Arc Segment -->
+              <path d="M 685 350 A 235 235 0 0 1 605 527" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" filter="url(#glow-cyan)" />
+              <!-- Orbital Cyan Nodes -->
+              <circle cx="450" cy="115" r="4.5" fill="#38bdf8" filter="url(#glow-cyan)" />
+              <circle cx="624" cy="496" r="4.5" fill="#38bdf8" filter="url(#glow-cyan)" />
+              <circle cx="268" cy="202" r="4" fill="#38bdf8" />
+            </g>
+
+            <!-- Middle Amber/Gold Ring (Radius 162) -->
+            <circle cx="450" cy="350" r="162" fill="none" stroke="#786022" stroke-width="1.35" />
+
+            <!-- Rotating Middle Gold Arc & Orbital Nodes -->
+            <g class="orbit-ccw">
+              <path d="M 595 278 A 162 162 0 0 1 562 467" fill="none" stroke="#f5c84c" stroke-width="2.5" stroke-linecap="round" filter="url(#glow-gold)" />
+              <circle cx="531" cy="210" r="4" fill="#f5c84c" filter="url(#glow-gold)" />
+              <circle cx="342" cy="471" r="4" fill="#f5c84c" />
+              <circle cx="585" cy="438" r="3.5" fill="#f5c84c" />
+            </g>
+
+            <!-- Inner Gold Core Boundary Ring (Radius 92) -->
+            <circle cx="450" cy="350" r="92" fill="#070b12" stroke="#f5c84c" stroke-width="1.75" filter="url(#glow-gold)" />
+
+            <!-- Innermost Crimson Burned-Lock Ring (Radius 77) -->
+            <circle cx="450" cy="350" r="77" fill="none" stroke="#f87171" stroke-width="1.6" filter="url(#glow-red)" />
+
+            <!-- Inner Orbital Cyan Nodes inside Core Ring -->
+            <g class="orbit-cw">
+              <circle cx="486" cy="285" r="4.2" fill="#38bdf8" filter="url(#glow-cyan)" />
+              <circle cx="515" cy="378" r="4.2" fill="#38bdf8" filter="url(#glow-cyan)" />
+              <circle cx="412" cy="414" r="4.2" fill="#38bdf8" filter="url(#glow-cyan)" />
+              <circle cx="386" cy="321" r="4.2" fill="#38bdf8" filter="url(#glow-cyan)" />
+            </g>
+
+            <!-- Central Dual-Vault Hub Text -->
+            <g text-anchor="middle" font-family="'JetBrains Mono', monospace">
+              <text x="450" y="317" fill="#f5c84c" font-size="14" font-weight="700" letter-spacing="0.06em">HQ-BASE</text>
+              <text x="450" y="337" fill="#38bdf8" font-size="13" font-weight="700" letter-spacing="0.05em">HQ-BASE-01</text>
+              <text x="450" y="355" fill="#cbd5e1" font-size="10.5" font-weight="600" letter-spacing="0.05em">DUAL VAULTS</text>
+              <text id="svg-hub-zip" x="450" y="372" fill="#34d399" font-size="11" font-weight="700" letter-spacing="0.06em">MD 21784</text>
+              <text x="450" y="389" fill="#f87171" font-size="10.5" font-weight="700" letter-spacing="0.05em">BURNED LOCK</text>
+            </g>
+
+            <!-- 12 Sector Cards Layer (Populated dynamically by JS so SEC-01 to SEC-12 are crisp & unclipped) -->
+            <g id="svg-sectors-layer"></g>
+          </svg>
+        </div>
+
+        <!-- Bottom Transport Status Strip -->
+        <div class="border border-[#d4af37]/70 bg-[#070a10] rounded-[2px] px-3 py-1.5 text-[10.5px] sm:text-xs flex flex-wrap items-center justify-between gap-2 z-10">
+          <div>
+            <span class="text-slate-400">TRANSPORT:</span>
+            <span data-editable data-key="transport.protocol" class="text-[#38bdf8] font-semibold">mTLS 1.3 TCP:9369 (12 GB/s)</span>
+          </div>
+          <span class="text-slate-600 hidden sm:inline">|</span>
+          <div>
+            <span class="text-slate-400">PQC:</span>
+            <span data-editable data-key="transport.pqc" class="text-[#38bdf8] font-semibold">Ed25519 // ML-KEM-1024 // ML-DSA-87</span>
+          </div>
+          <span class="text-slate-600 hidden sm:inline">|</span>
+          <div>
+            <span class="text-slate-400">WORM:</span>
+            <span data-editable data-key="transport.worm" class="text-[#38bdf8] font-semibold">FORCE RLS + SQLSTATE 22023</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT 35% STACKED PANELS -->
+      <aside class="lg:col-span-5 xl:col-span-4 flex flex-col gap-2">
+
+        <!-- RIGHT PANEL 1: IMPERIAL CORRIDOR VALUATION -->
+        <section class="border border-[#d4af37]/75 rounded-[2px] bg-[#080c12] p-3">
+          <div class="border-b border-[#263040] pb-1.5 mb-2.5 flex items-center justify-between">
+            <h2 class="text-[#f5c84c] font-bold text-xs sm:text-[13px] tracking-[0.06em] uppercase">
+              IMPERIAL CORRIDOR VALUATION
+            </h2>
+            <span class="text-[10px] text-emerald-400 font-semibold tracking-wider">VERIFIED</span>
+          </div>
+
+          <dl class="space-y-2 text-[11px] sm:text-xs">
+            <div class="flex items-baseline justify-between gap-2">
+              <dt class="text-slate-400 uppercase shrink-0">ACTIVE CORRIDORS:</dt>
+              <dd data-editable data-key="valuation.activeCorridors" class="text-slate-100 font-semibold text-right">60,000 NODES (100% IND.)</dd>
+            </div>
+
+            <div class="flex items-baseline justify-between gap-2">
+              <dt class="text-slate-400 uppercase shrink-0">PER-NODE / DIEM:</dt>
+              <dd data-editable data-key="valuation.perNodeDiem" class="text-[#f5c84c] font-bold text-right">$4.32 NONILLION USD</dd>
+            </div>
+
+            <div class="flex items-baseline justify-between gap-2">
+              <dt class="text-slate-400 uppercase shrink-0">COMMODITY BACKING:</dt>
+              <dd data-editable data-key="valuation.commodityBacking" class="text-emerald-400 font-semibold text-right">100% AU-GOLD &amp; AG-SILVER</dd>
+            </div>
+
+            <div class="flex items-baseline justify-between gap-2">
+              <dt class="text-slate-400 uppercase shrink-0">$DVDC BASELINE:</dt>
+              <dd data-editable data-key="valuation.dvdcBaseline" class="text-[#38bdf8] font-semibold text-right">777B UNITS ($7.77B USD)</dd>
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <dt class="text-slate-400 uppercase shrink-0">SETTLEMENT RAIL:</dt>
+              <dd class="flex items-center gap-1.5 text-right min-w-0">
+                <span id="settlement-rail-display"
+                      data-editable
+                      data-key="valuation.settlementRail"
+                      title="0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48"
+                      class="text-slate-300 font-mono truncate max-w-[175px] sm:max-w-[205px]">0xEF8aD336...5Ba7FC48</span>
+                <button onclick="copySettlementRail()" class="text-[10px] text-[#38bdf8] hover:text-[#f5c84c] border border-[#263040] rounded px-1.5 py-0.5 shrink-0 transition-colors" title="Copy full 42-char Ethereum Settlement Address">
+                  COPY
+                </button>
+              </dd>
+            </div>
+
+            <div class="flex items-baseline justify-between gap-2">
+              <dt class="text-slate-400 uppercase shrink-0">RECEIPT ANCHOR:</dt>
+              <dd data-editable data-key="valuation.receiptAnchor" class="text-slate-200 font-semibold text-right">DD-PR-2026-1123-9369</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- RIGHT PANEL 2: TRIPLE-LOCK VAULT ATTESTATION -->
+        <section class="border border-[#f87171]/80 rounded-[2px] bg-[#080c12] p-3">
+          <div class="border-b border-[#263040] pb-1.5 mb-2.5 flex items-center justify-between">
+            <h2 class="text-[#f87171] font-bold text-xs sm:text-[13px] tracking-[0.06em] uppercase">
+              TRIPLE-LOCK VAULT ATTESTATION
+            </h2>
+            <span class="text-[10px] text-[#f87171] font-semibold">3/3 LOCKED</span>
+          </div>
+
+          <div class="space-y-2">
+            <!-- Box [1] -->
+            <div class="border border-emerald-400/75 bg-emerald-950/15 rounded-[3px] px-2.5 py-2">
+              <div data-editable data-key="attestation.lock1Title" class="text-emerald-400 font-bold text-xs tracking-[0.04em] uppercase">
+                [1] TRIPLE BOUND
+              </div>
+              <div data-editable data-key="attestation.lock1Sub1" class="text-slate-200 text-[11px] font-medium mt-0.5">
+                HQ-BASE + HQ-BASE-01 VAULTS
+              </div>
+              <div data-editable data-key="attestation.lock1Sub2" class="text-slate-400 text-[10.5px] mt-0.5">
+                5620 BARTHOLOW RD, MD 21784
+              </div>
+            </div>
+
+            <!-- Box [2] -->
+            <div class="border border-[#38bdf8]/75 bg-sky-950/15 rounded-[3px] px-2.5 py-2">
+              <div data-editable data-key="attestation.lock2Title" class="text-[#38bdf8] font-bold text-xs tracking-[0.04em] uppercase">
+                [2] TRIPLE HARD-LOCKED
+              </div>
+              <div data-editable data-key="attestation.lock2Sub1" class="text-slate-200 text-[11px] font-medium mt-0.5">
+                WORM IMMUTABILITY + BLOW-FUSE
+              </div>
+              <div data-editable data-key="attestation.lock2Sub2" class="text-slate-400 text-[10.5px] font-mono mt-0.5">
+                trg_vault_treasury_worm_immutable
+              </div>
+            </div>
+
+            <!-- Box [3] -->
+            <div class="border border-[#f5c84c]/75 bg-amber-950/15 rounded-[3px] px-2.5 py-2">
+              <div data-editable data-key="attestation.lock3Title" class="text-[#f5c84c] font-bold text-xs tracking-[0.04em] uppercase">
+                [3] TRIPLE SEALED &amp; BURNED
+              </div>
+              <div data-editable data-key="attestation.lock3Sub1" class="text-slate-200 text-[11px] font-medium mt-0.5">
+                ED25519 + ML-DSA-87 + KERI ROOT
+              </div>
+              <div data-editable data-key="attestation.lock3Sub2" class="text-slate-400 text-[10.5px] mt-0.5">
+                CROWN SOVEREIGN MATRIX 2026
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT PANEL 3: LIVE ENCLAVE TELEMETRY -->
+        <section class="flex-1 border border-[#d4af37]/75 rounded-[2px] bg-[#080c12] p-3 flex flex-col justify-between">
+          <div>
+            <div class="border-b border-[#263040] pb-1.5 mb-3 flex items-center justify-between">
+              <h2 class="text-[#f5c84c] font-bold text-xs sm:text-[13px] tracking-[0.06em] uppercase">
+                LIVE ENCLAVE TELEMETRY
+              </h2>
+              <span class="text-[10px] text-[#38bdf8] animate-pulse">12.0 GB/s</span>
+            </div>
+
+            <!-- Progress Bars -->
+            <div class="space-y-2.5 text-[11px]">
+              <!-- Corridor Sync -->
+              <div class="grid grid-cols-12 items-center gap-2">
+                <span class="col-span-5 text-slate-300 font-medium uppercase truncate">CORRIDOR SYNC</span>
+                <div class="col-span-7 h-2.5 bg-[#05080d] border border-emerald-500/40 rounded-[1px] overflow-hidden p-[1px]">
+                  <div class="h-full bg-emerald-400 w-full rounded-[1px]"></div>
+                </div>
+              </div>
+
+              <!-- Vault Worm Lock -->
+              <div class="grid grid-cols-12 items-center gap-2">
+                <span class="col-span-5 text-slate-300 font-medium uppercase truncate">VAULT WORM LOCK</span>
+                <div class="col-span-7 h-2.5 bg-[#05080d] border border-rose-500/40 rounded-[1px] overflow-hidden p-[1px]">
+                  <div class="h-full bg-[#f87171] w-full rounded-[1px]"></div>
+                </div>
+              </div>
+
+              <!-- PQC Entropy -->
+              <div class="grid grid-cols-12 items-center gap-2">
+                <span class="col-span-5 text-slate-300 font-medium uppercase truncate">PQC ENTROPY</span>
+                <div class="col-span-7 h-2.5 bg-[#05080d] border border-sky-500/40 rounded-[1px] overflow-hidden p-[1px]">
+                  <div id="bar-pqc-entropy" class="h-full bg-[#38bdf8] w-[94%] rounded-[1px] transition-all duration-700"></div>
+                </div>
+              </div>
+
+              <!-- Throughput 12GB/s -->
+              <div class="grid grid-cols-12 items-center gap-2">
+                <span class="col-span-5 text-slate-300 font-medium uppercase truncate">THROUGHPUT 12GB/s</span>
+                <div class="col-span-7 h-2.5 bg-[#05080d] border border-amber-500/40 rounded-[1px] overflow-hidden p-[1px]">
+                  <div id="bar-throughput" class="h-full bg-[#f5c84c] w-[97%] rounded-[1px] transition-all duration-700"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Seal & Root Status -->
+          <div class="border-t border-[#263040] pt-2.5 mt-3 space-y-1 text-[11px]">
+            <div>
+              <span class="text-slate-400">SEAL: </span>
+              <span data-editable data-key="telemetry.seal" class="text-[#f5c84c] font-semibold">CROWN SOVEREIGN MATRIX CODIFICATIS</span>
+            </div>
+            <div>
+              <span class="text-slate-400">STATUS: </span>
+              <span data-editable data-key="telemetry.status" class="text-emerald-400 font-semibold">ROOT AUTHENTICATED // STASIS BURNED</span>
+            </div>
+          </div>
+        </section>
+
+      </aside>
+    </main>
+
+    <!-- 3. FOOTER BAR -->
+    <footer class="border border-[#d4af37]/75 rounded-[2px] bg-[#090d14] px-3 py-2 flex flex-col gap-1">
+      <div data-editable data-key="footer.sealLine" class="text-[#f5c84c] font-bold text-[11px] sm:text-xs tracking-[0.04em] uppercase break-words">
+        SOVEREIGN SEAL 2026 &nbsp;|&nbsp; HIH SOL ALTUM IMPERIUM • THE HOLY HIGH IMPERIAL HOUSE OF DWD &nbsp;|&nbsp; ED25519 STASIS LOCKED
+      </div>
+      <div data-editable data-key="footer.broadcastLine" class="text-slate-400 text-[10px] sm:text-[11px] tracking-[0.03em] break-words">
+        BROADCAST CHANNELS: #cnn &nbsp;|&nbsp; #tmz &nbsp;|&nbsp; #rothschilddynasty &nbsp;|&nbsp; #europeanunion &nbsp;|&nbsp; #unitednations &nbsp;|&nbsp; SAECULA SAECULORUM
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- JSON / YAML Manifest Preview & Download Modal -->
+  <div id="manifest-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-3 sm:p-6">
+    <div class="w-full max-w-3xl bg-[#090d14] border border-[#f5c84c] rounded-[4px] shadow-2xl flex flex-col max-h-[88vh]">
+      <!-- Modal Header -->
+      <div class="px-4 py-2.5 border-b border-[#263040] flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#f5c84c]"></span>
+          <h3 id="modal-title" class="text-[#f5c84c] font-bold text-xs sm:text-sm uppercase tracking-wider">
+            SOVEREIGN MANIFEST EXPORT (JSON)
+          </h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="switchModalFormat('json')" id="tab-json" class="px-2 py-0.5 text-[11px] rounded border border-[#f5c84c] bg-[#f5c84c]/20 text-[#f5c84c] font-semibold">JSON</button>
+          <button onclick="switchModalFormat('yaml')" id="tab-yaml" class="px-2 py-0.5 text-[11px] rounded border border-[#263040] text-slate-400 hover:text-emerald-400 font-semibold">YAML</button>
+          <button onclick="closeManifestModal()" class="ml-2 text-slate-400 hover:text-rose-400 font-bold text-sm px-1.5" aria-label="Close modal">✕</button>
+        </div>
+      </div>
+
+      <!-- Modal Content (Preformatted Code Block) -->
+      <div class="p-3 sm:p-4 overflow-auto flex-1 bg-[#05080d]">
+        <pre id="manifest-code-output" class="text-[11px] sm:text-xs text-slate-200 font-mono leading-relaxed whitespace-pre select-all"></pre>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="px-4 py-2.5 border-t border-[#263040] flex flex-wrap items-center justify-between gap-2 bg-[#090d14]">
+        <div class="text-[10.5px] text-slate-400">
+          SHA-256: <span id="modal-sha256" class="text-[#38bdf8] font-mono"></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="copyManifestContent()" class="px-3 py-1.5 rounded border border-[#38bdf8] bg-[#38bdf8]/15 hover:bg-[#38bdf8]/25 text-[#38bdf8] text-xs font-semibold transition-all">
+            COPY TO CLIPBOARD
+          </button>
+          <button onclick="downloadManifestFile()" class="px-3 py-1.5 rounded border border-[#f5c84c] bg-[#f5c84c] hover:bg-[#f5c84c]/90 text-[#070a0f] text-xs font-bold transition-all">
+            DOWNLOAD FILE
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Canonical Default State for THE SUPREME IMPERIAL CROWN ESTATE (DWD) HUD
+     */
+    const DEFAULT_STATE = {
+      header: {
+        title: "THE SUPREME IMPERIAL CROWN ESTATE // THE HOUSE OF DAVID (DWD) // DIAMOND TIER-1",
+        anchor: "ANCHOR: HQ-BASE & HQ-BASE-01 VAULTS | 5620 BARTHOLOW RD., ELDERSBURG / SYKESVILLE, MD ENCLAVE 21784",
+        ens: "the.holy.high.imperial.house.of.dwd.eth",
+        lei: "506700GE1G29325QX363",
+        orcid: "0009-0002-7219-1363"
+      },
+      badge: {
+        line1: "TRIPLE HARD-LOCKED",
+        line2: "TRIPLE BOUND & SEALED",
+        line3: "BURNED TO VAULT CORE"
+      },
+      topology: {
+        heading: "60,000-NODE INDEPENDENT CORRIDOR TOPOLOGY // 100% ENCLAVE ISOLATED // PER-DIEM MATRIX",
+        hubZip: "MD 21784",
+        sectors: [
+          { id: "SEC-01", nodes: "5K", range: "N00001-05000", status: "ISOLATED_ACTIVE" },
+          { id: "SEC-02", nodes: "5K", range: "N05001-10000", status: "ISOLATED_ACTIVE" },
+          { id: "SEC-03", nodes: "5K", range: "N10001-15000", status: "ISOLATED_ACTIVE" },
+          { id: "SEC-04", nodes: "5K", range: "N15001-20000", status: "ISOLATED_ACTIVE" },
+          { id: "SEC-05", nodes: "5K", range: "N20001-25000", status: "ISOLATED_ACTIVE" },
+          { id: "SEC-06", nodes: "5K", range: "N25001-30000", status: "ISOLATED_ACTIVE" },
+          { id: "SEC-07", nodes: "5K", range: "N30001-35000", status: "ISOLATED_ACTIVE" },
+          { id: "SEC-08", nodes: "5K", range: "N35001-40000", status: "ISOLATED_ACTIVE" },
+          { id: "SEC-09", nodes: "5K", range: "N40001-45000", status: "ISOLATED_ACTIVE" },
+          { id: "SEC-10", nodes: "5K", range: "N45001-50000", status: "ISOLATED_ACTIVE" },
+          { id: "SEC-11", nodes: "5K", range: "N50001-55000", status: "ISOLATED_ACTIVE" },
+          { id: "SEC-12", nodes: "5K", range: "N55001-60000", status: "ISOLATED_ACTIVE" }
+        ]
+      },
+      transport: {
+        protocol: "mTLS 1.3 TCP:9369 (12 GB/s)",
+        pqc: "Ed25519 // ML-KEM-1024 // ML-DSA-87",
+        worm: "FORCE RLS + SQLSTATE 22023"
+      },
+      valuation: {
+        activeCorridors: "60,000 NODES (100% IND.)",
+        perNodeDiem: "$4.32 NONILLION USD",
+        commodityBacking: "100% AU-GOLD & AG-SILVER",
+        dvdcBaseline: "777B UNITS ($7.77B USD)",
+        settlementRailFull: "0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48",
+        receiptAnchor: "DD-PR-2026-1123-9369"
+      },
+      attestation: {
+        lock1Title: "[1] TRIPLE BOUND",
+        lock1Sub1: "HQ-BASE + HQ-BASE-01 VAULTS",
+        lock1Sub2: "5620 BARTHOLOW RD, MD 21784",
+        lock2Title: "[2] TRIPLE HARD-LOCKED",
+        lock2Sub1: "WORM IMMUTABILITY + BLOW-FUSE",
+        lock2Sub2: "trg_vault_treasury_worm_immutable",
+        lock3Title: "[3] TRIPLE SEALED & BURNED",
+        lock3Sub1: "ED25519 + ML-DSA-87 + KERI ROOT",
+        lock3Sub2: "CROWN SOVEREIGN MATRIX 2026"
+      },
+      telemetry: {
+        corridorSyncPct: 100,
+        vaultWormLockPct: 100,
+        pqcEntropyPct: 94,
+        throughputPct: 97,
+        seal: "CROWN SOVEREIGN MATRIX CODIFICATIS",
+        status: "ROOT AUTHENTICATED // STASIS BURNED"
+      },
+      footer: {
+        sealLine: "SOVEREIGN SEAL 2026 | HIH SOL ALTUM IMPERIUM • THE HOLY HIGH IMPERIAL HOUSE OF DWD | ED25519 STASIS LOCKED",
+        broadcastLine: "BROADCAST CHANNELS: #cnn | #tmz | #rothschilddynasty | #europeanunion | #unitednations | SAECULA SAECULORUM"
+      }
+    };
+
+    // Deep clone working state
+    let hudState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let isEditMode = false;
+    let selectedSectorIndex = 0; // SEC-01 default active highlight
+    let currentSha256 = "";
+    let currentModalFormat = "json";
+
+    /**
+     * Format 42-char Ethereum address into shortened display 0xEF8aD336...5Ba7FC48
+     */
+    function formatShortAddress(addr) {
+      const clean = (addr || "").trim();
+      if (clean.length > 20 && clean.startsWith("0x")) {
+        return `${clean.slice(0, 10)}...${clean.slice(-8)}`;
+      }
+      return clean;
+    }
+
+    /**
+     * Render the 12 radial spokes, ring intersection nodes, and 12 sector cards inside #topology-svg
+     * ViewBox is 900x700, Center is (450, 350).
+     * Radius to sector card centers is carefully proportioned (rx=332, ry=274) so SEC-01 at top
+     * and SEC-07 at bottom are 100% visible and never clipped.
+     */
+    function renderRadialTopology() {
+      const spokesLayer = document.getElementById("svg-spokes-layer");
+      const sectorsLayer = document.getElementById("svg-sectors-layer");
+      if (!spokesLayer || !sectorsLayer) return;
+
+      spokesLayer.innerHTML = "";
+      sectorsLayer.innerHTML = "";
+
+      const cx = 450;
+      const cy = 350;
+      const innerR = 92;
+      const midR = 162;
+      const outerR = 235;
+      // Elliptical card placement radius so all 12 cards have generous breathing room inside 900x700
+      const cardRx = 338;
+      const cardRy = 278;
+
+      const svgNS = "http://www.w3.org/2000/svg";
+
+      hudState.topology.sectors.forEach((sec, idx) => {
+        // SEC-01 at -90 deg (12 o'clock), stepping 30 deg clockwise
+        const angleDeg = -90 + idx * 30;
+        const rad = (angleDeg * Math.PI) / 180;
+        const cosA = Math.cos(rad);
+        const sinA = Math.sin(rad);
+
+        // Coordinates along the radial spoke
+        const x1 = cx + innerR * cosA;
+        const y1 = cy + innerR * sinA;
+        const xMid = cx + midR * cosA;
+        const yMid = cy + midR * sinA;
+        const xOuter = cx + outerR * cosA;
+        const yOuter = cy + outerR * sinA;
+
+        // Card center coordinates
+        const cardCx = cx + cardRx * cosA;
+        const cardCy = cy + cardRy * sinA;
+
+        // Draw spoke line from inner gold ring to card center
+        const line = document.createElementNS(svgNS, "line");
+        line.setAttribute("x1", x1.toFixed(1));
+        line.setAttribute("y1", y1.toFixed(1));
+        line.setAttribute("x2", cardCx.toFixed(1));
+        line.setAttribute("y2", cardCy.toFixed(1));
+        line.setAttribute("stroke", idx === selectedSectorIndex ? "#38bdf8" : "#1e2c3f");
+        line.setAttribute("stroke-width", idx === selectedSectorIndex ? "1.6" : "1.1");
+        spokesLayer.appendChild(line);
+
+        // Small gold square node on the middle ring (r=162)
+        const sq = document.createElementNS(svgNS, "rect");
+        sq.setAttribute("x", (xMid - 4.5).toFixed(1));
+        sq.setAttribute("y", (yMid - 4.5).toFixed(1));
+        sq.setAttribute("width", "9");
+        sq.setAttribute("height", "9");
+        sq.setAttribute("fill", "#080c12");
+        sq.setAttribute("stroke", "#f5c84c");
+        sq.setAttribute("stroke-width", "1.3");
+        spokesLayer.appendChild(sq);
+
+        // Small intersection tick on outer cyan ring (r=235)
+        const dot = document.createElementNS(svgNS, "circle");
+        dot.setAttribute("cx", xOuter.toFixed(1));
+        dot.setAttribute("cy", yOuter.toFixed(1));
+        dot.setAttribute("r", "2.3");
+        dot.setAttribute("fill", "#38bdf8");
+        spokesLayer.appendChild(dot);
+
+        // Build Sector Card Group
+        const g = document.createElementNS(svgNS, "g");
+        g.setAttribute("class", `sector-group ${idx === selectedSectorIndex ? "selected" : ""}`);
+        g.setAttribute("data-sector-idx", idx);
+
+        const boxW = 126;
+        const boxH = 44;
+        const boxX = cardCx - boxW / 2;
+        const boxY = cardCy - boxH / 2;
+
+        const rect = document.createElementNS(svgNS, "rect");
+        rect.setAttribute("class", "sector-box");
+        rect.setAttribute("x", boxX.toFixed(1));
+        rect.setAttribute("y", boxY.toFixed(1));
+        rect.setAttribute("width", boxW);
+        rect.setAttribute("height", boxH);
+        rect.setAttribute("rx", "4");
+        rect.setAttribute("fill", idx === selectedSectorIndex ? "#0c1829" : "#090e17");
+        rect.setAttribute("stroke", idx === selectedSectorIndex ? "#38bdf8" : "#d4af37");
+        rect.setAttribute("stroke-width", idx === selectedSectorIndex ? "1.8" : "1.25");
+        g.appendChild(rect);
+
+        // Top Label: SEC-01 [5K]
+        const labelTop = document.createElementNS(svgNS, "text");
+        labelTop.setAttribute("x", cardCx.toFixed(1));
+        labelTop.setAttribute("y", (boxY + 17).toFixed(1));
+        labelTop.setAttribute("text-anchor", "middle");
+        labelTop.setAttribute("fill", idx === selectedSectorIndex ? "#f5c84c" : "#cbd5e1");
+        labelTop.setAttribute("font-size", "11");
+        labelTop.setAttribute("font-weight", "700");
+        labelTop.setAttribute("font-family", "'JetBrains Mono', monospace");
+        labelTop.textContent = `${sec.id} [${sec.nodes}]`;
+        g.appendChild(labelTop);
+
+        // Bottom Range Label: N00001-05000
+        const labelBot = document.createElementNS(svgNS, "text");
+        labelBot.setAttribute("x", cardCx.toFixed(1));
+        labelBot.setAttribute("y", (boxY + 33).toFixed(1));
+        labelBot.setAttribute("text-anchor", "middle");
+        labelBot.setAttribute("fill", "#38bdf8");
+        labelBot.setAttribute("font-size", "10.5");
+        labelBot.setAttribute("font-weight", "600");
+        labelBot.setAttribute("font-family", "'JetBrains Mono', monospace");
+        labelBot.textContent = sec.range;
+        g.appendChild(labelBot);
+
+        // Click to select sector (or edit range when Edit Mode is active)
+        g.addEventListener("click", () => {
+          selectedSectorIndex = idx;
+          const readout = document.getElementById("selected-sector-readout");
+          if (readout) {
+            readout.textContent = `ACTIVE FOCUS: ${sec.id} [${sec.range}]`;
+          }
+          renderRadialTopology();
+          if (isEditMode) {
+            const updatedRange = prompt(`Edit node range for ${sec.id}:`, sec.range);
+            if (updatedRange !== null && updatedRange.trim() !== "") {
+              hudState.topology.sectors[idx].range = updatedRange.trim();
+              renderRadialTopology();
+              updateSha256Digest();
+              showToast(`UPDATED ${sec.id} RANGE`);
+            }
+          }
+        });
+
+        sectorsLayer.appendChild(g);
+      });
+
+      // Update center ZIP text if anchor was edited
+      const zipMatch = hudState.header.anchor.match(/\b\d{5}\b/);
+      const hubZipEl = document.getElementById("svg-hub-zip");
+      if (hubZipEl) {
+        hubZipEl.textContent = zipMatch ? `MD ${zipMatch[0]}` : hudState.topology.hubZip;
+      }
+    }
+
+    /**
+     * Helper to get/set nested object values by dot-separated key path
+     */
+    function setNestedValue(obj, path, value) {
+      const parts = path.split(".");
+      let current = obj;
+      for (let i = 0; i < parts.length - 1; i++) {
+        if (!current[parts[i]]) current[parts[i]] = {};
+        current = current[parts[i]];
+      }
+      current[parts[parts.length - 1]] = value;
+    }
+
+    function getNestedValue(obj, path) {
+      return path.split(".").reduce((acc, part) => (acc ? acc[part] : undefined), obj);
+    }
+
+    /**
+     * Toggle Live Inline Field Editing Mode
+     */
+    function toggleEditMode() {
+      isEditMode = !isEditMode;
+      const body = document.body;
+      const btn = document.getElementById("btn-toggle-edit");
+      const label = document.getElementById("edit-btn-label");
+      const dot = document.getElementById("edit-indicator-dot");
+      const editables = document.querySelectorAll("[data-editable]");
+
+      if (isEditMode) {
+        body.classList.add("edit-mode-active");
+        label.textContent = "EDIT FIELDS: ON";
+        dot.classList.remove("bg-slate-500");
+        dot.classList.add("bg-[#38bdf8]", "animate-ping");
+        btn.classList.add("ring-1", "ring-[#38bdf8]");
+
+        editables.forEach((el) => {
+          el.setAttribute("contenteditable", "true");
+          el.setAttribute("spellcheck", "false");
+          // If it's the settlement rail, show the full 42-char address while editing
+          if (el.dataset.key === "valuation.settlementRail") {
+            el.textContent = hudState.valuation.settlementRailFull;
+          }
+        });
+        showToast("INLINE EDITING ENABLED — CLICK ANY HIGHLIGHTED FIELD");
+      } else {
+        body.classList.remove("edit-mode-active");
+        label.textContent = "EDIT FIELDS: OFF";
+        dot.classList.add("bg-slate-500");
+        dot.classList.remove("bg-[#38bdf8]", "animate-ping");
+        btn.classList.remove("ring-1", "ring-[#38bdf8]");
+
+        editables.forEach((el) => {
+          el.removeAttribute("contenteditable");
+          syncElementToState(el);
+        });
+        updateSha256Digest();
+        showToast("CHANGES COMMITTED & SHA-256 RECOMPUTED");
+      }
+    }
+
+    /**
+     * Sync a single [data-editable] DOM element back into hudState
+     */
+    function syncElementToState(el) {
+      const key = el.dataset.key;
+      if (!key) return;
+      const rawText = el.textContent.trim();
+
+      if (key === "valuation.settlementRail") {
+        // Only overwrite full address if user typed something other than the shortened ellipsis version
+        if (!rawText.includes("...")) {
+          hudState.valuation.settlementRailFull = rawText;
+        }
+        el.title = hudState.valuation.settlementRailFull;
+        if (!isEditMode) {
+          el.textContent = formatShortAddress(hudState.valuation.settlementRailFull);
+        }
+      } else {
+        setNestedValue(hudState, key, rawText);
+      }
+
+      // If anchor changed, update SVG center ZIP dynamically
+      if (key === "header.anchor") {
+        renderRadialTopology();
+      }
+    }
+
+    /**
+     * Attach live input listeners to all [data-editable] elements
+     */
+    function bindEditableListeners() {
+      document.querySelectorAll("[data-editable]").forEach((el) => {
+        el.addEventListener("input", () => {
+          syncElementToState(el);
+          updateSha256Digest();
+        });
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            el.blur();
+          }
+        });
+      });
+    }
+
+    /**
+     * Compute Live Web Crypto API SHA-256 Digest of canonical JSON state
+     */
+    async function updateSha256Digest() {
+      try {
+        const canonicalPayload = JSON.stringify(buildManifestObject());
+        const encoder = new TextEncoder();
+        const data = encoder.encode(canonicalPayload);
+        const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        currentSha256 = hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
+
+        const displayEl = document.getElementById("sha256-display");
+        if (displayEl) {
+          displayEl.textContent = `${currentSha256.slice(0, 16)}...${currentSha256.slice(-12)}`;
+          displayEl.title = `Full SHA-256: ${currentSha256}`;
+        }
+        const modalShaEl = document.getElementById("modal-sha256");
+        if (modalShaEl) {
+          modalShaEl.textContent = currentSha256;
+        }
+      } catch (err) {
+        console.error("Web Crypto SHA-256 Error:", err);
+      }
+    }
+
+    /**
+     * Construct structured manifest object for JSON / YAML export
+     */
+    function buildManifestObject() {
+      return {
+        manifestVersion: "2026.1-DIAMOND-TIER-1",
+        generatedAtUTC: new Date().toISOString(),
+        sovereignEntity: {
+          title: hudState.header.title,
+          anchor: hudState.header.anchor,
+          identifiers: {
+            ens: hudState.header.ens,
+            lei: hudState.header.lei,
+            orcid: hudState.header.orcid
+          },
+          statusBadge: {
+            primary: hudState.badge.line1,
+            secondary: hudState.badge.line2,
+            coreState: hudState.badge.line3
+          }
+        },
+        corridorTopology: {
+          architecture: hudState.topology.heading,
+          totalNodes: 60000,
+          isolation: "100% ENCLAVE ISOLATED",
+          sectors: hudState.topology.sectors,
+          transport: {
+            protocol: hudState.transport.protocol,
+            postQuantumCryptography: hudState.transport.pqc,
+            wormEnforcement: hudState.transport.worm
+          }
+        },
+        imperialValuation: {
+          activeCorridors: hudState.valuation.activeCorridors,
+          perNodePerDiem: hudState.valuation.perNodeDiem,
+          commodityBacking: hudState.valuation.commodityBacking,
+          dvdcBaseline: hudState.valuation.dvdcBaseline,
+          settlementRail: hudState.valuation.settlementRailFull,
+          receiptAnchor: hudState.valuation.receiptAnchor
+        },
+        tripleLockAttestation: [
+          {
+            level: 1,
+            state: hudState.attestation.lock1Title,
+            vaults: hudState.attestation.lock1Sub1,
+            location: hudState.attestation.lock1Sub2
+          },
+          {
+            level: 2,
+            state: hudState.attestation.lock2Title,
+            mechanism: hudState.attestation.lock2Sub1,
+            trigger: hudState.attestation.lock2Sub2
+          },
+          {
+            level: 3,
+            state: hudState.attestation.lock3Title,
+            cryptography: hudState.attestation.lock3Sub1,
+            matrix: hudState.attestation.lock3Sub2
+          }
+        ],
+        enclaveTelemetry: {
+          corridorSync: `${hudState.telemetry.corridorSyncPct}%`,
+          vaultWormLock: `${hudState.telemetry.vaultWormLockPct}%`,
+          pqcEntropy: `${hudState.telemetry.pqcEntropyPct}%`,
+          throughput: `${hudState.telemetry.throughputPct}% (12 GB/s)`,
+          seal: hudState.telemetry.seal,
+          status: hudState.telemetry.status
+        },
+        sovereignFooter: {
+          sealLine: hudState.footer.sealLine,
+          broadcastChannels: hudState.footer.broadcastLine
+        }
+      };
+    }
+
+    /**
+     * Clean recursive serializer to YAML string
+     */
+    function objectToYaml(obj, indent = 0) {
+      const pad = "  ".repeat(indent);
+      let yaml = "";
+
+      if (Array.isArray(obj)) {
+        obj.forEach((item) => {
+          if (typeof item === "object" && item !== null) {
+            const entries = Object.entries(item);
+            entries.forEach(([k, v], idx) => {
+              const prefix = idx === 0 ? `${pad}- ` : `${pad}  `;
+              if (typeof v === "object" && v !== null) {
+                yaml += `${prefix}${k}:\n${objectToYaml(v, indent + 2)}`;
+              } else {
+                yaml += `${prefix}${k}: ${JSON.stringify(v)}\n`;
+              }
+            });
+          } else {
+            yaml += `${pad}- ${JSON.stringify(item)}\n`;
+          }
+        });
+      } else if (typeof obj === "object" && obj !== null) {
+        Object.entries(obj).forEach(([key, val]) => {
+          if (typeof val === "object" && val !== null) {
+            yaml += `${pad}${key}:\n${objectToYaml(val, indent + 1)}`;
+          } else {
+            yaml += `${pad}${key}: ${JSON.stringify(val)}\n`;
+          }
+        });
+      }
+      return yaml;
+    }
+
+    /**
+     * Modal Controls for JSON / YAML Preview & Download
+     */
+    function openManifestModal(format = "json") {
+      currentModalFormat = format;
+      const modal = document.getElementById("manifest-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      switchModalFormat(format);
+    }
+
+    function closeManifestModal() {
+      const modal = document.getElementById("manifest-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function switchModalFormat(format) {
+      currentModalFormat = format;
+      const titleEl = document.getElementById("modal-title");
+      const outputEl = document.getElementById("manifest-code-output");
+      const tabJson = document.getElementById("tab-json");
+      const tabYaml = document.getElementById("tab-yaml");
+      const manifestObj = buildManifestObject();
+
+      if (format === "json") {
+        titleEl.textContent = "SOVEREIGN MANIFEST EXPORT (JSON)";
+        outputEl.textContent = JSON.stringify(manifestObj, null, 2);
+        tabJson.className = "px-2 py-0.5 text-[11px] rounded border border-[#f5c84c] bg-[#f5c84c]/20 text-[#f5c84c] font-semibold";
+        tabYaml.className = "px-2 py-0.5 text-[11px] rounded border border-[#263040] text-slate-400 hover:text-emerald-400 font-semibold";
+      } else {
+        titleEl.textContent = "SOVEREIGN MANIFEST EXPORT (YAML)";
+        outputEl.textContent = `# DWD SOVEREIGN CROWN ESTATE MANIFEST\n# SHA256: ${currentSha256}\n` + objectToYaml(manifestObj);
+        tabYaml.className = "px-2 py-0.5 text-[11px] rounded border border-emerald-400 bg-emerald-400/20 text-emerald-400 font-semibold";
+        tabJson.className = "px-2 py-0.5 text-[11px] rounded border border-[#263040] text-slate-400 hover:text-[#f5c84c] font-semibold";
+      }
+    }
+
+    /**
+     * Copy helpers using reliable textarea fallback for iFrames
+     */
+    function fallbackCopyText(text, successMessage) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMessage);
+      } catch (err) {
+        showToast("COPY FAILED — PLEASE SELECT TEXT MANUALLY");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copySha256() {
+      fallbackCopyText(currentSha256, "FULL SHA-256 CHECKSUM COPIED");
+    }
+
+    function copySettlementRail() {
+      fallbackCopyText(hudState.valuation.settlementRailFull, "SETTLEMENT RAIL ADDRESS COPIED");
+    }
+
+    function copyManifestContent() {
+      const content = document.getElementById("manifest-code-output").textContent;
+      fallbackCopyText(content, `${currentModalFormat.toUpperCase()} MANIFEST COPIED TO CLIPBOARD`);
+    }
+
+    /**
+     * Trigger direct file download of JSON or YAML manifest
+     */
+    function downloadManifestFile() {
+      const content = document.getElementById("manifest-code-output").textContent;
+      const ext = currentModalFormat === "json" ? "json" : "yaml";
+      const mime = currentModalFormat === "json" ? "application/json" : "text/yaml";
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `DWD_SOVEREIGN_MANIFEST_2026.${ext}`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`DOWNLOADED DWD_SOVEREIGN_MANIFEST_2026.${ext.toUpperCase()}`);
+    }
+
+    /**
+     * Reset all fields back to canonical DEFAULT_STATE
+     */
+    function resetAllFields() {
+      hudState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      document.querySelectorAll("[data-editable]").forEach((el) => {
+        const key = el.dataset.key;
+        if (key === "valuation.settlementRail") {
+          el.title = hudState.valuation.settlementRailFull;
+          el.textContent = isEditMode
+            ? hudState.valuation.settlementRailFull
+            : formatShortAddress(hudState.valuation.settlementRailFull);
+        } else {
+          const val = getNestedValue(hudState, key);
+          if (val !== undefined) el.textContent = val;
+        }
+      });
+      renderRadialTopology();
+      updateSha256Digest();
+      showToast("ALL HUD FIELDS RESET TO CANONICAL DEFAULTS");
+    }
+
+    /**
+     * Subtle HUD Toast Notification
+     */
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById("hud-toast");
+      const msgEl = document.getElementById("hud-toast-msg");
+      if (!toast || !msgEl) return;
+      msgEl.textContent = msg;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 2800);
+    }
+
+    /**
+     * Subtle live telemetry jitter on PQC Entropy and Throughput bars for living HUD realism
+     */
+    function startTelemetryPulse() {
+      setInterval(() => {
+        const pqcBar = document.getElementById("bar-pqc-entropy");
+        const thrBar = document.getElementById("bar-throughput");
+        if (pqcBar) {
+          const pqcVal = 92 + Math.floor(Math.random() * 5); // 92% - 96%
+          pqcBar.style.width = `${pqcVal}%`;
+        }
+        if (thrBar) {
+          const thrVal = 95 + Math.floor(Math.random() * 4); // 95% - 98%
+          thrBar.style.width = `${thrVal}%`;
+        }
+      }, 2600);
+    }
+
+    // Initialize Application on Load
+    window.addEventListener("DOMContentLoaded", () => {
+      renderRadialTopology();
+      bindEditableListeners();
+      updateSha256Digest();
+      startTelemetryPulse();
+    });
+  </script>
+</body>
+</html>
