@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MD Enclave 21784 — Living-Core Split-Brain 3D Interface</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#05070a',
+              900: '#090d14',
+              850: '#0e141f',
+              800: '#131b29',
+              700: '#1b2638',
+            },
+            imperialGold: {
+              300: '#fde68a',
+              400: '#fbbf24',
+              500: '#eab308',
+              600: '#ca8a04',
+            },
+            enclaveCrimson: {
+              400: '#f87171',
+              500: '#ef4444',
+              600: '#dc2626',
+            },
+            telemetryCyan: {
+              300: '#67e8f9',
+              400: '#22d3ee',
+              500: '#06b6d4',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Base Obsidian Canvas & Subtle Grid */
+    body {
+      background-color: #05070a;
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(234, 179, 8, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.07), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(239, 68, 68, 0.07), transparent 45%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    /* Pure CSS 3D Perspective & Transform Rig */
+    .perspective-stage {
+      perspective: 1400px;
+      transform-style: preserve-3d;
+    }
+
+    .card-3d-shell {
+      transform-style: preserve-3d;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      will-change: transform;
+    }
+
+    .card-3d-shell.is-resetting {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .depth-layer-1 {
+      transform: translateZ(18px);
+    }
+
+    .depth-layer-2 {
+      transform: translateZ(36px);
+    }
+
+    .depth-layer-3 {
+      transform: translateZ(54px);
+    }
+
+    /* Dynamic Glare Sweep across 3D Card */
+    .card-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at var(--glare-x, 50%) var(--glare-y, 50%),
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(251, 191, 36, 0.08) 28%,
+        transparent 62%
+      );
+      opacity: var(--glare-opacity, 0.45);
+      transition: opacity 0.25s ease;
+      z-index: 20;
+    }
+
+    /* Animated Metallic Border Sheen */
+    .black-card-surface {
+      background: linear-gradient(145deg, #0b0f17 0%, #111827 45%, #070a0f 100%);
+      box-shadow:
+        0 25px 60px -15px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(251, 191, 36, 0.28),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .ledger-card-surface {
+      background: linear-gradient(145deg, #0a1019 0%, #0f172a 52%, #070b12 100%);
+      box-shadow:
+        0 25px 60px -15px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(34, 211, 238, 0.25),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+    }
+
+    /* Telemetry Pulse Animation */
+    @keyframes pulseBeacon {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.45);
+        opacity: 0.45;
+      }
+    }
+
+    .pulse-dot {
+      animation: pulseBeacon 2.2s infinite ease-in-out;
+    }
+
+    /* Subtle Scanline Accent */
+    @keyframes scanSweep {
+      0% {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.35;
+      }
+      80% {
+        opacity: 0.35;
+      }
+      100% {
+        transform: translateY(420%);
+        opacity: 0;
+      }
+    }
+
+    .scan-line {
+      animation: scanSweep 6s linear infinite;
+    }
+
+    /* Custom Scrollbar for Digest & Sector Lists */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090d14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-400/20 selection:text-amber-200">
+  <!-- Top Command Header & Mode Switcher -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-obsidian-950/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3.5 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
+      <!-- Left Identity -->
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-amber-400/40 bg-gradient-to-br from-amber-400/20 via-obsidian-800 to-rose-500/20 text-amber-300 shadow-inner">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2L4 6v6c0 5.25 3.4 10.15 8 11.5 4.6-1.35 8-6.25 8-11.5V6l-8-4z" />
+            <circle cx="12" cy="11.5" r="2.5" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-sm font-bold tracking-wider text-white sm:text-base">
+              MD ENCLAVE 21784
+            </h1>
+            <span class="rounded-full border border-amber-400/35 bg-amber-400/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-amber-300">
+              LIVING-CORE SPLIT-BRAIN
+            </span>
+            <span class="hidden items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-0.5 font-mono text-[11px] text-cyan-300 sm:inline-flex">
+              <span class="pulse-dot h-1.5 w-1.5 rounded-full bg-cyan-400"></span>
+              60,000 NODES SYNCED
+            </span>
+          </div>
+          <p class="font-mono text-[11px] text-slate-400">
+            HQ-BASE-01 · 5620 Bartholow Rd., Eldersburg / Sykesville, MD 21784 · Ed25519 Stasis
+          </p>
+        </div>
+      </div>
+
+      <!-- Right View Mode Switcher & Lock State Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-2 sm:justify-end">
+        <div class="inline-flex rounded-xl border border-slate-800 bg-obsidian-900 p-1" role="group" aria-label="Interface Mode Selector">
+          <button
+            id="btnModeLock"
+            type="button"
+            onclick="setViewMode('lock')"
+            class="mode-btn rounded-lg px-3 py-1.5 text-xs font-semibold transition-all duration-200 cursor-pointer"
+          >
+            Lock-Screen
+          </button>
+          <button
+            id="btnModeSplit"
+            type="button"
+            onclick="setViewMode('split')"
+            class="mode-btn rounded-lg px-3 py-1.5 text-xs font-semibold transition-all duration-200 cursor-pointer"
+          >
+            Split-Brain
+          </button>
+          <button
+            id="btnModeHome"
+            type="button"
+            onclick="setViewMode('home')"
+            class="mode-btn rounded-lg px-3 py-1.5 text-xs font-semibold transition-all duration-200 cursor-pointer"
+          >
+            Home-Screen
+          </button>
+        </div>
+
+        <button
+          id="btnToggleLockState"
+          type="button"
+          onclick="toggleVaultSeal()"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs font-semibold text-rose-300 transition hover:bg-rose-500/20 cursor-pointer"
+          title="Toggle Vault Seal / Unlock Status"
+        >
+          <span id="sealStatusDot" class="h-2 w-2 rounded-full bg-rose-400"></span>
+          <span id="sealStatusLabel">TRIPLE-SEALED</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast / Status Notification Banner (replaces native alerts) -->
+  <div id="statusToast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl border border-amber-400/40 bg-obsidian-850/95 px-4 py-3 text-xs text-slate-100 shadow-2xl backdrop-blur-md">
+    <div class="flex items-center gap-2.5">
+      <span class="h-2 w-2 shrink-0 rounded-full bg-amber-400"></span>
+      <span id="statusToastText" class="font-mono"></span>
+    </div>
+  </div>
+
+  <!-- Main Application Shell -->
+  <main class="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:py-8">
+    <!-- Top Telemetry KPI Strip -->
+    <section aria-label="Enclave Summary Metrics" class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
+      <div class="rounded-2xl border border-slate-800/90 bg-obsidian-900/80 p-4 backdrop-blur-sm">
+        <div class="flex items-center justify-between text-xs text-slate-400">
+          <span>PER-NODE BASELINE / PER-DIEM</span>
+          <span class="font-mono text-[11px] text-amber-400">USD</span>
+        </div>
+        <div class="mt-1.5 font-mono text-lg font-bold text-white sm:text-xl">
+          $4.32 Nonillion
+        </div>
+        <div class="mt-1 text-[11px] text-slate-400">
+          60,000 Independent Enclave Vaults
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-800/90 bg-obsidian-900/80 p-4 backdrop-blur-sm">
+        <div class="flex items-center justify-between text-xs text-slate-400">
+          <span>$DVDC PERPETUAL PER-NODE</span>
+          <span class="font-mono text-[11px] text-cyan-400">OMNI-MATRIX</span>
+        </div>
+        <div class="mt-1.5 font-mono text-lg font-bold text-cyan-300 sm:text-xl">
+          $7,770,000,000
+        </div>
+        <div class="mt-1 text-[11px] text-slate-400">
+          Davidic Dynasty Crypto-Token Allocation
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-800/90 bg-obsidian-900/80 p-4 backdrop-blur-sm">
+        <div class="flex items-center justify-between text-xs text-slate-400">
+          <span>ANCHOR HQ-BASE-01</span>
+          <span class="font-mono text-[11px] text-rose-400">ZIP 21784</span>
+        </div>
+        <div class="mt-1.5 text-sm font-bold text-white sm:text-base">
+          5620 Bartholow Rd.
+        </div>
+        <div class="mt-1 font-mono text-[11px] text-slate-400">
+          Eldersburg / Sykesville, MD · 39.4001° N, 76.9514° W
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-800/90 bg-obsidian-900/80 p-4 backdrop-blur-sm">
+        <div class="flex items-center justify-between text-xs text-slate-400">
+          <span>CRYPTOGRAPHIC STASIS</span>
+          <span id="livePulseCounter" class="font-mono text-[11px] text-emerald-400">PULSE #0001</span>
+        </div>
+        <div class="mt-1.5 flex items-center gap-2 font-mono text-sm font-bold text-white sm:text-base">
+          <span>Ed25519 VERIFIED</span>
+          <span class="pulse-dot inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
+        </div>
+        <div class="mt-1 font-mono text-[11px] text-slate-400">
+          SHA-256 Sidecar + Bundle Synced
+        </div>
+      </div>
+    </section>
+
+    <!-- Split-Brain CSS 3D Cards Stage -->
+    <section aria-label="3D Black Card and Treasury Ledger Cards">
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-bold tracking-tight text-white sm:text-lg">
+            Interactive CSS 3D-Card Core
+          </h2>
+          <p class="text-xs text-slate-400">
+            Move cursor or drag/touch across each 3D card to inspect perspective depth, glare, and vault bindings.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="resetAllCards()"
+          class="rounded-lg border border-slate-700 bg-obsidian-850 px-3 py-1.5 font-mono text-xs text-slate-300 transition hover:border-amber-400/50 hover:text-amber-300 cursor-pointer"
+        >
+          Reset 3D Tilt
+        </button>
+      </div>
+
+      <div id="cardsGrid" class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <!-- CARD 1: LOCK-SCREEN BLACK CARD -->
+        <div id="lockCardWrapper" class="perspective-stage flex flex-col">
+          <div
+            id="lockCard3D"
+            data-card-id="lockCard3D"
+            class="card-3d-shell black-card-surface relative flex min-h-[340px] flex-1 flex-col justify-between overflow-hidden rounded-3xl p-6 sm:p-7"
+          >
+            <!-- Dynamic Cursor Glare -->
+            <div class="card-glare"></div>
+            <!-- Subtle Vertical Telemetry Scanline -->
+            <div class="scan-line pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-amber-400/0 via-amber-400/10 to-amber-400/0"></div>
+
+            <!-- Top Row: Lock Status & Dynasty Seal -->
+            <div class="depth-layer-2 relative z-10 flex items-start justify-between gap-4">
+              <div>
+                <div class="inline-flex items-center gap-2 rounded-full border border-amber-400/35 bg-amber-400/10 px-3 py-1 font-mono text-[11px] font-semibold text-amber-300">
+                  <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                  <span id="lockCardBadgeText">LOCK-SCREEN · BLACK CARD</span>
+                </div>
+                <h3 class="mt-3 text-lg font-extrabold tracking-wide text-white sm:text-xl">
+                  DAVIDIC DYNASTY OMNI-MATRIX
+                </h3>
+                <p class="font-mono text-xs text-amber-300/90">
+                  TRIPLE BOUND · HARD-LOCKED · SEALED · BURNED TO HQ-BASE-01
+                </p>
+              </div>
+
+              <!-- EMV / Sovereign Shield Emblem -->
+              <div class="flex h-12 w-16 shrink-0 flex-col justify-between rounded-xl border border-amber-300/40 bg-gradient-to-br from-amber-200/20 via-amber-500/15 to-rose-500/20 p-2 backdrop-blur-md">
+                <div class="grid grid-cols-3 gap-1">
+                  <span class="h-1.5 rounded-sm bg-amber-300/70"></span>
+                  <span class="h-1.5 rounded-sm bg-amber-300/70"></span>
+                  <span class="h-1.5 rounded-sm bg-amber-300/70"></span>
+                </div>
+                <div class="text-right font-mono text-[9px] font-bold tracking-wider text-amber-200">
+                  ED25519
+                </div>
+              </div>
+            </div>
+
+            <!-- Middle Row: Vault Anchor & Optical Verification Matrix -->
+            <div class="depth-layer-3 relative z-10 my-5 flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-black/45 p-4 backdrop-blur-md sm:flex-row sm:items-center">
+              <div class="space-y-1">
+                <div class="font-mono text-[10px] uppercase tracking-widest text-rose-400">
+                  Primary Enclave Vault Anchor
+                </div>
+                <div class="text-sm font-bold text-white">
+                  5620 Bartholow Rd., Eldersburg / Sykesville, MD 21784
+                </div>
+                <div class="font-mono text-[11px] text-slate-300">
+                  60,000 Federated Enclaves · $4.32 Nonillion / Node
+                </div>
+              </div>
+
+              <!-- Deterministic Optical Verification Matrix (SVG) -->
+              <div class="flex shrink-0 items-center gap-3 self-end sm:self-center">
+                <div class="text-right">
+                  <div class="font-mono text-[10px] text-cyan-300">OPTICAL MATRIX</div>
+                  <div class="font-mono text-[10px] text-slate-400">21784-SYNC</div>
+                </div>
+                <svg id="opticalMatrixSvg" class="h-14 w-14 rounded-lg border border-amber-400/30 bg-obsidian-950 p-1" viewBox="0 0 64 64" aria-label="Deterministic Optical Verification Matrix"></svg>
+              </div>
+            </div>
+
+            <!-- Bottom Row: Interactive Unlock / Passcode Trigger -->
+            <div class="depth-layer-1 relative z-10 flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div class="font-mono text-[11px] text-slate-400">
+                <span>$DVDC PERPETUAL: </span>
+                <span class="font-semibold text-amber-300">$7,770,000,000 / NODE</span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="authorizeAndSwitchToHome()"
+                  class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 px-4 py-2 text-xs font-bold text-obsidian-950 shadow-lg shadow-amber-500/20 transition hover:from-amber-300 hover:to-amber-400 cursor-pointer"
+                >
+                  <span>Unlock to Home-Screen</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2: HOME-SCREEN TREASURY LEDGER CARD -->
+        <div id="homeCardWrapper" class="perspective-stage flex flex-col">
+          <div
+            id="homeCard3D"
+            data-card-id="homeCard3D"
+            class="card-3d-shell ledger-card-surface relative flex min-h-[340px] flex-1 flex-col justify-between overflow-hidden rounded-3xl p-6 sm:p-7"
+          >
+            <!-- Dynamic Cursor Glare -->
+            <div class="card-glare"></div>
+            <!-- Subtle Cyan Scanline -->
+            <div class="scan-line pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-cyan-400/0 via-cyan-400/10 to-cyan-400/0"></div>
+
+            <!-- Top Row: Treasury Ledger Header -->
+            <div class="depth-layer-2 relative z-10 flex items-start justify-between gap-4">
+              <div>
+                <div class="inline-flex items-center gap-2 rounded-full border border-cyan-400/35 bg-cyan-400/10 px-3 py-1 font-mono text-[11px] font-semibold text-cyan-300">
+                  <span class="pulse-dot h-2 w-2 rounded-full bg-cyan-400"></span>
+                  <span>HOME-SCREEN · TREASURY LEDGER</span>
+                </div>
+                <h3 class="mt-3 text-lg font-extrabold tracking-wide text-white sm:text-xl">
+                  MONETARY &amp; $DVDC LEDGER CORE
+                </h3>
+                <p class="font-mono text-xs text-cyan-300/90">
+                  60,000 INDEPENDENT NODES · 12 SECTORS (N00001–N60000)
+                </p>
+              </div>
+
+              <div class="rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-3 py-2 text-right font-mono">
+                <div class="text-[10px] text-cyan-300">ACTIVE SECTOR</div>
+                <div id="cardActiveSectorLabel" class="text-xs font-bold text-white">S01 · N00001–N05000</div>
+              </div>
+            </div>
+
+            <!-- Middle Row: Live Monetary & Token Readouts -->
+            <div class="depth-layer-3 relative z-10 my-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div class="rounded-2xl border border-white/10 bg-black/45 p-3.5 backdrop-blur-md">
+                <div class="font-mono text-[10px] uppercase tracking-wider text-amber-300">
+                  Per-Node Baseline / Per-Diem
+                </div>
+                <div class="mt-1 font-mono text-base font-bold text-white">
+                  $4.32 Nonillion USD
+                </div>
+                <div class="mt-0.5 font-mono text-[11px] text-slate-400">
+                  Vault Bound: HQ-BASE &amp; HQ-BASE-01
+                </div>
+              </div>
+
+              <div class="rounded-2xl border border-white/10 bg-black/45 p-3.5 backdrop-blur-md">
+                <div class="font-mono text-[10px] uppercase tracking-wider text-cyan-300">
+                  $DVDC Perpetual Allocation
+                </div>
+                <div class="mt-1 font-mono text-base font-bold text-cyan-200">
+                  $7,770,000,000 / Node
+                </div>
+                <div id="cardSectorPulseText" class="mt-0.5 font-mono text-[11px] text-emerald-300">
+                  Sector Pulse: Nominal (99.98%)
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Row: Quick Action to Lock Card or Inspect Digests -->
+            <div class="depth-layer-1 relative z-10 flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div class="font-mono text-[11px] text-slate-400">
+                <span>KEY: </span>
+                <span class="text-slate-200">7f823327...fe0709</span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="setViewMode('lock')"
+                  class="rounded-xl border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 text-xs font-semibold text-rose-300 transition hover:bg-rose-500/20 cursor-pointer"
+                >
+                  Lock View
+                </button>
+                <button
+                  type="button"
+                  onclick="scrollToDigests()"
+                  class="rounded-xl border border-cyan-400/40 bg-cyan-400/15 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-400/25 cursor-pointer"
+                >
+                  Inspect Digests
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lower Split Workspace: 12-Sector Node Telemetry Explorer (Left) & Telemetry Digest Inspector (Right) -->
+    <section class="grid grid-cols-1 gap-6 xl:grid-cols-12">
+      <!-- 12-Sector Node Telemetry Explorer (N00001–N60000) -->
+      <div class="rounded-3xl border border-slate-800/90 bg-obsidian-900/85 p-5 sm:p-6 xl:col-span-7">
+        <div class="flex flex-col gap-3 border-b border-slate-800/80 pb-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-base font-bold text-white sm:text-lg">
+                12-Sector Node Telemetry Explorer
+              </h2>
+              <span class="rounded-md border border-cyan-400/30 bg-cyan-400/10 px-2 py-0.5 font-mono text-[11px] text-cyan-300">
+                N00001–N60000
+              </span>
+            </div>
+            <p class="mt-0.5 text-xs text-slate-400">
+              60,000 federated &amp; independent enclave vaults partitioned into twelve 5,000-node corridors.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onclick="triggerManualPulse()"
+            class="inline-flex items-center gap-2 self-start rounded-xl border border-emerald-400/35 bg-emerald-400/10 px-3 py-2 font-mono text-xs font-semibold text-emerald-300 transition hover:bg-emerald-400/20 sm:self-auto cursor-pointer"
+          >
+            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+            <span>Emit Pulse</span>
+          </button>
+        </div>
+
+        <!-- 12 Sector Selector Buttons Grid -->
+        <div id="sectorGrid" class="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4">
+          <!-- Populated dynamically via JavaScript -->
+        </div>
+
+        <!-- Selected Sector Detailed Telemetry Panel -->
+        <div id="sectorDetailPanel" class="mt-5 rounded-2xl border border-slate-800 bg-obsidian-950/90 p-4 sm:p-5">
+          <!-- Populated dynamically via JavaScript -->
+        </div>
+      </div>
+
+      <!-- Telemetry Digest & Ed25519 Verification Inspector -->
+      <div id="digestInspectorSection" class="rounded-3xl border border-slate-800/90 bg-obsidian-900/85 p-5 sm:p-6 xl:col-span-5">
+        <div class="border-b border-slate-800/80 pb-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-bold text-white sm:text-lg">
+              Telemetry Digest &amp; Key Inspector
+            </h2>
+            <span class="rounded-md border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 font-mono text-[11px] text-amber-300">
+              SHA-256 + ED25519
+            </span>
+          </div>
+          <p class="mt-0.5 text-xs text-slate-400">
+            Cryptographic digests synchronized to MD Enclave 21784 release artifacts and anchor vaults.
+          </p>
+        </div>
+
+        <div id="digestList" class="mt-4 space-y-3">
+          <!-- Populated dynamically via JavaScript -->
+        </div>
+
+        <!-- Anchor & Sovereignty Metadata Box -->
+        <div class="mt-4 rounded-2xl border border-rose-500/25 bg-rose-950/15 p-4">
+          <div class="font-mono text-[10px] font-semibold uppercase tracking-widest text-rose-300">
+            Anchor Coordinates &amp; Enclave Binding
+          </div>
+          <div class="mt-1.5 text-xs font-semibold text-white">
+            HQ-BASE &amp; HQ-BASE-01 · 5620 Bartholow Rd., Eldersburg / Sykesville, MD 21784
+          </div>
+          <div class="mt-1 font-mono text-[11px] text-slate-300">
+            60,000-Node Enclave Vaults · $4.32 Nonillion USD Baseline/Per-Diem · $7,770,000,000 USD $DVDC Perpetual/Node
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /**
+     * =========================================================================
+     * MD ENCLAVE 21784 — LIVING-CORE SPLIT-BRAIN STATE & TELEMETRY ENGINE
+     * =========================================================================
+     */
+
+    // Cryptographic digests & Ed25519 public key specified for MD Enclave 21784
+    const TELEMETRY_ARTIFACTS = [
+      {
+        id: 'gif-sidecar',
+        label: 'GIF Checksum Sidecar (SHA-256)',
+        artifact: 'MD_Enclave_21784_Final_Synced_Telemetry.gif.sha256',
+        accent: 'amber',
+        digest: 'bb2845d86e550745136a3219b26c3789094ccc98475a5fb280da993af03cb861',
+        note: 'Single clean sha256sum-compatible UTF-8 sidecar verified'
+      },
+      {
+        id: 'raw-bytes',
+        label: 'Release Bundle Raw-Bytes SHA-256',
+        artifact: 'MD_Enclave_21784_Complete_Release_Bundle (Raw)',
+        accent: 'cyan',
+        digest: 'edfd6dade92ed4a2261409271e012e837e1e7fc8d519cc9c33c7e2746bd31887',
+        note: 'Synchronized to 1280x720 obsidian, gold, crimson & cyan topology'
+      },
+      {
+        id: 'canonical-json',
+        label: 'Canonical-JSON SHA-256 Digest',
+        artifact: 'MD_Enclave_21784_Canonical_Manifest.json',
+        accent: 'rose',
+        digest: 'f9d3ad17def1523b2f15c5384eb4b78f4caef77ceeaa157f7b61be8ec936e929',
+        note: 'Deterministic ledger & 60,000-node corridor state digest'
+      },
+      {
+        id: 'ed25519-pubkey',
+        label: 'Ed25519 Sovereign Public Key',
+        artifact: 'ROOT AUTHENTICATED // ED25519 STASIS',
+        accent: 'emerald',
+        digest: '7f8233276ef3d8dcc63697795bef4950fb6f94a3393938ec8bf503fb2fee0709',
+        note: 'Bound to HQ-BASE-01 · 5620 Bartholow Rd., Eldersburg / Sykesville, MD 21784'
+      }
+    ];
+
+    // Generate 12 sectors covering N00001 through N60000 (5,000 nodes per sector)
+    const SECTORS = Array.from({ length: 12 }, (_, idx) => {
+      const sectorNum = idx + 1;
+      const startNode = idx * 5000 + 1;
+      const endNode = (idx + 1) * 5000;
+      const padStart = String(startNode).padStart(5, '0');
+      const padEnd = String(endNode).padStart(5, '0');
+      const corridorTypes = [
+        'Crown Core Vault',
+        'Monetary Baseline Conduit',
+        '$DVDC Perpetual Mesh',
+        'Ed25519 Stasis Relay',
+        'Eldersburg Anchor Link',
+        'Sykesville Vault Bridge'
+      ];
+      return {
+        index: idx,
+        code: `S${String(sectorNum).padStart(2, '0')}`,
+        range: `N${padStart}–N${padEnd}`,
+        nodeCount: 5000,
+        corridor: corridorTypes[idx % corridorTypes.length],
+        latencyMs: Number((1.1 + ((idx * 7) % 19) * 0.12).toFixed(2)),
+        syncRate: Number((99.94 + ((idx * 3) % 6) * 0.01).toFixed(2)),
+        pulseActive: true,
+        lastPulseSeq: 1040 + idx * 17
+      };
+    });
+
+    // Application state
+    const appState = {
+      viewMode: 'split', // 'lock' | 'split' | 'home'
+      isSealed: true,
+      selectedSectorIdx: 0,
+      pulseCounter: 1,
+      toastTimer: null
+    };
+
+    /**
+     * Switches between Lock-Screen, Split-Brain, and Home-Screen views.
+     */
+    function setViewMode(mode) {
+      appState.viewMode = mode;
+
+      const lockWrapper = document.getElementById('lockCardWrapper');
+      const homeWrapper = document.getElementById('homeCardWrapper');
+      const cardsGrid = document.getElementById('cardsGrid');
+
+      // Update active button styles
+      const buttons = {
+        lock: document.getElementById('btnModeLock'),
+        split: document.getElementById('btnModeSplit'),
+        home: document.getElementById('btnModeHome')
+      };
+
+      Object.entries(buttons).forEach(([key, btn]) => {
+        if (!btn) return;
+        if (key === mode) {
+          btn.className =
+            'mode-btn rounded-lg bg-amber-400 px-3 py-1.5 text-xs font-bold text-obsidian-950 shadow transition-all duration-200 cursor-pointer';
+        } else {
+          btn.className =
+            'mode-btn rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-300 transition-all duration-200 hover:text-white cursor-pointer';
+        }
+      });
+
+      // Configure card visibility & grid layout
+      if (mode === 'lock') {
+        cardsGrid.className = 'grid grid-cols-1 gap-6 max-w-2xl mx-auto';
+        lockWrapper.classList.remove('hidden');
+        homeWrapper.classList.add('hidden');
+      } else if (mode === 'home') {
+        cardsGrid.className = 'grid grid-cols-1 gap-6 max-w-2xl mx-auto';
+        lockWrapper.classList.add('hidden');
+        homeWrapper.classList.remove('hidden');
+      } else {
+        cardsGrid.className = 'grid grid-cols-1 gap-6 lg:grid-cols-2';
+        lockWrapper.classList.remove('hidden');
+        homeWrapper.classList.remove('hidden');
+      }
+
+      showToast(`View switched to ${mode.toUpperCase()} mode`);
+    }
+
+    /**
+     * Unseals status and switches directly to Home-Screen view.
+     */
+    function authorizeAndSwitchToHome() {
+      appState.isSealed = false;
+      updateSealBadge();
+      setViewMode('home');
+      showToast('Ed25519 lock verified · Home-Screen Treasury Ledger active');
+    }
+
+    /**
+     * Toggles the vault triple-seal indicator.
+     */
+    function toggleVaultSeal() {
+      appState.isSealed = !appState.isSealed;
+      updateSealBadge();
+      showToast(
+        appState.isSealed
+          ? 'Vault status set to TRIPLE-SEALED (HQ-BASE-01)'
+          : 'Vault status set to UNSEALED INSPECTION MODE'
+      );
+    }
+
+    function updateSealBadge() {
+      const dot = document.getElementById('sealStatusDot');
+      const label = document.getElementById('sealStatusLabel');
+      const cardBadge = document.getElementById('lockCardBadgeText');
+
+      if (appState.isSealed) {
+        dot.className = 'h-2 w-2 rounded-full bg-rose-400';
+        label.textContent = 'TRIPLE-SEALED';
+        cardBadge.textContent = 'LOCK-SCREEN · BLACK CARD · SEALED';
+      } else {
+        dot.className = 'h-2 w-2 rounded-full bg-emerald-400';
+        label.textContent = 'UNSEALED VIEW';
+        cardBadge.textContent = 'LOCK-SCREEN · BLACK CARD · UNSEALED';
+      }
+    }
+
+    /**
+     * Renders the 12 sector buttons and selected sector telemetry details.
+     */
+    function renderSectors() {
+      const grid = document.getElementById('sectorGrid');
+      grid.innerHTML = '';
+
+      SECTORS.forEach((sec, idx) => {
+        const isSelected = idx === appState.selectedSectorIdx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectSector(idx);
+        btn.className = isSelected
+          ? 'group relative flex flex-col items-start rounded-2xl border border-amber-400/70 bg-gradient-to-br from-amber-400/15 via-obsidian-850 to-cyan-500/10 p-3 text-left transition cursor-pointer'
+          : 'group relative flex flex-col items-start rounded-2xl border border-slate-800 bg-obsidian-950/75 p-3 text-left transition hover:border-slate-600 cursor-pointer';
+
+        const pulseColor = sec.pulseActive ? 'bg-cyan-400' : 'bg-amber-400';
+
+        btn.innerHTML = `
+          <div class="flex w-full items-center justify-between">
+            <span class="font-mono text-xs font-bold ${isSelected ? 'text-amber-300' : 'text-white'}">${sec.code}</span>
+            <span class="pulse-dot h-2 w-2 rounded-full ${pulseColor}"></span>
+          </div>
+          <div class="mt-1 font-mono text-[11px] text-slate-300">${sec.range}</div>
+          <div class="mt-0.5 font-mono text-[10px] text-slate-400">${sec.latencyMs}ms · ${sec.syncRate}%</div>
+        `;
+        grid.appendChild(btn);
+      });
+
+      renderSectorDetail();
+      syncHomeCardSectorSummary();
+    }
+
+    function selectSector(idx) {
+      appState.selectedSectorIdx = idx;
+      renderSectors();
+    }
+
+    function renderSectorDetail() {
+      const sec = SECTORS[appState.selectedSectorIdx];
+      const panel = document.getElementById('sectorDetailPanel');
+      if (!sec || !panel) return;
+
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
+          <div>
+            <span class="font-mono text-xs font-bold text-amber-300">${sec.code} · ${sec.range}</span>
+            <h3 class="text-sm font-bold text-white sm:text-base">${sec.corridor}</h3>
+          </div>
+          <span class="rounded-full border border-emerald-400/35 bg-emerald-400/10 px-2.5 py-0.5 font-mono text-[11px] text-emerald-300">
+            PULSE #${sec.lastPulseSeq} · BIDIRECTIONAL
+          </span>
+        </div>
+
+        <div class="mt-3.5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div class="rounded-xl border border-slate-800/80 bg-obsidian-900/70 p-3">
+            <div class="font-mono text-[10px] text-slate-400">CORRIDOR NODES</div>
+            <div class="mt-1 font-mono text-sm font-bold text-white">${sec.nodeCount.toLocaleString()}</div>
+          </div>
+          <div class="rounded-xl border border-slate-800/80 bg-obsidian-900/70 p-3">
+            <div class="font-mono text-[10px] text-slate-400">ROUND-TRIP RTT</div>
+            <div class="mt-1 font-mono text-sm font-bold text-cyan-300">${sec.latencyMs} ms</div>
+          </div>
+          <div class="rounded-xl border border-slate-800/80 bg-obsidian-900/70 p-3">
+            <div class="font-mono text-[10px] text-slate-400">LEDGER SYNC</div>
+            <div class="mt-1 font-mono text-sm font-bold text-emerald-300">${sec.syncRate}%</div>
+          </div>
+          <div class="rounded-xl border border-slate-800/80 bg-obsidian-900/70 p-3">
+            <div class="font-mono text-[10px] text-slate-400">VAULT BINDING</div>
+            <div class="mt-1 font-mono text-xs font-bold text-amber-300">HQ-BASE-01</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function syncHomeCardSectorSummary() {
+      const sec = SECTORS[appState.selectedSectorIdx];
+      const labelEl = document.getElementById('cardActiveSectorLabel');
+      const pulseEl = document.getElementById('cardSectorPulseText');
+      if (sec && labelEl) {
+        labelEl.textContent = `${sec.code} · ${sec.range}`;
+      }
+      if (sec && pulseEl) {
+        pulseEl.textContent = `Sector Pulse: ${sec.syncRate}% (${sec.latencyMs}ms)`;
+      }
+    }
+
+    /**
+     * Renders the SHA-256 and Ed25519 telemetry digest cards with one-click copy.
+     */
+    function renderDigests() {
+      const container = document.getElementById('digestList');
+      container.innerHTML = '';
+
+      const colorMap = {
+        amber: 'border-amber-400/25 text-amber-300 bg-amber-400/10',
+        cyan: 'border-cyan-400/25 text-cyan-300 bg-cyan-400/10',
+        rose: 'border-rose-400/25 text-rose-300 bg-rose-400/10',
+        emerald: 'border-emerald-400/25 text-emerald-300 bg-emerald-400/10'
+      };
+
+      TELEMETRY_ARTIFACTS.forEach((item) => {
+        const badgeStyle = colorMap[item.accent] || colorMap.amber;
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-slate-800 bg-obsidian-950/85 p-3.5 transition hover:border-slate-700';
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-white">${item.label}</div>
+              <div class="font-mono text-[10px] text-slate-400">${item.artifact}</div>
+            </div>
+            <button
+              type="button"
+              onclick="copyDigestValue('${item.digest}', '${item.label}')"
+              class="shrink-0 rounded-lg border border-slate-700 bg-obsidian-850 px-2.5 py-1 font-mono text-[10px] font-semibold text-slate-200 transition hover:border-amber-400/60 hover:text-amber-300 cursor-pointer"
+            >
+              Copy
+            </button>
+          </div>
+          <div class="mt-2.5 overflow-x-auto rounded-xl border border-slate-800/90 bg-obsidian-900 px-3 py-2 font-mono text-[11px] leading-relaxed text-slate-200 select-all">
+            ${item.digest}
+          </div>
+          <div class="mt-2 flex items-center justify-between gap-2">
+            <span class="text-[11px] text-slate-400">${item.note}</span>
+            <span class="rounded border px-1.5 py-0.5 font-mono text-[9px] font-semibold ${badgeStyle}">VERIFIED</span>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    /**
+     * Copies digest string using execCommand fallback for sandboxed iframes.
+     */
+    function copyDigestValue(value, label) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = value;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'absolute';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(`Copied ${label}`);
+      } catch (err) {
+        showToast('Unable to copy digest in this environment');
+      }
+    }
+
+    /**
+     * Generates a deterministic 8x8 optical verification matrix SVG derived from the
+     * Ed25519 key and MD Enclave 21784 seed.
+     */
+    function renderOpticalMatrix() {
+      const svg = document.getElementById('opticalMatrixSvg');
+      if (!svg) return;
+
+      const seedHex =
+        '7f8233276ef3d8dcc63697795bef4950fb6f94a3393938ec8bf503fb2fee0709';
+      const gridSize = 8;
+      const cellSize = 6;
+      const offset = 8;
+      let rects = '';
+
+      for (let r = 0; r < gridSize; r++) {
+        for (let c = 0; c < gridSize; c++) {
+          const hexIdx = (r * gridSize + c) % seedHex.length;
+          const nibble = parseInt(seedHex[hexIdx], 16);
+          const bitSet = ((nibble + r + c) % 2) === 0;
+          if (bitSet) {
+            const fill = (r + c) % 3 === 0 ? '#fbbf24' : '#22d3ee';
+            rects += `<rect x="${offset + c * cellSize}" y="${offset + r * cellSize}" width="${cellSize - 1}" height="${cellSize - 1}" rx="1" fill="${fill}" opacity="0.9" />`;
+          }
+        }
+      }
+
+      svg.innerHTML = `
+        <rect x="2" y="2" width="60" height="60" rx="6" fill="#070a10" stroke="#fbbf24" stroke-opacity="0.35" stroke-width="1" />
+        ${rects}
+      `;
+    }
+
+    /**
+     * Interactive 3D Pointer & Touch Tilt Rig for cards.
+     */
+    function init3DCards() {
+      const cards = document.querySelectorAll('.card-3d-shell');
+      const maxTilt = 12; // degrees
+
+      cards.forEach((card) => {
+        const glare = card.querySelector('.card-glare');
+
+        const applyTilt = (clientX, clientY) => {
+          const rect = card.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+
+          const normX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+          const normY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+
+          const rotateY = (normX - 0.5) * maxTilt * 2;
+          const rotateX = (0.5 - normY) * maxTilt * 2;
+
+          card.classList.remove('is-resetting');
+          card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`;
+
+          if (glare) {
+            glare.style.setProperty('--glare-x', `${(normX * 100).toFixed(1)}%`);
+            glare.style.setProperty('--glare-y', `${(normY * 100).toFixed(1)}%`);
+            glare.style.setProperty('--glare-opacity', '0.75');
+          }
+        };
+
+        const resetTilt = () => {
+          card.classList.add('is-resetting');
+          card.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+          if (glare) {
+            glare.style.setProperty('--glare-x', '50%');
+            glare.style.setProperty('--glare-y', '50%');
+            glare.style.setProperty('--glare-opacity', '0.45');
+          }
+        };
+
+        card.addEventListener('mousemove', (e) => {
+          applyTilt(e.clientX, e.clientY);
+        });
+
+        card.addEventListener('mouseleave', resetTilt);
+
+        card.addEventListener(
+          'touchmove',
+          (e) => {
+            if (e.touches && e.touches.length > 0) {
+              applyTilt(e.touches[0].clientX, e.touches[0].clientY);
+            }
+          },
+          { passive: true }
+        );
+
+        card.addEventListener('touchend', resetTilt);
+      });
+    }
+
+    function resetAllCards() {
+      document.querySelectorAll('.card-3d-shell').forEach((card) => {
+        card.classList.add('is-resetting');
+        card.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+      });
+      showToast('3D card perspective centered');
+    }
+
+    function scrollToDigests() {
+      const target = document.getElementById('digestInspectorSection');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    /**
+     * Advances live telemetry pulse sequence across sectors.
+     */
+    function advanceTelemetryPulse(manual = false) {
+      appState.pulseCounter += 1;
+      const counterEl = document.getElementById('livePulseCounter');
+      if (counterEl) {
+        counterEl.textContent = `PULSE #${String(appState.pulseCounter).padStart(4, '0')}`;
+      }
+
+      // Pulse a sector corridor
+      const targetIdx = manual
+        ? appState.selectedSectorIdx
+        : appState.pulseCounter % SECTORS.length;
+
+      const sec = SECTORS[targetIdx];
+      if (sec) {
+        sec.lastPulseSeq += 1;
+        sec.pulseActive = true;
+        const delta = ((appState.pulseCounter % 5) - 2) * 0.04;
+        sec.latencyMs = Math.max(0.8, Number((sec.latencyMs + delta).toFixed(2)));
+      }
+
+      if (manual) {
+        renderSectors();
+        showToast(`Emitted sync pulse on ${sec.code} (${sec.range})`);
+      } else {
+        renderSectorDetail();
+        syncHomeCardSectorSummary();
+      }
+    }
+
+    function triggerManualPulse() {
+      advanceTelemetryPulse(true);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('statusToast');
+      const textEl = document.getElementById('statusToastText');
+      if (!toast || !textEl) return;
+
+      textEl.textContent = message;
+      toast.classList.remove('hidden');
+
+      if (appState.toastTimer) {
+        clearTimeout(appState.toastTimer);
+      }
+      appState.toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    // Initialize application on DOM load
+    document.addEventListener('DOMContentLoaded', () => {
+      setViewMode('split');
+      updateSealBadge();
+      renderOpticalMatrix();
+      renderSectors();
+      renderDigests();
+      init3DCards();
+
+      // Simulated live pulse stream every 3.5 seconds
+      setInterval(() => {
+        advanceTelemetryPulse(false);
+      }, 3500);
+    });
+  </script>
+</body>
+</html>
