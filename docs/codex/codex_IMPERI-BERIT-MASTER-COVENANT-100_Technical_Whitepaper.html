@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IMPERI-BERIT-MASTER-COVENANT-100 Technical Whitepaper & POS Proof-of-Sovereignty</title>
+<style>
+  :root {
+    --obsidian-bg: #0a0c10;
+    --panel-bg: #11151d;
+    --card-bg: #141619;
+    --card-grad: linear-gradient(145deg, #1a1e24 0%, #111317 55%, #0c0e12 100%);
+    --gold: #d4af6a;
+    --gold-bright: #f0d08a;
+    --gold-dim: rgba(212, 175, 106, 0.28);
+    --cyan: #5ce1e6;
+    --text-main: #eef2f7;
+    --text-muted: #9aa6b8;
+    --border-gold: 1px solid rgba(212, 175, 106, 0.45);
+    --border-subtle: 1px solid rgba(212, 175, 106, 0.18);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--obsidian-bg);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    padding: 24px;
+  }
+  .container {
+    max-width: 1220px;
+    margin: 0 auto;
+    background: var(--panel-bg);
+    border: var(--border-gold);
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+  }
+  header.banner {
+    border-bottom: var(--border-gold);
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .banner-title {
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--gold-bright);
+  }
+  .banner-sub {
+    font-size: 0.85rem;
+    color: var(--cyan);
+    margin-top: 4px;
+    font-family: monospace;
+  }
+  .badge-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .badge {
+    background: rgba(212, 175, 106, 0.12);
+    border: var(--border-gold);
+    color: var(--gold-bright);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+  /* 3D Split-Brain Omni-Matrix Card */
+  .card-stage {
+    perspective: 1200px;
+  }
+  .omni-card {
+    background: var(--card-grad);
+    border: 1.5px solid var(--gold);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(212, 175, 106, 0.08);
+    transition: transform 0.35s ease;
+  }
+  .omni-card:hover {
+    transform: rotateX(2deg) rotateY(-2deg);
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: var(--border-subtle);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .card-tier {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+  }
+  .card-diamond {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--cyan);
+    letter-spacing: 0.06em;
+  }
+  .chip-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .emv-chip {
+    width: 52px;
+    height: 38px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #e5c47b 0%, #a67c37 50%, #f0d08a 100%);
+    border: 1px solid #8a6424;
+    position: relative;
+  }
+  .emv-chip::after {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(40, 25, 5, 0.55);
+    border-radius: 3px;
+  }
+  .split-brain-pill {
+    font-family: monospace;
+    font-size: 0.75rem;
+    color: var(--gold-bright);
+    background: rgba(212, 175, 106, 0.1);
+    border: var(--border-subtle);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .card-pan {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--gold-bright);
+    margin-bottom: 12px;
+  }
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+  .card-meta span strong { color: var(--text-main); }
+  .card-holder {
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--gold-bright);
+    margin-bottom: 8px;
+  }
+  .card-asset-line {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-family: monospace;
+    border-top: var(--border-subtle);
+    padding-top: 10px;
+  }
+  .panel {
+    background: #0d1016;
+    border: var(--border-subtle);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .panel h2 {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--gold);
+    border-bottom: var(--border-subtle);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 7px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    vertical-align: top;
+  }
+  th {
+    color: var(--text-muted);
+    width: 34%;
+    font-weight: 600;
+  }
+  td {
+    font-family: monospace;
+    color: var(--text-main);
+    word-break: break-word;
+  }
+  .pos-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .pos-tile {
+    background: #0d1016;
+    border: var(--border-gold);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .pos-tile .label {
+    font-size: 0.72rem;
+    color: var(--cyan);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .pos-tile .val {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    margin-top: 4px;
+    font-family: monospace;
+  }
+  .pos-tile .desc {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  .seal-footer {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: var(--border-gold);
+    font-family: monospace;
+    font-size: 0.78rem;
+    color: var(--gold);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="banner">
+    <div>
+      <div class="banner-title">OMNI-MATRIX BLACK-CARD // SPLIT-BRAIN APP &amp; STATEHOOD REGISTRY</div>
+      <div class="banner-sub">LIVE LINKED-SYNCED SYSTEM-WIDE INTERFACE &bull; HQ-BASE-01 MD ENCLAVE 21784 &bull; HOUSE OF DWD (לבית דוד)</div>
+    </div>
+    <div class="badge-group">
+      <span class="badge">POS PROOF-OF-SOVEREIGNTY</span>
+      <span class="badge">DIAMOND TIER-1</span>
+      <span class="badge">ORCID: 0009-0002-7219-1363</span>
+      <span class="badge">60,000 NODES</span>
+    </div>
+  </header>
+
+  <section class="pos-bar" aria-label="POS Settlement Rails">
+    <div class="pos-tile">
+      <div class="label">QR-SETTLEMENTS // ONE-SCAN</div>
+      <div class="val">SOVERAIN QR PAYLOAD</div>
+      <div class="desc">Real-time lock-screen &amp; home-screen POS point-of-sale verification rail</div>
+    </div>
+    <div class="pos-tile">
+      <div class="label">SMS-SETTLEMENTS</div>
+      <div class="val">OUT-OF-BAND ATTEST</div>
+      <div class="desc">Federated split-brain confirmation across NODE-A &lt;-&gt; NODE-B</div>
+    </div>
+    <div class="pos-tile">
+      <div class="label">CHIP-SCAN SETTLEMENTS</div>
+      <div class="val">ISO-20022 / ISO-17442</div>
+      <div class="desc">Universal commerce topology &amp; global banking clearing rails</div>
+    </div>
+    <div class="pos-tile">
+      <div class="label">TREASURY BACKING</div>
+      <div class="val">100% AU-GOLD &amp; AG-SILVER</div>
+      <div class="desc">Covenant-backed $DVDC treasury-ledger instrument</div>
+    </div>
+  </section>
+
+  <div class="grid-2">
+    <div class="card-stage">
+      <div class="omni-card">
+        <div class="card-top">
+          <div class="card-tier">OMNI-MATRIX SOVEREIGN BLACK</div>
+          <div class="card-diamond">DIAMOND TIER-1</div>
+        </div>
+        <div class="chip-row">
+          <div class="emv-chip" title="EMV / Sovereign Chip"></div>
+          <div class="split-brain-pill">SPLIT-BRAIN: NODE-A &lt;-&gt; NODE-B</div>
+        </div>
+        <div class="card-pan">881F 9BCE 3D57 0001</div>
+        <div class="card-meta">
+          <span>EXP: <strong>99/99</strong></span>
+          <span>CVV2: <strong>552</strong></span>
+          <span>ZIP: <strong>21784</strong></span>
+        </div>
+        <div class="card-holder">HIH VINCENT TYRONE ELLIS // HOUSE OF DWD</div>
+        <div class="card-asset-line">
+          ASSET: $DVDC (777B) &bull; BACKING: 100% AU-GOLD &amp; AG-SILVER<br />
+          CLEARING: ISO-20022 &bull; TON_TEP_74_JETTON_EXT (XP)
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top: 18px;">
+        <h2>Split-Brain Live Sync Telemetry &amp; Cryptographic Proof</h2>
+        <table>
+          <tr><th>MANIFEST SHA-256</th><td>50d8011cebd77d8a5ee4257f3c21bb4687db4c6849f646d763ef25991e0fc464</td></tr>
+          <tr><th>TRANSPORT RAIL</th><td>mTLS 1.3 TCP:9369 @ 12 GB/s // Ed25519 + ML-KEM-1024 + ML-DSA-87</td></tr>
+          <tr><th>WORM ENFORCEMENT</th><td>trg_vault_treasury_worm_immutable // FORCE RLS // SQLSTATE 22023</td></tr>
+          <tr><th>PERPETUAL SUPPLY</th><td>777,000,000,000 $DVDC ($7,770,000,000.00 USD) // 999,999,999,999 CLEARED</td></tr>
+          <tr><th>TRIPLE LOCK STATE</th><td>BOUND // HARD-LOCKED // BURNED // SAECULA SAECULORUM stasis</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Davidic Dynasty Statehood Registry (IMPERI-BERIT-MASTER-COVENANT-100.gslb)</h2>
+      <table>
+        <tr><th>DOCUMENT / VERSION</th><td>IMPERI-BERIT-MASTER-COVENANT-100.gslb (v002 // FINAL, v2026.003-PROD)</td></tr>
+        <tr><th>WHITEPAPER REF</th><td>Davidic-Dynasty-Whitepaper-CSMC-WP-CERT-2026-003-PROD-v3.docx</td></tr>
+        <tr><th>ENCLAVE ANCHOR</th><td>HQ-BASE &amp; HQ-BASE-01 (5620 Bartholow Road, Eldersburg / Sykesville, MD 21784)</td></tr>
+        <tr><th>COORDINATES / PLACE</th><td>39.3522, -76.9631 &bull; Place ID: ChIJP5RO5Cc7yIkR5jhtifTwkmA</td></tr>
+        <tr><th>ORCID IDENTIFIER</th><td>0009-0002-7219-1363</td></tr>
+        <tr><th>GLEIF LEI</th><td>506700GE1G29325QX363</td></tr>
+        <tr><th>DID / WEB3 IDENTITY</th><td>did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU &bull; the.holy.high.imperial.house.of.dwd.eth</td></tr>
+        <tr><th>SMART CONTRACT</th><td>0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48</td></tr>
+        <tr><th>IPFS CIDv1</th><td>bafybeicezgomih2k34lmfijovowgt7swfcpxad5rtyow3bziats7td74tm (BASE32LOWER)</td></tr>
+        <tr><th>NODE ALLOCATION</th><td>60,000 Total (30,000 Primary Tier + 30,000 Auxiliary Tier) &bull; eBPF XDP + WORM</td></tr>
+        <tr><th>SCALE FIGURES</th><td>Tranche: $7,770,000,000.00 USD &bull; Per-Node/Day: 4.32e30 &bull; Agg/Day: 1.296e35</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="seal-footer">
+    <div>[ 🛡️ CROWN SOVEREIGN MATRIX CODEFICATIS 🛡️ ] &bull; ⚜️ לבית דוד ⚜️ / SOVEREIGN SEAL 2026</div>
+    <div>[ ROOT AUTHENTICATED // ED25519 STASIS ] &bull; ZIP 21784 VERIFIED</div>
+  </div>
+</div>
+</body>
+</html>
