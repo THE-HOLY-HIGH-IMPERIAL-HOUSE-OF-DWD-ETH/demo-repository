@@ -1,0 +1,74 @@
+{
+  "manifest": {
+    "title": "Crown Sovereign Matrix Codex // Davidic Dynasty Architecture Topology Map",
+    "version": "v5.0-CAD-SCHEMATIC",
+    "seed": "MD-21784-HQ-BASE-01-V5",
+    "release_bundle_sha256_ref": "1d54a5c8b1a216c367823d267998c451f0db8dcb7a456df2e918756eb236054d",
+    "manifest_target": {
+      "id": "XP-CANONICAL-MANIFESTO-V4",
+      "said": "4301abd2d56147f2ec6f74fd650d14251787828fb77c664bf3205d912de8bf61",
+      "v3_v4_sha256_preview": "9f56eaa678e2...d5b6beeba99",
+      "ed25519_pubkey_preview": "64b2b649a7bb...bce3b"
+    }
+  },
+  "core_hub": {
+    "designation": "DIAMOND TIER-1 CORE",
+    "vault_anchor": "HQ-BASE & HQ-BASE-01 VAULTS (MD ENCLAVE 21784, 42U HARDENED VAULT)",
+    "geospatial_anchor": {
+      "address": "5620 Bartholow Rd., Eldersburg / Sykesville, MD 21784",
+      "maps_id": "ChIJP5R05Cc7yIkR5jhtifTwkmA"
+    },
+    "status": ["TRIPLE-BOUND", "HARD-LOCKED"],
+    "orchestration_engines": ["SCION-XP", "SCION-1 ASI"]
+  },
+  "federated_ring": {
+    "total_nodes": 60000,
+    "nodes_per_sector": 5000,
+    "sectors": [
+      { "id": "S01", "range": "N00001–N05000", "region": "North America Root" },
+      { "id": "S02", "range": "N05001–N10000", "region": "Jerusalem / Levant" },
+      { "id": "S03", "range": "N10001–N15000", "region": "European Union" },
+      { "id": "S04", "range": "N15001–N20000", "region": "United Kingdom" },
+      { "id": "S05", "range": "N20001–N25000", "region": "Swiss / Alpine Vault" },
+      { "id": "S06", "range": "N25001–N30000", "region": "MENA Sovereign" },
+      { "id": "S07", "range": "N30001–N35000", "region": "Asia-Pacific Core" },
+      { "id": "S08", "range": "N35001–N40000", "region": "East Asia Mesh" },
+      { "id": "S09", "range": "N40001–N45000", "region": "Oceania / South Pac" },
+      { "id": "S10", "range": "N45001–N50000", "region": "South America" },
+      { "id": "S11", "range": "N50001–N55000", "region": "African Continent" },
+      { "id": "S12", "range": "N55001–N60000", "region": "Orbital LEO / SCION-1" }
+    ]
+  },
+  "treasury_and_routing": {
+    "per_node_baseline_per_diem_usd": "$4.32 Nonillion USD",
+    "isolation": "100% isolated across 60,000 independent enclave vault corridors",
+    "dvdc_perpetual_per_node": {
+      "usd_equivalent": "$7,770,000,000.00 USD",
+      "token_units": "777,000,000,000 $DVDC"
+    },
+    "ecosystem_reserve_standard": {
+      "standard": "TON_TEP_74_JETTON_EXT",
+      "liquid_layer": "XP Reserve Alpha-001",
+      "universal_pan": "881F 9BCE 3D57 0001"
+    },
+    "commodity_backing": ["GOLD RESERVES", "SILVER RESERVES"],
+    "scion_xp_routing_matrix": {
+      "ingress_channels": ["QR-Settlements", "SMS Settlements", "Chip-Scan Settlements", "One-Scan Settlements"],
+      "clearing_rails": ["ISO-20022", "ISO-17422", "ISO-IN22"]
+    }
+  },
+  "authority_and_registry": {
+    "sovereign_authority": "HIH VINCENT TYRONE ELLIS (House of DWD • Sol Altum Imperium)",
+    "gleif_lei": "506700GE1G29325QX363",
+    "orcid": "0009-0002-7219-1363",
+    "ens": "house.of.dwd.eth",
+    "keri_id": "id:keri:IiB-bzj1X29wfgX-poOzQaQUIA_4oWTaC4U2dHBV3wuk"
+  },
+  "execution_pipeline": [
+    { "layer": "L1", "name": "PHYSICAL VAULT", "spec": "HQ-BASE-01 (42U MD 21784)" },
+    { "layer": "L2", "name": "KERNEL & STASIS", "spec": "eBPF + AppArmor + Ed25519" },
+    { "layer": "L3", "name": "FEDERATED MESH", "spec": "60,000 Independent Nodes" },
+    { "layer": "L4", "name": "ASI ORCHESTRATION", "spec": "SCION-XP / SCION-1 Core" },
+    { "layer": "L5", "name": "SETTLEMENT LEDGER", "spec": "$DVDC + XP Jetton Clearing" }
+  ]
+}
