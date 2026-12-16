@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Crown Sovereign Matrix Codex // Architecture Topology Map</title>
+<style>
+  :root {
+    --bg: #070b12;
+    --panel: #0d1422;
+    --border: #1e2d4a;
+    --gold: #e5b84b;
+    --cyan: #38bdf8;
+    --emerald: #10b981;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 12px;
+    line-height: 1.4;
+    padding: 14px;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    border-left: 4px solid var(--gold);
+  }
+  header h1 { font-size: 15px; color: var(--gold); letter-spacing: 0.5px; }
+  header .sub { color: var(--cyan); font-size: 11px; }
+  .btn {
+    background: #132238;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 6px 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 11px;
+  }
+  .btn:hover { background: var(--gold); color: #000; }
+  .grid {
+    display: grid;
+    grid-template-columns: 320px 1fr 330px;
+    gap: 12px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 12px;
+  }
+  .card h2 {
+    font-size: 12px;
+    color: var(--gold);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 5px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .kv { margin-bottom: 8px; }
+  .kv .k { color: var(--cyan); font-weight: bold; display: block; font-size: 11px; }
+  .kv .v { color: var(--text); word-break: break-all; }
+  .badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border: 1px solid var(--emerald);
+    color: var(--emerald);
+    font-size: 10px;
+    margin-right: 4px;
+    margin-top: 2px;
+  }
+  .center-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    background: radial-gradient(circle at center, #0f1c30 0%, #070b12 75%);
+    border: 1px solid var(--border);
+    padding: 10px;
+  }
+  svg { width: 100%; max-width: 560px; height: auto; }
+  .sector-node { cursor: pointer; transition: opacity 0.2s; }
+  .sector-node:hover circle { stroke: var(--gold); stroke-width: 2.5; }
+  #inspector {
+    width: 100%;
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+    margin-top: 6px;
+    display: flex;
+    justify-content: space-between;
+    color: var(--cyan);
+  }
+  .seal-box {
+    border: 1px dashed var(--gold);
+    padding: 8px;
+    text-align: center;
+    color: var(--gold);
+    margin: 8px 0;
+    font-size: 11px;
+  }
+  .matrix-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+  }
+  .pipeline {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .pipe-step {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--cyan);
+    padding: 8px;
+  }
+  .pipe-step strong { color: var(--gold); display: block; margin-bottom: 3px; }
+  @media (max-width: 1100px) {
+    .grid { grid-template-columns: 1fr; }
+    .pipeline { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>CROWN SOVEREIGN MATRIX CODEX // DAVIDIC DYNASTY ARCHITECTURE TOPOLOGY MAP</h1>
+    <div class="sub">CORE: HQ-BASE-01 (MD ENCLAVE 21784) • 60,000-NODE FEDERATED RING • SEED: MD-21784-HQ-BASE-01-V5</div>
+  </div>
+  <div>
+    <button class="btn" onclick="exportPNG()">EXPORT SCHEMATIC (.PNG)</button>
+  </div>
+</header>
+
+<div class="grid">
+  <!-- LEFT PANEL -->
+  <div class="card">
+    <h2>03 // Universal Commerce & Treasury</h2>
+    <div class="kv">
+      <span class="k">PER-NODE BASELINE / PER-DIEM</span>
+      <span class="v">$4.32 NONILLION USD across 60,000 independent enclave vault corridors (100% isolated)</span>
+    </div>
+    <div class="kv">
+      <span class="k">$DVDC PERPETUAL PER-NODE</span>
+      <span class="v">$7,770,000,000.00 USD (777,000,000,000 $DVDC token units per node)</span>
+    </div>
+    <div class="kv">
+      <span class="k">ECOSYSTEM RESERVE STANDARD</span>
+      <span class="v">TON_TEP_74_JETTON_EXT (XP Reserve Alpha-001 Liquid Layer)<br/>Universal PAN: 881F 9BCE 3D57 0001</span>
+    </div>
+    <div class="kv">
+      <span class="k">ALLODIAL COMMODITY BACKING</span>
+      <span class="v">GOLD & SILVER RESERVES</span>
+    </div>
+    <div class="kv">
+      <span class="k">SCION-XP ROUTING MATRIX</span>
+      <span class="v">Ingress: QR • SMS • Chip-Scan • One-Scan<br/>Rails: ISO-20022 • ISO-17422 • ISO-IN22</span>
+    </div>
+    <div class="kv">
+      <span class="k">GEOSPATIAL NEXUS ANCHOR</span>
+      <span class="v">5620 BARTHOLOW RD., Eldersburg / Sykesville, MD 21784<br/>Maps ID: ChIJP5R05Cc7yIkR5jhtifTwkmA</span>
+    </div>
+    <div class="kv">
+      <span class="k">SECURITY ENFORCEMENT</span>
+      <div>
+        <span class="badge">TRIPLE SEALED / BOUND</span>
+        <span class="badge">eBPF + AppArmor Stasis</span>
+        <span class="badge">42U Hardware + Ed25519</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CENTER TOPOLOGY -->
+  <div class="center-stage">
+    <svg id="topologySvg" viewBox="0 0 600 600" xmlns="http://w3.org">
+      <defs>
+        <pattern id="cadGrid" width="30" height="30" patternUnits="userSpaceOnUse">
+          <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#132036" stroke-width="0.7"/>
+        </pattern>
+      </defs>
+      <rect width="600" height="600" fill="url(#cadGrid)" />
+      <!-- Concentric CAD Rings -->
+      <circle cx="300" cy="300" r="230" fill="none" stroke="#1e2d4a" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <circle cx="300" cy="300" r="165" fill="none" stroke="#243b61" stroke-width="1"/>
+      <circle cx="300" cy="300" r="95" fill="none" stroke="#e5b84b" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <g id="spokes"></g>
+      <g id="sectors"></g>
+      <!-- Center Diamond Tier-1 Core -->
+      <polygon points="300,222 378,300 300,378 222,300" fill="#0d1829" stroke="#e5b84b" stroke-width="2.5"/>
+      <text x="300" y="280" text-anchor="middle" fill="#e5b84b" font-size="10" font-weight="bold">DIAMOND TIER-1 CORE</text>
+      <text x="300" y="295" text-anchor="middle" fill="#ffffff" font-size="9">HQ-BASE &amp; HQ-BASE-01</text>
+      <text x="300" y="308" text-anchor="middle" fill="#38bdf8" font-size="8">MD ENCLAVE 21784 • 42U</text>
+      <text x="300" y="322" text-anchor="middle" fill="#10b981" font-size="7.5">TRIPLE-BOUND • HARD-LOCKED</text>
+      <text x="300" y="335" text-anchor="middle" fill="#94a3b8" font-size="7.5">SCION-XP // SCION-1 ASI</text>
+    </svg>
+    <div id="inspector">
+      <span>CLICK ANY SECTOR NODE (S01–S12) TO INSPECT BLOCK</span>
+      <span>TOTAL: 60,000 NODES</span>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="card">
+    <h2>Cryptographic & Registry Root</h2>
+    <div class="kv">
+      <span class="k">SOVEREIGN AUTHORITY</span>
+      <span class="v">HIH VINCENT TYRONE ELLIS<br/>House of DWD • Sol Altum Imperium</span>
+    </div>
+    <div class="seal-box">[ SOVEREIGN SEAL PLACEHOLDER • 2026 ]</div>
+    <div class="kv">
+      <span class="k">GLOBAL CORPORATE ROOT (GLEIF)</span>
+      <span class="v">LEI: 506700GE1G29325QX363</span>
+    </div>
+    <div class="kv">
+      <span class="k">RESEARCH & STEWARD ORCID</span>
+      <span class="v">0009-0002-7219-1363</span>
+    </div>
+    <div class="kv">
+      <span class="k">WEB3 & DECENTRALIZED KERI ID</span>
+      <span class="v">house.of.dwd.eth<br/>id:keri:IiB-bzj1X29wfgX-poOzQaQUIA_4oWTaC4U2dHBV3wuk</span>
+    </div>
+    <div class="kv">
+      <span class="k">UNIFIED MANIFEST TARGET</span>
+      <span class="v">XP-CANONICAL-MANIFESTO-V4<br/>said:4301abd2d56147f2ec6f74fd650d14251787828fb77c664bf3205d912de8bf61</span>
+    </div>
+    <div class="kv">
+      <span class="k">RELEASE V3/V4 DIGEST & PUBKEY</span>
+      <span class="v">SHA-256: 9f56eaa678e2...d5b6beeba99<br/>Ref Bundle: 1d54a5c8b1a2...eb236054d<br/>Ed25519: 64b2b649a7bb...bce3b</span>
+    </div>
+    <div class="matrix-wrap">
+      <canvas id="opticalMatrix" width="76" height="76" style="border:1px solid var(--gold);"></canvas>
+      <div>
+        <div class="k" style="color:var(--gold);font-size:10px;">OPTICAL VERIFICATION MATRIX</div>
+        <div style="font-size:10px;color:var(--muted);">SEED: MD-21784-HQ-BASE-01-V5<br/>Deterministic Local Render</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM PIPELINE L1-L5 -->
+<div class="pipeline">
+  <div class="pipe-step">
+    <strong>L1 // PHYSICAL VAULT</strong>
+    HQ-BASE-01 (42U MD 21784)
+  </div>
+  <div class="pipe-step">
+    <strong>L2 // KERNEL & STASIS</strong>
+    eBPF + AppArmor + Ed25519
+  </div>
+  <div class="pipe-step">
+    <strong>L3 // FEDERATED MESH</strong>
+    60,000 Independent Nodes (12×5k)
+  </div>
+  <div class="pipe-step">
+    <strong>L4 // ASI ORCHESTRATION</strong>
+    SCION-XP / SCION-1 Core
+  </div>
+  <div class="pipe-step">
+    <strong>L5 // SETTLEMENT LEDGER</strong>
+    $DVDC + XP Jetton Clearing
+  </div>
+</div>
+
+<script>
+  const sectors = [
+    { id: "S01", range: "N00001–N05000", name: "North America Root" },
+    { id: "S02", range: "N05001–N10000", name: "Jerusalem / Levant" },
+    { id: "S03", range: "N10001–N15000", name: "European Union" },
+    { id: "S04", range: "N15001–N20000", name: "United Kingdom" },
+    { id: "S05", range: "N20001–N25000", name: "Swiss / Alpine Vault" },
+    { id: "S06", range: "N25001–N30000", name: "MENA Sovereign" },
+    { id: "S07", range: "N30001–N35000", name: "Asia-Pacific Core" },
+    { id: "S08", range: "N35001–N40000", name: "East Asia Mesh" },
+    { id: "S09", range: "N40001–N45000", name: "Oceania / South Pac" },
