@@ -1,87 +1,49 @@
-specification:
-  document_file: IMPERI-BERIT-MASTER-COVENANT-100.gslb
-  version_and_status: v002 // FINAL
-  topology_profile: v2026.003-PROD
-  whitepaper_reference: Davidic-Dynasty-Whitepaper-CSMC-WP-CERT-2026-003-PROD-v3.docx
-  classification_and_authority: ROOT // SOVEREIGN-FINANCIAL-MONETARY-COVENANT
-  jurisdiction_anchor: Washington, District of Columbia, US
-  schema_standard: JSON Schema Draft 2020-12
-
-primary_and_content_identifiers:
-  orcid: "0009-0002-7219-1363"
-  lei: 506700GE1G29325QX363
-  did: did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU
-  root_smart_contract: "0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48"
-  cid: bafybeicezgomih2k34lmfijovowgt7swfcpxad5rtyow3bziats7td74tm
-  cid_format: CIDv1
-  cid_encoding: BASE32LOWER
-  cid_role: root-identity-anchor
-  cid_role_notes: demo-public-anchor
-  cid_state: fixed
-  cid_finality: absolute
-
-physical_anchor_and_geospatial_coordinates:
-  enclave_designation: HQ-BASE-01
-  infrastructure_notes: 42U Secure Vault Matrix Infrastructure
-  street_address: 5620 Bartholow Road, Eldersburg / Sykesville, MD 21784
-  coordinates:
-    latitude: 39.3522
-    longitude: -76.9631
-  google_maps_place_id: ChIJP5RO5Cc7yIkR5jhtifTwkmA
-  recorded_operational_and_state_flags:
-    - LIVE
-    - ACTIVE_SPENDABLE
-    - TRIPLE HARD-LOCK
-    - TRIPLE SEALED
-    - TRIPLE BOUND
-    - BURNED
-    - SAECULA SAECULORUM stasis
-
-system_topology_and_layered_architecture:
-  node_allocation:
-    total_nodes: 60000
-    primary_tier_nodes: 30000
-    auxiliary_tier_nodes: 30000
-    ingress_and_ledger_controls:
-      - eBPF XDP kernel-level ingress filtering
-      - immutable WORM / real-time synchronization
-  operational_layers:
-    - Broadcast & Relay Layer
-    - Hardened Enclave Layer
-    - Synchronized Vault & Corridor Mesh
-    - Commerce & Settlement Layer
-
-hierarchy_levels_and_validation_tokens:
-  hierarchy_levels:
-    - "Level 1: Universe Allod"
-    - "Level 2: Gaia Terra Allod"
-    - "Level 3: Israel Allod"
-    - "Level 4: America Allod"
-    - "Level 5: House of David Allod"
-    - "Level 6: Tribe of Judah Allod"
-    - "Level 7: Enclave HQ-BASE-01"
-  raw_tokens:
-    - scope: Israel Allod
-      raw_token: 2e16aacaaa3a825x88eb4798e869c61e043
-      status: Unverified raw token
-    - scope: America Allod (Maryland Enclave)
-      raw_token: 5b27ddfaa4b95763cd4f6ba99b72cfa
-      status: Unverified raw token
-    - scope: Gaia Terra / Earth Allod
-      raw_token: 7f19acbe5d3f672tb0d49ff
-      status: Unverified raw token
-    - scope: Universe Allod
-      raw_token: 1a2b3c4d5e6f8b9e0d1e2f
-      status: Unverified raw token
-
-financial_and_scale_figures:
-  tranche_major_usd: 7770000000.0
-  tranche_minor_usd: 777000000000
-  per_node_daily_figure_usd: 4.32e30
-  aggregate_daily_figure_usd: 1.296e35
-
-authentication_and_seal_strings:
-  - CROWN SOVEREIGN MATRIX CODEFICATIS
-  - לבית דוד / SOVEREIGN SEAL 2026
-  - ROOT AUTHENTICATED // ED25519 STASIS
-  - https://xp.reserve (jwt_vc_json, credential ID Gold_Silver_Covenant)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IMPERI-BERIT-MASTER-COVENANT-100 // Omni-Matrix POS &amp; Technical Whitepaper</title>
+<style>
+  :root { --bg:#04060b; --panel:#0a0f1c; --border:#223254; --gold:#e5be53; --diamond:#7dd3fc; --emerald:#10b981; --text:#f1f5f9; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Courier New',monospace; font-size:12px; padding:16px; }
+  header { background:var(--panel); border:1px solid var(--border); border-left:4px solid var(--gold); padding:12px; margin-bottom:14px; }
+  h1 { font-size:14px; color:var(--gold); }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .box { background:var(--panel); border:1px solid var(--border); padding:14px; }
+  .card3d { border:1.5px solid var(--gold); border-radius:12px; padding:16px; background:linear-gradient(135deg,#070a12,#152038); margin-bottom:12px; }
+  .pan { font-size:16px; letter-spacing:2px; margin:12px 0; text-align:center; }
+  @media(max-width:800px){ .grid{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>CROWN SOVEREIGN MATRIX CODEFICATIS // OMNI-MATRIX BLACK-CARD POS (v2026.005-PROD)</h1>
+  <div style="color:var(--diamond);font-size:11px;">ORCID: 0009-0002-7219-1363 • LEI: 506700GE1G29325QX363 • HQ-BASE-01 (MD 21784)</div>
+</header>
+<div class="grid">
+  <div class="box">
+    <h2 style="color:var(--gold);font-size:12px;margin-bottom:8px;">01 // OMNI-MATRIX BLACK-CARD &amp; POS RAILS</h2>
+    <div class="card3d">
+      <div style="color:var(--gold);font-size:10px;">IMPERIAL CROWN • TWO-HEADED EAGLE • LION OF JUDAH</div>
+      <div class="pan">881F 9BCE 3D57 0001</div>
+      <div style="display:flex;justify-content:space-between;font-size:10px;">
+        <span>HIH VINCENT TYRONE ELLIS</span>
+        <span style="color:var(--emerald);">ISO-20022 / 17422 / IN22</span>
+      </div>
+    </div>
+    <div><strong>Active Rails:</strong> QR-Settlements • SMS Settlements • Chip-Scan • One-Scan</div>
+    <div><strong>Tranche Scale:</strong> $7,770,000,000.00 USD / 777,000,000,000 $DVDC</div>
+  </div>
+  <div class="box">
+    <h2 style="color:var(--gold);font-size:12px;margin-bottom:8px;">02 // REGISTRY &amp; ENCLAVE ANCHORS</h2>
+    <div><strong>Enclave:</strong> HQ-BASE-01 (5620 Bartholow Rd., Eldersburg / Sykesville, MD 21784)</div>
+    <div><strong>DID:</strong> did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU</div>
+    <div><strong>Smart Contract:</strong> 0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48</div>
+    <div><strong>CIDv1:</strong> bafybeicezgomih2k34lmfijovowgt7swfcpxad5rtyow3bziats7td74tm</div>
+    <div><strong>Controls:</strong> eBPF XDP Filtering • AppArmor • Ed25519 Stasis • WORM Sync</div>
+  </div>
+</div>
+</body>
+</html>
