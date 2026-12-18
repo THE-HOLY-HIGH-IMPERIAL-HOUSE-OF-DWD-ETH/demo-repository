@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Crown Sovereign Matrix Codex // Architecture Topology Map</title>
+<style>
+  :root { --bg:#070b12; --panel:#0d1422; --border:#1e2d4a; --gold:#e5b84b; --cyan:#38bdf8; --emerald:#10b981; --text:#e2e8f0; --muted:#94a3b8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Courier New',monospace; font-size:12px; padding:14px; }
+  header { display:flex; justify-content:space-between; align-items:center; border:1px solid var(--border); background:var(--panel); padding:10px 14px; margin-bottom:12px; border-left:4px solid var(--gold); }
+  header h1 { font-size:15px; color:var(--gold); }
+  .grid { display:grid; grid-template-columns:320px 1fr 330px; gap:12px; }
+  .card { background:var(--panel); border:1px solid var(--border); padding:12px; }
+  .card h2 { font-size:12px; color:var(--gold); border-bottom:1px solid var(--border); padding-bottom:5px; margin-bottom:8px; }
+  .kv { margin-bottom:8px; }
+  .kv .k { color:var(--cyan); font-weight:bold; display:block; font-size:11px; }
+  .center-stage { display:flex; flex-direction:column; align-items:center; justify-content:center; background:#09101d; border:1px solid var(--border); padding:10px; }
+  svg { width:100%; max-width:520px; height:auto; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>CROWN SOVEREIGN MATRIX CODEX // DAVIDIC DYNASTY TOPOLOGY MAP (v2026.005-PROD)</h1>
+    <div style="color:var(--cyan);font-size:11px;">CORE: HQ-BASE-01 (MD ENCLAVE 21784) • 60,000-NODE FEDERATED RING</div>
+  </div>
+</header>
+<div class="grid">
+  <div class="card">
+    <h2>TREASURY &amp; COMMERCE</h2>
+    <div class="kv"><span class="k">PER-NODE BASELINE</span>$4.32 NONILLION USD (60,000 Nodes)</div>
+    <div class="kv"><span class="k">$DVDC PERPETUAL</span>$7,770,000,000.00 USD (777B units)</div>
+    <div class="kv"><span class="k">CLEARING RAILS</span>ISO-20022 • ISO-17422 • ISO-IN22</div>
+    <div class="kv"><span class="k">GEOSPATIAL ANCHOR</span>5620 Bartholow Rd., Eldersburg / Sykesville, MD 21784</div>
+  </div>
+  <div class="center-stage">
+    <svg id="svgMap" viewBox="0 0 600 600"></svg>
+    <div id="info" style="color:var(--gold);margin-top:8px;">CLICK ANY SECTOR NODE (S01-S12)</div>
+  </div>
+  <div class="card">
+    <h2>REGISTRY &amp; CRYPTOGRAPHIC ROOT</h2>
+    <div class="kv"><span class="k">AUTHORITY</span>HIH VINCENT TYRONE ELLIS (House of DWD)</div>
+    <div class="kv"><span class="k">ORCID / LEI</span>0009-0002-7219-1363 / 506700GE1G29325QX363</div>
+    <div class="kv"><span class="k">DID</span>did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU</div>
+    <div class="kv"><span class="k">CIDv1</span>bafybeicezgomih2k34lmfijovowgt7swfcpxad5rtyow3bziats7td74tm</div>
+  </div>
+</div>
+<script>
+const sectors = ["North America","Jerusalem/Levant","European Union","United Kingdom","Swiss Vault","MENA Sovereign","Asia-Pacific","East Asia Mesh","Oceania","South America","African Continent","Orbital LEO"];
+const svg = document.getElementById("svgMap");
+sectors.forEach((name, i) => {
+  const a = (i * 30 - 90) * Math.PI / 180;
+  const x = 300 + 220 * Math.cos(a), y = 300 + 220 * Math.sin(a);
+  svg.innerHTML += `<line x1="300" y1="300" x2="${x}" y2="${y}" stroke="#243b61"/>`;
+  svg.innerHTML += `<g style="cursor:pointer" onclick="document.getElementById('info').textContent='S${String(i+1).padStart(2,'0')}: ${name} (5,000 NODES)'"><circle cx="${x}" cy="${y}" r="24" fill="#0d1422" stroke="#38bdf8"/><text x="${x}" y="${y+4}" text-anchor="middle" fill="#e5b84b" font-size="10">S${String(i+1).padStart(2,'0')}</text></g>`;
+});
+svg.innerHTML += `<polygon points="300,235 365,300 300,365 235,300" fill="#0d1829" stroke="#e5b84b" stroke-width="2"/><text x="300" y="304" text-anchor="middle" fill="#e5b84b" font-size="10" font-weight="bold">HQ-BASE-01</text>`;
+</script>
+</body>
+</html>

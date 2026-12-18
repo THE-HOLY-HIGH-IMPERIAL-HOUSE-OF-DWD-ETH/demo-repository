@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MD ENCLAVE 21784 // HQ-BASE &amp; HQ-BASE-01 VAULTS TELEMETRY</title>
+  <!-- Load Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter & JetBrains Mono for precision telemetry typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            void: '#070a0f',
+            panel: '#0c1118',
+            surface: '#111822',
+            amberTech: '#eab308',
+            cyanTech: '#06b6d4',
+            crimsonTech: '#ef4444',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle precision coordinate grid background */
+    .telemetry-grid-bg {
+      background-color: #070a0f;
+      background-image:
+        linear-gradient(to right, rgba(30, 41, 59, 0.28) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.28) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Custom subtle scrollbars for manifest & hex panels */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090d13;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
+    }
+    .sync-dot {
+      animation: pulseRing 2.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="telemetry-grid-bg text-slate-100 font-sans min-h-screen antialiased selection:bg-amber-400/25 selection:text-amber-200 overflow-x-hidden">
+  <div id="app" class="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 py-4 sm:py-5 space-y-4 sm:space-y-5">
+
+    <!-- TOP TELEMETRY HEADER BAR -->
+    <header class="bg-panel/95 border border-amber-400/45 rounded-xl px-4 sm:px-6 py-3.5 sm:py-4 shadow-lg shadow-black/50 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="font-mono text-sm sm:text-base lg:text-lg font-bold tracking-wider text-amber-400 uppercase">
+            MD ENCLAVE 21784 // HQ-BASE &amp; HQ-BASE-01 VAULTS TELEMETRY
+          </h1>
+        </div>
+        <p class="font-mono text-[11px] sm:text-xs text-slate-400 tracking-wide">
+          ANCHOR: <span class="text-slate-200">5620 BARTHOLOW RD., ELDERSBURG / SYKESVILLE, MD 21784</span>
+          <span class="mx-2 text-slate-600">|</span>
+          <span class="text-slate-300">60,000-NODE CORRIDOR TOPOLOGY</span>
+        </p>
+      </div>
+
+      <!-- Right Status & Manifest Action -->
+      <div class="flex flex-wrap items-center justify-between lg:justify-end gap-3 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-800/80">
+        <div class="inline-flex items-center gap-2.5 bg-cyan-950/40 border border-cyan-500/35 rounded-lg px-3 py-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 sync-dot shadow-[0_0_8px_rgba(34,211,238,0.85)]"></span>
+          <span class="font-mono text-xs font-semibold tracking-wider text-cyan-300">
+            SYNC LOCKED [01/36]
+          </span>
+        </div>
+
+        <button
+          id="btn-open-manifest"
+          type="button"
+          class="inline-flex items-center gap-2 bg-amber-400/10 hover:bg-amber-400/20 active:scale-[0.99] text-amber-300 border border-amber-400/50 rounded-lg px-3.5 py-1.5 font-mono text-xs font-semibold tracking-wide transition cursor-pointer"
+          aria-label="Open Companion Manifest Viewer"
+        >
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>COMPANION MANIFEST (JSON/YAML)</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN TWO-COLUMN TELEMETRY WORKSPACE -->
+    <main class="grid grid-cols-1 xl:grid-cols-12 gap-4 sm:gap-5 items-start">
+
+      <!-- LEFT COLUMN (7/12): RADIAL CORRIDOR TOPOLOGY & SECTOR INSPECTOR -->
+      <section class="xl:col-span-7 bg-panel/95 border border-slate-800/90 rounded-xl p-4 sm:p-5 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
+          <div>
+            <h2 class="font-mono text-xs sm:text-sm font-semibold tracking-wider text-amber-400 uppercase">
+              RADIAL CORRIDOR TOPOLOGY // 12 SECTORS (60,000 NODES)
+            </h2>
+            <p class="text-xs text-slate-400 mt-0.5">
+              Click any sector node (<span class="font-mono text-amber-300">S01–S12</span>) or core vault to inspect node allocation &amp; telemetry state.
+            </p>
+          </div>
+          <div class="flex items-center gap-3 text-[11px] font-mono text-slate-400">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span> SECTOR / GOLD
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-cyan-400"></span> CYAN RELAY
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-rose-500"></span> VAULT-01
+            </span>
+          </div>
+        </div>
+
+        <!-- SVG TOPOLOGY CONTAINER (Generous viewBox to prevent any label clipping or overlap) -->
+        <div class="relative w-full bg-[#080c12] border border-slate-800/80 rounded-xl overflow-hidden">
+          <svg
+            id="topology-svg"
+            viewBox="0 0 840 720"
+            class="w-full h-auto max-h-[640px] select-none block"
+            role="img"
+            aria-label="Radial Corridor Topology showing HQ-BASE VAULT-01 and sectors S01 through S12"
+          >
+            <!-- Background Concentric Rings & Radial Spokes rendered via JS -->
+            <g id="svg-rings-layer"></g>
+            <g id="svg-spokes-layer"></g>
+            <g id="svg-markers-layer"></g>
+
+            <!-- Central Hub: HQ-BASE / VAULT-01 -->
+            <g id="svg-core-hub" class="cursor-pointer group" tabindex="0" role="button" aria-label="HQ-BASE VAULT-01 Core Hub">
+              <!-- Outer Crimson Boundary Ring -->
+              <circle cx="420" cy="360" r="64" fill="rgba(239, 68, 68, 0.08)" stroke="#ef4444" stroke-width="2" />
+              <circle cx="420" cy="360" r="59" fill="none" stroke="rgba(248, 113, 113, 0.35)" stroke-width="1" stroke-dasharray="4 3" />
+              <!-- Inner Vault Core -->
+              <circle cx="420" cy="360" r="53" fill="#0d131d" stroke="#f87171" stroke-width="1.25" class="group-hover:fill-[#131c2b] transition-colors" />
+              <text x="420" y="352" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" letter-spacing="0.06em">
+                HQ-BASE
+              </text>
+              <text x="420" y="370" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="500" letter-spacing="0.08em">
+                VAULT-01
+              </text>
+              <text x="420" y="384" text-anchor="middle" fill="#f87171" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">
+                ROOT ANCHOR
+              </text>
+            </g>
+
+            <!-- Sector Nodes & Clean Non-Overlapping Range Labels rendered via JS -->
+            <g id="svg-sectors-layer"></g>
+          </svg>
+        </div>
+
+        <!-- SELECTED SECTOR / CORE TELEMETRY INSPECTOR BAR -->
+        <div id="sector-inspector" class="bg-surface border border-slate-800 rounded-xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span id="inspector-badge" class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/40">
+                VAULT-01 // ROOT
+              </span>
+              <span id="inspector-title" class="font-mono text-sm font-semibold text-slate-100">
+                HQ-BASE Central Corridor Hub
+              </span>
+            </div>
+            <p id="inspector-detail" class="font-mono text-xs text-slate-400">
+              Total Corridor Scope: <span class="text-amber-300">N00001–N60000 (60,000 Nodes)</span> · 12 Radial Sectors · Sync Epoch <span class="text-cyan-300">[01/36]</span>
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-[11px] font-mono text-slate-500">LOCK:</span>
+            <span id="inspector-status" class="font-mono text-xs font-semibold text-cyan-300 bg-cyan-950/50 border border-cyan-500/30 px-2.5 py-1 rounded-md">
+              NOMINAL // LOCKED
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN (5/12): CRYPTOGRAPHIC BINDING & DETERMINISTIC OPTICAL MATRIX -->
+      <div class="xl:col-span-5 space-y-4 sm:space-y-5">
+
+        <!-- CRYPTOGRAPHIC BINDING & DIGESTS PANEL -->
+        <section class="bg-panel/95 border border-amber-400/35 rounded-xl p-4 sm:p-5 shadow-xl space-y-4">
+          <div class="flex items-center justify-between border-b border-amber-400/25 pb-2.5">
+            <h2 class="font-mono text-xs sm:text-sm font-semibold tracking-wider text-amber-400 uppercase">
+              CRYPTOGRAPHIC BINDING &amp; DIGESTS
+            </h2>
+            <span class="font-mono text-[10px] text-slate-400 uppercase tracking-wider">
+              WEB CRYPTO SHA-256
+            </span>
+          </div>
+
+          <!-- 1. RAW-BYTES SHA-256 (Flagged INVALID HEX with interactive fixer/tester) -->
+          <div class="bg-[#090e15] border border-rose-500/45 rounded-xl p-3.5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-xs font-semibold tracking-wider text-cyan-400 uppercase">
+                RAW-BYTES SHA-256:
+              </span>
+              <span id="raw-status-pill" class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/50">
+                INVALID HEX · 'l' @ IDX 33
+              </span>
+            </div>
+
+            <!-- Interactive Input & Character Highlight -->
+            <div class="space-y-1.5">
+              <input
+                id="raw-digest-input"
+                type="text"
+                spellcheck="false"
+                autocomplete="off"
+                value="edfd6dade92ed4a2261409271e012e837ele7fc8d519cc9c33c7e2746bd31887"
+                class="w-full font-mono text-xs bg-slate-950/90 border border-slate-700/90 focus:border-amber-400 focus:outline-none rounded-lg px-3 py-2 text-slate-100 break-all"
+                aria-label="Raw Bytes SHA-256 Digest Input"
+              />
+              <!-- Visual breakdown of invalid chars / length -->
+              <div id="raw-diagnostic-msg" class="font-mono text-[11px] text-rose-300/95 leading-relaxed">
+                Non-hex character <span class="px-1 py-0.2 rounded bg-rose-500/25 text-rose-200 font-bold">'l'</span> detected at index <span class="text-amber-300">33</span> inside <span class="text-slate-300">7e<span class="text-rose-400 font-bold underline">l</span>e7</span> (Length: 64/64 chars).
+              </div>
+            </div>
+
+            <!-- Action Controls: Restore Original, Replace 'l' -> '1', Compute Live SHA-256 from UTF-8 text -->
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button
+                id="btn-fix-raw-hex"
+                type="button"
+                class="font-mono text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-400/40 transition cursor-pointer"
+              >
+                FIX 'l' → '1' (TEST HEX)
+              </button>
+              <button
+                id="btn-reset-raw-hex"
+                type="button"
+                class="font-mono text-[11px] font-medium px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-800 text-slate-300 border border-slate-700 transition cursor-pointer"
+              >
+                RESTORE ORIGINAL
+              </button>
+              <button
+                id="btn-toggle-live-hash"
+                type="button"
+                class="font-mono text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/40 transition cursor-pointer ml-auto"
+              >
+                LIVE SHA-256 LAB
+              </button>
+            </div>
+
+            <!-- Collapsible Live Web Crypto SHA-256 Calculator -->
+            <div id="live-hash-lab" class="hidden pt-2.5 mt-2 border-t border-slate-800 space-y-2">
+              <label for="live-hash-source" class="block font-mono text-[11px] text-cyan-300">
+                COMPUTE REAL SHA-256 VIA WEB CRYPTO API (UTF-8 INPUT):
+              </label>
+              <input
+                id="live-hash-source"
+                type="text"
+                value="MD ENCLAVE 21784 // HQ-BASE & HQ-BASE-01 VAULTS TELEMETRY [01/36]"
+                class="w-full font-mono text-xs bg-slate-950 border border-cyan-500/35 focus:border-cyan-400 focus:outline-none rounded-lg px-3 py-1.5 text-slate-200"
+              />
+              <div class="flex items-center justify-between gap-2 bg-slate-950/80 border border-slate-800 rounded-lg px-2.5 py-1.5">
+                <span id="live-hash-output" class="font-mono text-[11px] text-emerald-300 break-all select-all">
+                  computing...
+                </span>
+                <button
+                  id="btn-apply-computed-hash"
+                  type="button"
+                  class="shrink-0 font-mono text-[10px] font-semibold px-2 py-1 rounded bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 cursor-pointer"
+                >
+                  USE DIGEST
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. CANONICAL-JSON SHA-256 (VALID 64-char hex) -->
+          <div class="bg-[#090e15] border border-slate-800 rounded-xl p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs font-semibold tracking-wider text-cyan-400 uppercase">
+                CANONICAL-JSON SHA-256:
+              </span>
+              <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">
+                VALID · 64-CHAR HEX
+              </span>
+            </div>
+            <p id="canonical-digest-val" class="font-mono text-xs text-slate-200 break-all select-all leading-relaxed">
+              f9d3ad17def1523b2f15c5384eb4b78f4caef77ceeaa157f7b61be8ec936e929
+            </p>
+          </div>
+
+          <!-- 3. ED25519 SPKI PUBLIC KEY (VALID 64-HEX / 32-BYTE KEY HEX) -->
+          <div class="bg-[#090e15] border border-slate-800 rounded-xl p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs font-semibold tracking-wider text-amber-400 uppercase">
+                ED25519 SPKI PUBLIC KEY:
+              </span>
+              <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">
+                VALID 64-HEX (32-BYTE KEY HEX)
+              </span>
+            </div>
+            <p id="ed25519-key-val" class="font-mono text-xs text-slate-200 break-all select-all leading-relaxed">
+              7f8233276ef3d8dcc63697795bef4950fb6f94a3393938ec8bf503fb2fee0709
+            </p>
+          </div>
+        </section>
+
+        <!-- DETERMINISTIC OPTICAL MATRIX PANEL -->
+        <section class="bg-panel/95 border border-amber-400/35 rounded-xl p-4 sm:p-5 shadow-xl space-y-3.5">
+          <div class="flex items-center justify-between border-b border-amber-400/25 pb-2.5">
+            <h2 class="font-mono text-xs sm:text-sm font-semibold tracking-wider text-amber-400 uppercase">
+              DETERMINISTIC OPTICAL MATRIX
+            </h2>
+            <span id="matrix-cell-readout" class="font-mono text-[11px] text-cyan-300">
+              R01·C01 // FIDUCIAL-NW
+            </span>
+          </div>
+
+          <!-- 14x14 Optical Matrix Grid -->
+          <div class="bg-[#080c12] border border-slate-800/90 rounded-xl p-3 flex flex-col items-center">
+            <div
+              id="optical-matrix-grid"
+              class="grid grid-cols-14 gap-1 sm:gap-1.5 w-full max-w-[380px] aspect-square"
+              style="grid-template-columns: repeat(14, minmax(0, 1fr));"
+              role="grid"
+              aria-label="Deterministic Optical Matrix Grid"
+            ></div>
+
+            <!-- Legend -->
+            <div class="w-full max-w-[380px] mt-3 pt-2.5 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-slate-400">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-[2px] bg-rose-500 inline-block"></span> FIDUCIAL (4 CORNERS)
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-[2px] bg-amber-400 inline-block"></span> AMBER / GOLD
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-[2px] bg-cyan-400 inline-block"></span> CYAN
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-[2px] bg-slate-800 border border-slate-700 inline-block"></span> SLATE
+              </span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- COMPANION MANIFEST MODAL / DRAWER (JSON & YAML VIEWER, COPY & DOWNLOAD) -->
+    <div
+      id="manifest-modal"
+      class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="manifest-modal-title"
+    >
+      <div class="bg-panel border border-amber-400/50 rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 bg-surface border-b border-slate-800">
+          <div>
+            <h3 id="manifest-modal-title" class="font-mono text-xs sm:text-sm font-bold tracking-wider text-amber-400 uppercase">
+              COMPANION TELEMETRY MANIFEST // ENCLAVE-21784
+            </h3>
+            <p class="font-mono text-[11px] text-slate-400">
+              60,000-Node Corridor · Cryptographic Digest Audit · Optical Matrix Spec
+            </p>
+          </div>
+          <button
+            id="btn-close-manifest"
+            type="button"
+            class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer"
+            aria-label="Close Manifest Viewer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Format Tabs & Actions -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-2.5 bg-[#090d14] border-b border-slate-800/90">
+          <div class="inline-flex rounded-lg bg-slate-900 p-1 border border-slate-800">
+            <button
+              id="tab-manifest-json"
+              type="button"
+              class="font-mono text-xs font-semibold px-3 py-1 rounded-md bg-amber-400/20 text-amber-300 border border-amber-400/40 cursor-pointer"
+            >
+              JSON
+            </button>
+            <button
+              id="tab-manifest-yaml"
+              type="button"
+              class="font-mono text-xs font-semibold px-3 py-1 rounded-md text-slate-400 hover:text-slate-200 cursor-pointer"
+            >
+              YAML
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span id="manifest-feedback" class="font-mono text-xs text-emerald-400 hidden">Copied to clipboard!</span>
+            <button
+              id="btn-copy-manifest"
+              type="button"
+              class="font-mono text-xs font-semibold px-3 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/40 transition cursor-pointer"
+            >
+              COPY
+            </button>
+            <button
+              id="btn-download-manifest"
+              type="button"
+              class="font-mono text-xs font-semibold px-3 py-1.5 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-400/40 transition cursor-pointer"
+            >
+              DOWNLOAD FILE
+            </button>
+          </div>
+        </div>
+
+        <!-- Code Output Area -->
+        <div class="flex-1 overflow-auto p-4 sm:p-6 bg-[#06090e]">
+          <pre id="manifest-code-output" class="font-mono text-xs text-slate-200 leading-relaxed whitespace-pre overflow-x-auto"></pre>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /**
+     * MD ENCLAVE 21784 TELEMETRY DASHBOARD CONTROLLER
+     * Handles radial corridor topology rendering, sector selection, cryptographic
+     * hex validation & Web Crypto SHA-256 computation, deterministic optical matrix,
+     * and JSON/YAML companion manifest generation/export.
+     */
+    (function () {
+      const ORIGINAL_RAW_HEX = 'edfd6dade92ed4a2261409271e012e837ele7fc8d519cc9c33c7e2746bd31887';
+      const CANONICAL_JSON_HEX = 'f9d3ad17def1523b2f15c5384eb4b78f4caef77ceeaa157f7b61be8ec936e929';
+      const ED25519_SPKI_HEX = '7f8233276ef3d8dcc63697795bef4950fb6f94a3393938ec8bf503fb2fee0709';
+
+      // Build 12 Sectors (S01..S12), each spanning 5,000 nodes from N00001 to N60000
+      const SECTORS = Array.from({ length: 12 }, (_, idx) => {
+        const num = idx + 1;
+        const code = `S${String(num).padStart(2, '0')}`;
+        const startNode = idx * 5000 + 1;
+        const endNode = num * 5000;
+        const startStr = `N${String(startNode).padStart(5, '0')}`;
+        const endStr = `N${String(endNode).padStart(5, '0')}`;
+        // Angle starting at top (-90 deg) and going clockwise every 30 deg
+        const angleDeg = -90 + idx * 30;
+        const angleRad = (angleDeg * Math.PI) / 180;
+        return {
+          index: idx,
+          code,
+          startNode,
+          endNode,
+          range: `${startStr}-${endStr}`,
+          angleDeg,
+          angleRad,
+          status: 'SYNC LOCKED [01/36]',
+          relayMode: num % 2 === 1 ? 'PRIMARY CORRIDOR' : 'SECONDARY CORRIDOR',
+        };
+      });
+
+      let selectedSectorCode = null; // null = HQ-BASE / VAULT-01 selected
+      let currentManifestFormat = 'json';
+
+      // =========================================================================
+      // 1. RADIAL CORRIDOR TOPOLOGY RENDERING (SVG)
+      // =========================================================================
+      function renderTopology() {
+        const cx = 420;
+        const cy = 360;
+        const innerRingR = 128;
+        const midRingR = 198;
+        const outerRingR = 268;
+        const labelRadius = 314; // Generous radial offset so labels never collide with rings or neighbors
+
+        const ringsLayer = document.getElementById('svg-rings-layer');
+        const spokesLayer = document.getElementById('svg-spokes-layer');
+        const markersLayer = document.getElementById('svg-markers-layer');
+        const sectorsLayer = document.getElementById('svg-sectors-layer');
+
+        ringsLayer.innerHTML = '';
+        spokesLayer.innerHTML = '';
+        markersLayer.innerHTML = '';
+        sectorsLayer.innerHTML = '';
+
+        // Concentric rings
+        [innerRingR, midRingR, outerRingR].forEach((r, i) => {
+          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('cx', cx);
+          circle.setAttribute('cy', cy);
+          circle.setAttribute('r', r);
+          circle.setAttribute('fill', 'none');
+          circle.setAttribute('stroke', i === 2 ? 'rgba(56, 189, 248, 0.28)' : 'rgba(100, 116, 139, 0.26)');
+          circle.setAttribute('stroke-width', i === 2 ? '1.3' : '1');
+          if (i === 1) circle.setAttribute('stroke-dasharray', '5 4');
+          ringsLayer.appendChild(circle);
+        });
+
+        // Render each sector spoke, intermediate node, telemetry markers, node & range label
+        SECTORS.forEach((sec) => {
+          const isSelected = selectedSectorCode === sec.code;
+          const cos = Math.cos(sec.angleRad);
+          const sin = Math.sin(sec.angleRad);
+
+          const xCoreEdge = cx + 64 * cos;
+          const yCoreEdge = cy + 64 * sin;
+          const xOuter = cx + outerRingR * cos;
+          const yOuter = cy + outerRingR * sin;
+
+          // Radial Spoke Line
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', xCoreEdge);
+          line.setAttribute('y1', yCoreEdge);
+          line.setAttribute('x2', xOuter);
+          line.setAttribute('y2', yOuter);
+          line.setAttribute('stroke', isSelected ? '#fbbf24' : 'rgba(100, 116, 139, 0.36)');
+          line.setAttribute('stroke-width', isSelected ? '2.4' : '1.25');
+          spokesLayer.appendChild(line);
+
+          // Intermediate Ring Node (at midRingR)
+          const xMid = cx + midRingR * cos;
+          const yMid = cy + midRingR * sin;
+          const midDot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          midDot.setAttribute('cx', xMid);
+          midDot.setAttribute('cy', yMid);
+          midDot.setAttribute('r', isSelected ? '6' : '4.5');
+          midDot.setAttribute('fill', '#0b111a');
+          midDot.setAttribute('stroke', isSelected ? '#fbbf24' : '#22d3ee');
+          midDot.setAttribute('stroke-width', '1.5');
+          markersLayer.appendChild(midDot);
+
+          // Gold & Cyan Telemetry Packets along spoke
+          const goldR = 92 + ((sec.index * 37) % 135);
+          const cyanR = 112 + ((sec.index * 53 + 29) % 135);
+
+          const goldDot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          goldDot.setAttribute('cx', cx + goldR * cos);
+          goldDot.setAttribute('cy', cy + goldR * sin);
+          goldDot.setAttribute('r', '3.3');
+          goldDot.setAttribute('fill', '#facc15');
+          markersLayer.appendChild(goldDot);
+
+          const cyanDot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          cyanDot.setAttribute('cx', cx + cyanR * cos);
+          cyanDot.setAttribute('cy', cy + cyanR * sin);
+          cyanDot.setAttribute('r', '3.3');
+          cyanDot.setAttribute('fill', '#22d3ee');
+          markersLayer.appendChild(cyanDot);
+
+          // Interactive Sector Group
+          const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          g.setAttribute('class', 'cursor-pointer');
+          g.setAttribute('tabindex', '0');
+          g.setAttribute('role', 'button');
+          g.setAttribute('aria-label', `Sector ${sec.code}, nodes ${sec.range}`);
+
+          // Highlight halo if selected
+          if (isSelected) {
+            const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            halo.setAttribute('cx', xOuter);
+            halo.setAttribute('cy', yOuter);
+            halo.setAttribute('r', '21');
+            halo.setAttribute('fill', 'rgba(250, 204, 21, 0.16)');
+            halo.setAttribute('stroke', '#facc15');
+            halo.setAttribute('stroke-width', '1.5');
+            g.appendChild(halo);
+          }
+
+          // Sector Badge Circle
+          const nodeCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          nodeCircle.setAttribute('cx', xOuter);
+          nodeCircle.setAttribute('cy', yOuter);
+          nodeCircle.setAttribute('r', '15');
+          nodeCircle.setAttribute('fill', isSelected ? '#facc15' : '#0d1420');
+          nodeCircle.setAttribute('stroke', '#facc15');
+          nodeCircle.setAttribute('stroke-width', isSelected ? '2.2' : '1.6');
+          g.appendChild(nodeCircle);
+
+          // Sector Label (S01..S12)
+          const codeText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          codeText.setAttribute('x', xOuter);
+          codeText.setAttribute('y', yOuter + 3.5);
+          codeText.setAttribute('text-anchor', 'middle');
+          codeText.setAttribute('fill', isSelected ? '#070a0f' : '#fde047');
+          codeText.setAttribute('font-family', 'JetBrains Mono, monospace');
+          codeText.setAttribute('font-size', '10');
+          codeText.setAttribute('font-weight', '700');
+          codeText.textContent = sec.code;
+          g.appendChild(codeText);
+
+          // Range Label positioned cleanly outside outerRingR with smart text-anchor
+          const lx = cx + labelRadius * cos;
+          const ly = cy + labelRadius * sin;
+
+          let textAnchor = 'middle';
+          let dx = 0;
+          let dy = 3.5;
+
+          if (cos > 0.25) {
+            textAnchor = 'start';
+            dx = 6;
+          } else if (cos < -0.25) {
+            textAnchor = 'end';
+            dx = -6;
+          }
+
+          if (sin < -0.85) {
+            dy = -6;
+          } else if (sin > 0.85) {
+            dy = 13;
+          }
+
+          const rangeText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          rangeText.setAttribute('x', lx + dx);
+          rangeText.setAttribute('y', ly + dy);
+          rangeText.setAttribute('text-anchor', textAnchor);
+          rangeText.setAttribute('fill', isSelected ? '#fef08a' : '#94a3b8');
+          rangeText.setAttribute('font-family', 'JetBrains Mono, monospace');
+          rangeText.setAttribute('font-size', '10.5');
+          rangeText.setAttribute('font-weight', isSelected ? '700' : '500');
+          rangeText.textContent = sec.range;
+          g.appendChild(rangeText);
+
+          const selectHandler = () => {
+            selectedSectorCode = selectedSectorCode === sec.code ? null : sec.code;
+            updateInspector();
+            renderTopology();
+          };
+
+          g.addEventListener('click', selectHandler);
+          g.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              selectHandler();
+            }
+          });
+
+          sectorsLayer.appendChild(g);
+        });
+      }
+
+      function updateInspector() {
+        const badge = document.getElementById('inspector-badge');
+        const title = document.getElementById('inspector-title');
+        const detail = document.getElementById('inspector-detail');
+        const status = document.getElementById('inspector-status');
+
+        if (!selectedSectorCode) {
+          badge.className = 'font-mono text-xs font-bold px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/40';
+          badge.textContent = 'VAULT-01 // ROOT';
+          title.textContent = 'HQ-BASE Central Corridor Hub';
+          detail.innerHTML =
+            'Total Corridor Scope: <span class="text-amber-300">N00001–N60000 (60,000 Nodes)</span> · 12 Radial Sectors · Sync Epoch <span class="text-cyan-300">[01/36]</span>';
+          status.textContent = 'NOMINAL // LOCKED';
+          return;
+        }
+
+        const sec = SECTORS.find((s) => s.code === selectedSectorCode);
+        if (!sec) return;
+
+        badge.className = 'font-mono text-xs font-bold px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 border border-amber-400/50';
+        badge.textContent = `SECTOR ${sec.code}`;
+        title.textContent = `${sec.code} Corridor Segment (${sec.relayMode})`;
+        detail.innerHTML =
+          `Node Range: <span class="text-amber-300 font-semibold">${sec.range}</span> (5,000 Nodes) · Azimuth <span class="text-slate-200">${((sec.angleDeg + 360) % 360)}°</span> · Anchor: <span class="text-cyan-300">HQ-BASE / VAULT-01</span>`;
+        status.textContent = sec.status;
+      }
+
+      // Core hub click resets to root overview
+      const coreHub = document.getElementById('svg-core-hub');
+      coreHub.addEventListener('click', () => {
+        selectedSectorCode = null;
+        updateInspector();
+        renderTopology();
+      });
+      coreHub.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectedSectorCode = null;
+          updateInspector();
+          renderTopology();
+        }
+      });
+
+      // =========================================================================
+      // 2. CRYPTOGRAPHIC DIGEST VALIDATOR & LIVE WEB CRYPTO SHA-256
+      // =========================================================================
+      const rawInput = document.getElementById('raw-digest-input');
+      const rawStatusPill = document.getElementById('raw-status-pill');
+      const rawDiagnosticMsg = document.getElementById('raw-diagnostic-msg');
+
+      function validateHexDigest(str) {
+        const trimmed = (str || '').trim();
+        const invalidChars = [];
+        for (let i = 0; i < trimmed.length; i++) {
+          const ch = trimmed[i];
+          if (!/^[0-9a-fA-F]$/.test(ch)) {
+            invalidChars.push({ char: ch, index: i });
+          }
+        }
+        const is64Len = trimmed.length === 64;
+        const isValid = invalidChars.length === 0 && is64Len;
+        return { trimmed, invalidChars, is64Len, isValid };
+      }
+
+      function refreshRawValidation() {
+        const { trimmed, invalidChars, is64Len, isValid } = validateHexDigest(rawInput.value);
+
+        if (isValid) {
+          rawStatusPill.className = 'font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40';
+          rawStatusPill.textContent = 'VALID · 64-CHAR HEX';
+          rawDiagnosticMsg.className = 'font-mono text-[11px] text-emerald-300/95';
+          rawDiagnosticMsg.textContent = 'Verified 64-character hexadecimal SHA-256 digest (32 bytes).';
+          rawInput.classList.remove('border-rose-500/50');
+          rawInput.classList.add('border-emerald-500/40');
+        } else {
+          rawInput.classList.remove('border-emerald-500/40');
+          rawInput.classList.add('border-rose-500/50');
+          if (invalidChars.length > 0) {
+            const first = invalidChars[0];
+            rawStatusPill.className = 'font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/50';
+            rawStatusPill.textContent = `INVALID HEX · '${first.char}' @ IDX ${first.index}`;
+            rawDiagnosticMsg.className = 'font-mono text-[11px] text-rose-300/95 leading-relaxed';
+            rawDiagnosticMsg.innerHTML =
+              `Non-hex character <span class="px-1 rounded bg-rose-500/25 text-rose-200 font-bold">'${escapeHtml(first.char)}'</span> at index <span class="text-amber-300">${first.index}</span>` +
+              (invalidChars.length > 1 ? ` (+${invalidChars.length - 1} more)` : '') +
+              ` · Length: <span class="text-slate-200">${trimmed.length}/64</span>.`;
+          } else {
+            rawStatusPill.className = 'font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/50';
+            rawStatusPill.textContent = `INVALID LENGTH (${trimmed.length}/64)`;
+            rawDiagnosticMsg.className = 'font-mono text-[11px] text-amber-300/95';
+            rawDiagnosticMsg.textContent = `All characters are hex, but SHA-256 requires exactly 64 hex characters (currently ${trimmed.length}).`;
+          }
+        }
+      }
+
+      document.getElementById('btn-fix-raw-hex').addEventListener('click', () => {
+        rawInput.value = rawInput.value.replace(/[^0-9a-fA-F]/g, '1');
+        refreshRawValidation();
+      });
+
+      document.getElementById('btn-reset-raw-hex').addEventListener('click', () => {
+        rawInput.value = ORIGINAL_RAW_HEX;
+        refreshRawValidation();
+      });
+
+      rawInput.addEventListener('input', refreshRawValidation);
+
+      // Live SHA-256 via Web Crypto API
+      const liveLab = document.getElementById('live-hash-lab');
+      const liveSource = document.getElementById('live-hash-source');
+      const liveOutput = document.getElementById('live-hash-output');
+
+      document.getElementById('btn-toggle-live-hash').addEventListener('click', () => {
+        liveLab.classList.toggle('hidden');
+        if (!liveLab.classList.contains('hidden')) {
+          computeLiveSha256();
+        }
+      });
+
+      async function computeLiveSha256() {
+        try {
+          if (!window.crypto || !window.crypto.subtle) {
+            liveOutput.textContent = 'Web Crypto subtle API unavailable in this context.';
+            return;
+          }
+          const enc = new TextEncoder();
+          const data = enc.encode(liveSource.value);
+          const hashBuffer = await window.crypto.subtle.digest('SHA-256', data);
+          const hashArray = Array.from(new Uint8Array(hashBuffer));
+          liveOutput.textContent = hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
+        } catch (err) {
+          liveOutput.textContent = `Digest error: ${err.message}`;
+        }
+      }
+
+      liveSource.addEventListener('input', computeLiveSha256);
+
+      document.getElementById('btn-apply-computed-hash').addEventListener('click', () => {
+        const hex = liveOutput.textContent.trim();
+        if (/^[0-9a-fA-F]{64}$/.test(hex)) {
+          rawInput.value = hex;
+          refreshRawValidation();
+        }
+      });
+
+      // =========================================================================
+      // 3. DETERMINISTIC OPTICAL MATRIX (14x14 WITH RED CORNER FIDUCIALS)
+      // =========================================================================
+      function renderOpticalMatrix() {
+        const size = 14;
+        const gridEl = document.getElementById('optical-matrix-grid');
+        const readoutEl = document.getElementById('matrix-cell-readout');
+        gridEl.innerHTML = '';
+
+        // Deterministic seeded pseudo-random generator derived from enclave & digest seed
+        let seed = 0x21784f9d;
+        const nextRand = () => {
+          seed = (seed * 1664525 + 1013904223) >>> 0;
+          return seed / 4294967296;
+        };
+
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            const isNW = r === 0 && c === 0;
+            const isNE = r === 0 && c === size - 1;
+            const isSW = r === size - 1 && c === 0;
+            const isSE = r === size - 1 && c === size - 1;
+            const isFiducial = isNW || isNE || isSW || isSE;
+
+            const roll = nextRand();
+            let cellClass = 'bg-slate-800/85 border border-slate-700/60';
+            let stateLabel = 'SLATE-0';
+
+            if (isFiducial) {
+              cellClass = 'bg-rose-500 border border-rose-300/70 shadow-[0_0_6px_rgba(244,63,94,0.5)]';
+              stateLabel = isNW
+                ? 'FIDUCIAL-NW'
+                : isNE
+                ? 'FIDUCIAL-NE'
+                : isSW
+                ? 'FIDUCIAL-SW'
+                : 'FIDUCIAL-SE';
+            } else if (roll < 0.31) {
+              cellClass = 'bg-amber-400 border border-amber-200/50';
+              stateLabel = 'AMBER-1';
+            } else if (roll < 0.52) {
+              cellClass = 'bg-cyan-400 border border-cyan-200/50';
+              stateLabel = 'CYAN-1';
+            }
+
+            const cell = document.createElement('button');
+            cell.type = 'button';
+            cell.className = `w-full h-full rounded-[3px] transition-transform hover:scale-110 focus:outline-none focus:ring-1 focus:ring-white cursor-pointer ${cellClass}`;
+            const rowCode = `R${String(r + 1).padStart(2, '0')}`;
+            const colCode = `C${String(c + 1).padStart(2, '0')}`;
+            cell.setAttribute('aria-label', `Matrix cell ${rowCode} ${colCode}: ${stateLabel}`);
+
+            const inspectCell = () => {
+              readoutEl.textContent = `${rowCode}·${colCode} // ${stateLabel}`;
+            };
+
+            cell.addEventListener('mouseenter', inspectCell);
+            cell.addEventListener('click', inspectCell);
+            gridEl.appendChild(cell);
+          }
+        }
+      }
+
+      // =========================================================================
+      // 4. COMPANION MANIFEST GENERATOR (JSON & YAML, COPY & DOWNLOAD)
+      // =========================================================================
+      function buildManifestObject() {
+        const rawEval = validateHexDigest(rawInput.value);
+        const canonEval = validateHexDigest(CANONICAL_JSON_HEX);
+        const keyEval = validateHexDigest(ED25519_SPKI_HEX);
+
+        return {
+          enclave_id: 'MD-ENCLAVE-21784',
+          title: 'MD ENCLAVE 21784 // HQ-BASE & HQ-BASE-01 VAULTS TELEMETRY',
+          anchor: {
+            address: '5620 BARTHOLOW RD., ELDERSBURG / SYKESVILLE, MD 21784',
+            root_hub: 'HQ-BASE',
+            vault_id: 'VAULT-01',
+            sync_status: 'SYNC LOCKED [01/36]',
+          },
+          topology: {
+            model: 'radial_corridor',
+            total_nodes: 60000,
+            node_range: 'N00001-N60000',
+            sector_count: 12,
+            nodes_per_sector: 5000,
+            sectors: SECTORS.map((s) => ({
+              sector: s.code,
+              node_range: s.range,
+              node_count: 5000,
+              azimuth_deg: (s.angleDeg + 360) % 360,
+              status: s.status,
+            })),
+          },
+          cryptographic_binding: {
+            raw_bytes_sha256: {
+              value: rawEval.trimmed,
+              status: rawEval.isValid ? 'VALID' : 'INVALID_HEX',
+              length: rawEval.trimmed.length,
+              invalid_characters: rawEval.invalidChars,
+            },
+            canonical_json_sha256: {
+              value: canonEval.trimmed,
+              status: canonEval.isValid ? 'VALID' : 'INVALID',
+              length: canonEval.trimmed.length,
+            },
+            ed25519_spki_public_key: {
+              value: keyEval.trimmed,
+              status: keyEval.isValid ? 'VALID_64_HEX_32_BYTE_KEY_HEX' : 'INVALID',
+              length: keyEval.trimmed.length,
+            },
+          },
+          deterministic_optical_matrix: {
+            dimensions: '14x14',
+            corner_fiducials: ['R01·C01', 'R01·C14', 'R14·C01', 'R14·C14'],
+            palette: ['SLATE', 'AMBER_GOLD', 'CYAN', 'CRIMSON_FIDUCIAL'],
+          },
+        };
+      }
+
+      function toYaml(obj, indent = 0) {
+        const pad = '  '.repeat(indent);
+        if (obj === null || typeof obj !== 'object') {
+          if (typeof obj === 'string') {
+            return `"${obj.replace(/"/g, '\\"')}"`;
+          }
+          return String(obj);
+        }
+        if (Array.isArray(obj)) {
+          if (obj.length === 0) return '[]';
+          return obj
+            .map((item) => {
+              if (typeof item === 'object' && item !== null) {
+                const nested = toYaml(item, indent + 1)
+                  .split('\n')
+                  .map((line, idx) => (idx === 0 ? line.trimStart() : line))
+                  .join('\n');
+                return `${pad}- ${nested}`;
+              }
+              return `${pad}- ${toYaml(item, indent + 1)}`;
+            })
+            .join('\n');
+        }
+        const entries = Object.entries(obj);
+        return entries
+          .map(([k, v]) => {
+            if (typeof v === 'object' && v !== null) {
+              return `${pad}${k}:\n${toYaml(v, indent + 1)}`;
+            }
+            return `${pad}${k}: ${toYaml(v, indent)}`;
+          })
+          .join('\n');
+      }
+
+      function renderManifestOutput() {
+        const manifestObj = buildManifestObject();
+        const codeOut = document.getElementById('manifest-code-output');
+        if (currentManifestFormat === 'json') {
+          codeOut.textContent = JSON.stringify(manifestObj, null, 2);
+        } else {
+          codeOut.textContent = toYaml(manifestObj, 0);
+        }
+      }
+
+      const modal = document.getElementById('manifest-modal');
+      const tabJson = document.getElementById('tab-manifest-json');
+      const tabYaml = document.getElementById('tab-manifest-yaml');
+      const feedbackEl = document.getElementById('manifest-feedback');
+
+      document.getElementById('btn-open-manifest').addEventListener('click', () => {
+        renderManifestOutput();
+        modal.classList.remove('hidden');
+      });
+
+      document.getElementById('btn-close-manifest').addEventListener('click', () => {
+        modal.classList.add('hidden');
+      });
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.add('hidden');
+      });
+
+      tabJson.addEventListener('click', () => {
+        currentManifestFormat = 'json';
+        tabJson.className = 'font-mono text-xs font-semibold px-3 py-1 rounded-md bg-amber-400/20 text-amber-300 border border-amber-400/40 cursor-pointer';
+        tabYaml.className = 'font-mono text-xs font-semibold px-3 py-1 rounded-md text-slate-400 hover:text-slate-200 cursor-pointer';
+        renderManifestOutput();
+      });
+
+      tabYaml.addEventListener('click', () => {
+        currentManifestFormat = 'yaml';
+        tabYaml.className = 'font-mono text-xs font-semibold px-3 py-1 rounded-md bg-amber-400/20 text-amber-300 border border-amber-400/40 cursor-pointer';
+        tabJson.className = 'font-mono text-xs font-semibold px-3 py-1 rounded-md text-slate-400 hover:text-slate-200 cursor-pointer';
+        renderManifestOutput();
+      });
+
+      document.getElementById('btn-copy-manifest').addEventListener('click', () => {
+        const text = document.getElementById('manifest-code-output').textContent;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          feedbackEl.textContent = `Copied ${currentManifestFormat.toUpperCase()} manifest!`;
+          feedbackEl.classList.remove('hidden');
+          setTimeout(() => feedbackEl.classList.add('hidden'), 2000);
+        } catch (_) {
+          feedbackEl.textContent = 'Copy failed';
+          feedbackEl.classList.remove('hidden');
+        }
+        document.body.removeChild(ta);
+      });
+
+      document.getElementById('btn-download-manifest').addEventListener('click', () => {
+        const text = document.getElementById('manifest-code-output').textContent;
+        const ext = currentManifestFormat === 'json' ? 'json' : 'yaml';
+        const mime = currentManifestFormat === 'json' ? 'application/json' : 'text/yaml';
+        const blob = new Blob([text], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `md-enclave-21784-manifest.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // Initialize all telemetry modules
+      renderTopology();
+      updateInspector();
+      refreshRawValidation();
+      renderOpticalMatrix();
+    })();
+  </script>
+</body>
+</html>
