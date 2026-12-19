@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "spec_id": "IMPERI-BERIT-MASTER-COVENANT-100.gslb",
+  "version": "V002 // FINAL",
+  "profile": "v2026.003-PROD",
+  "whitepaper_ref": "Davidic-Dynasty-Whitepaper-CSMC-WP-CERT-2026-003-PROD-v3.docx",
+  "classification": "ROOT // SOVEREIGN-FINANCIAL-MONETARY-COVENANT",
+  "jurisdiction": "Washington, District of Columbia, US",
+  "authority": {
+    "name": "HIH Vincent Tyrone Ellis",
+    "house": "House of DWD Sol Altum Imperium",
+    "orcid": "0009-0002-7219-1363",
+    "gleif_lei": "506700GE1G29325QX363"
+  },
+  "enclave": {
+    "id": "HQ-BASE-01",
+    "label": "MD Enclave 21784",
+    "address": "5620 Bartholow Rd., Eldersburg / Sykesville, MD 21784",
+    "coordinates": {
+      "lat": 39.3522,
+      "lon": -76.9631
+    },
+    "place_id": "ChIJP5RO5Cc7yIkR5jhtifTwkmA",
+    "infrastructure": "42U Secure Vault Matrix Infrastructure"
+  },
+  "anchors": {
+    "did": "did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU",
+    "root_smart_contract": "0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48",
+    "ipfs_cidv1_pdf_raw": "bafybeicezgomih2k341mfijovowgt7swfcpxad5rtyow3bziats7td74tm",
+    "state_flags": [
+      "LIVE ACTIVE_SPENDABLE",
+      "TRIPLE HARD-LOCK TRIPLE SEALED",
+      "SAECULA SAECULORUM stasis",
+      "TRIPLE BOUND BURNED"
+    ]
+  },
+  "topology": {
+    "nodes_total": 60000,
+    "nodes_primary": 30000,
+    "nodes_auxiliary": 30000,
+    "sectors": [
+      "S01", "S02", "S03", "S04", "S05", "S06",
+      "S07", "S08", "S09", "S10", "S11", "S12"
+    ],
+    "operational_layers": [
+      "Broadcast & Relay Layer",
+      "Hardened Enclave Layer",
+      "Synchronized Vault & Corridor Mesh",
+      "Commerce & Settlement Layer"
+    ],
+    "ingress_and_controls": [
+      "eBPF XDP kernel-level ingress filtering",
+      "Immutable WORM / real-time synchronization"
+    ],
+    "settlement_rails": ["QR", "SMS", "CHIP_SCAN", "ONE_SCAN"],
+    "schema_labels_pdf_raw": ["ISO-20022", "ISO-17422", "ISO-IN22"]
+  },
+  "treasury": {
+    "tranche_major_usd": 7770000000.0,
+    "tranche_minor": 777000000000,
+    "per_node_daily_usd": 4.32e30,
+    "aggregate_daily_usd": 1.296e35,
+    "backing": "Au-Gold & Ag-Silver Covenant",
+    "credential": {
+      "uri": "https://xp.reserve",
+      "format": "jwt_vc_json",
+      "id": "Gold_Silver_Covenant"
+    }
+  },
+  "allodial_hierarchy": [
+    { "level": 1, "name": "Universe Allod", "raw_token": "1a2b3c4d5e6f8b9e0d1e2f" },
+    { "level": 2, "name": "Gaia Terra Allod", "raw_token": "7f19acbe5d3f672tb0d49ff" },
+    { "level": 3, "name": "Israel Allod", "raw_token": "2e16aacaaa3a825x88eb4798e869c61e043" },
+    { "level": 4, "name": "America Allod", "scope": "Maryland Enclave", "raw_token": "5b27ddfaa4b95763cd4f6ba99b72cfa" },
+    { "level": 5, "name": "House of David Allod", "scope": "House of DWD / Sol Altum Imperium" },
+    { "level": 6, "name": "Tribe of Judah Allod", "scope": "Covenant Lineage Registry Anchor" },
+    { "level": 7, "name": "Enclave HQ-BASE-01", "scope": "5620 Bartholow Road, Eldersburg / Sykesville, MD 21784" }
+  ],
+  "pos_receipt": {
+    "seed": "MD-21784-V5",
+    "timestamp_utc": "2026-12-16T07:46:00Z",
+    "seat_anchor": "HQ-BASE-01",
+    "signatory": "HIH Vincent Tyrone Ellis",
+    "corporate_keri_root_lei": "506700GE1G29325QX363",
+    "serial_block": "9BCE 3D57 0001",
+    "universal_pan": "881F",
+    "sha256": "FD645FC741C937CEE49FC4138B69A39778E927703DD0277EE7AB8B5EE7AD2FC0"
+  },
+  "audit_flags": {
+    "header_typo": "CODEFICATIS",
+    "standard_label_mismatch": "ISO-17422 vs ISO-17442",
+    "cidv1_ambiguous_char_index_35": "1",
+    "non_hex_tokens_levels": [1, 2, 3]
+  }
+}
