@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HQ-BASE-01 VAULT | MD Enclave 21784 — Omni-Matrix Black-Card Interface</title>
+<style>
+  :root {
+    --bg-obsidian: #05070c;
+    --bg-panel: rgba(11, 16, 27, 0.86);
+    --bg-card-top: #141926;
+    --bg-card-bot: #07090f;
+    --gold-primary: #e8c468;
+    --gold-bright: #fae39c;
+    --gold-dim: rgba(232, 196, 104, 0.28);
+    --cyan-pulse: #38bdf8;
+    --cyan-dim: rgba(56, 189, 248, 0.22);
+    --emerald-ok: #34d399;
+    --crimson-seal: #f43f5e;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border-subtle: rgba(232, 196, 104, 0.22);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg-obsidian);
+    background-image:
+      radial-gradient(circle at 18% 20%, rgba(232, 196, 104, 0.08) 0%, transparent 42%),
+      radial-gradient(circle at 82% 80%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+      linear-gradient(rgba(232, 196, 104, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232, 196, 104, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  /* Top Control Bar */
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 28px;
+    background: rgba(7, 10, 18, 0.92);
+    border-bottom: 1px solid var(--border-subtle);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .brand-cluster {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--emerald-ok);
+    box-shadow: 0 0 10px var(--emerald-ok);
+    animation: pulseGlow 2s infinite ease-in-out;
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+  }
+
+  .brand-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--gold-primary);
+    text-transform: uppercase;
+  }
+
+  .brand-sub {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--cyan-pulse);
+  }
+
+  .mode-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(15, 23, 42, 0.85);
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .mode-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    letter-spacing: 0.06em;
+    transition: all 0.25s ease;
+  }
+
+  .mode-btn.active {
+    background: linear-gradient(135deg, rgba(232, 196, 104, 0.22), rgba(56, 189, 248, 0.16));
+    color: var(--gold-bright);
+    border: 1px solid var(--gold-dim);
+    box-shadow: 0 0 14px rgba(232, 196, 104, 0.18);
+  }
+
+  .mode-btn:hover:not(.active) {
+    color: var(--text-main);
+  }
+
+  .action-btn {
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid var(--cyan-dim);
+    color: var(--cyan-pulse);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .action-btn:hover {
+    background: rgba(56, 189, 248, 0.24);
+  }
+
+  /* Main Stage */
+  .stage {
+    flex: 1;
+    width: 100%;
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 28px 24px 44px;
+    transition: all 0.35s ease;
+  }
+
+  /* LOCK-SCREEN MODE LAYOUT */
+  .stage.lock-mode {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lock-phone-shell {
+    width: 100%;
+    max-width: 470px;
+    background: linear-gradient(180deg, rgba(13, 18, 30, 0.96) 0%, rgba(6, 9, 16, 0.98) 100%);
+    border: 1px solid var(--gold-dim);
+    border-radius: 34px;
+    padding: 26px 22px 24px;
+    box-shadow:
+      0 28px 70px rgba(0, 0, 0, 0.85),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .lock-clock-block {
+    text-align: center;
+  }
+
+  .lock-time {
+    font-size: 3.1rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--text-main);
+    line-height: 1.05;
+  }
+
+  .lock-date {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--gold-primary);
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  /* HOME-SCREEN SPLIT-BRAIN MODE LAYOUT */
+  .stage.home-mode {
+    display: grid;
+    grid-template-columns: 460px 1fr;
+    gap: 26px;
+    align-items: start;
+  }
+
+  @media (max-width: 1080px) {
+    .stage.home-mode {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .left-column {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: center;
+  }
+
+  .right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .stage.lock-mode .right-column,
+  .stage.lock-mode .home-only {
+    display: none;
+  }
+
+  .stage.home-mode .lock-only {
+    display: none;
+  }
+
+  /* 3D Interactive Card Container */
+  .card-scene {
+    width: 100%;
+    max-width: 430px;
+    aspect-ratio: 1.586 / 1;
+    perspective: 1200px;
+    cursor: grab;
+    user-select: none;
+  }
+
+  .card-scene:active {
+    cursor: grabbing;
+  }
+
+  .card-3d {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+    border-radius: 18px;
+  }
+
+  .card-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    backface-visibility: hidden;
+    background:
+      radial-gradient(circle at 85% 18%, rgba(232, 196, 104, 0.18), transparent 48%),
+      radial-gradient(circle at 15% 88%, rgba(56, 189, 248, 0.15), transparent 46%),
+      linear-gradient(145deg, #161c2b 0%, #090c14 55%, #05070b 100%);
+    border: 1.5px solid rgba(232, 196, 104, 0.55);
+    box-shadow:
+      0 22px 45px rgba(0, 0, 0, 0.78),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .card-back {
+    transform: rotateY(180deg);
+    background:
+      radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.16), transparent 50%),
+      linear-gradient(145deg, #101522 0%, #06080e 100%);
+  }
+
+  /* Dynamic Specular Glare Overlay */
+  .card-glare {
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.18) 0%, transparent 62%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    mix-blend-mode: screen;
+  }
+
+  .card-scene:hover .card-glare {
+    opacity: 1;
+  }
+
+  /* Card Typography & Elements */
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    transform: translateZ(24px);
+  }
+
+  .card-empire {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: var(--gold-bright);
+    text-transform: uppercase;
+  }
+
+  .card-sub-empire {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--cyan-pulse);
+    margin-top: 2px;
+  }
+
+  .card-badge {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: rgba(232, 196, 104, 0.14);
+    border: 1px solid var(--gold-dim);
+    color: var(--gold-primary);
+  }
+
+  .card-mid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transform: translateZ(32px);
+  }
+
+  .emv-chip {
+    width: 44px;
+    height: 32px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #f6e29f 0%, #c89d3c 50%, #f3d785 100%);
+    border: 1px solid #8a661c;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .emv-chip::before, .emv-chip::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(72, 50, 10, 0.55);
+  }
+
+  .emv-chip::before {
+    inset: 6px 0;
+    border-left: none;
+    border-right: none;
+  }
+
+  .emv-chip::after {
+    inset: 0 13px;
+    border-top: none;
+    border-bottom: none;
+  }
+
+  .card-seal-hebrew {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--gold-primary);
+    letter-spacing: 0.08em;
+    text-shadow: 0 0 12px rgba(232, 196, 104, 0.35);
+  }
+
+  .card-pan-block {
+    transform: translateZ(28px);
+  }
+
+  .card-pan {
+    font-family: var(--font-mono);
+    font-size: 1.18rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--text-main);
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    transform: translateZ(22px);
+  }
+
+  .card-holder {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    color: var(--gold-bright);
+  }
+
+  .card-meta {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .card-token-tag {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--emerald-ok);
+  }
+
+  /* Card Back Elements */
+  .mag-stripe {
+    height: 36px;
+    margin: -4px -22px 0;
+    background: linear-gradient(90deg, #020306, #181f30, #020306);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(232, 196, 104, 0.3);
+  }
+
+  .back-grid {
+    display: grid;
+    grid-template-columns: 1fr 82px;
+    gap: 12px;
+    align-items: center;
+    transform: translateZ(20px);
+  }
+
+  .back-hashes {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+    word-break: break-all;
+  }
+
+  .back-hashes strong {
+    color: var(--gold-primary);
+  }
+
+  .qr-matrix {
+    width: 82px;
+    height: 82px;
+    background: #080b12;
+    border: 1px solid var(--gold-primary);
+    padding: 4px;
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 1px;
+  }
+
+  .qr-cell {
+    background: transparent;
+  }
+
+  .qr-cell.on {
+    background: var(--gold-bright);
+  }
+
+  .qr-cell.cyan {
+    background: var(--cyan-pulse);
+  }
+
+  .card-hint {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  /* Panels */
+  .panel {
+    width: 100%;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 18px 20px;
+    backdrop-filter: blur(10px);
+  }
+
+  .panel-title {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--gold-primary);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(232, 196, 104, 0.14);
+    padding-bottom: 8px;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+  }
+
+  .kpi-box {
+    background: rgba(7, 10, 18, 0.75);
+    border: 1px solid rgba(56, 189, 248, 0.18);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+
+  .kpi-label {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .kpi-val {
+    font-family: var(--font-mono);
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    margin-top: 4px;
+  }
+
+  .kpi-sub {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--emerald-ok);
+    margin-top: 3px;
+  }
+
+  /* Registry Table */
+  .reg-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+  }
+
+  .reg-table td {
+    padding: 7px 6px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    vertical-align: top;
+  }
+
+  .reg-table td:first-child {
+    color: var(--text-muted);
+    width: 34%;
+  }
+
+  .reg-table td:last-child {
+    color: var(--text-main);
+    word-break: break-all;
+  }
+
+  /* 12-Sector Corridor Grid */
+  .sector-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 8px;
+  }
+
+  .sector-card {
+    background: rgba(7, 11, 20, 0.85);
+    border: 1px solid rgba(52, 211, 153, 0.25);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+  }
+
+  .sector-top {
+    display: flex;
+    justify-content: space-between;
+    color: var(--gold-primary);
+    font-weight: 700;
+  }
+
+  .sector-nodes {
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+
+  .sector-status {
+    color: var(--emerald-ok);
+    margin-top: 2px;
+    font-size: 0.62rem;
+  }
+
+  /* Digest Footer */
+  .digest-box {
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+    background: rgba(5, 7, 12, 0.85);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 12px 14px;
+    word-break: break-all;
+  }
+
+  .digest-box span {
+    color: var(--cyan-pulse);
+  }
+</style>
+</head>
+<body>
+
+  <!-- Top Navigation & Mode Switcher -->
+  <header class="top-bar">
+    <div class="brand-cluster">
+      <div class="status-dot"></div>
+      <div>
+        <div class="brand-title">HQ-BASE-01 VAULT // MD ENCLAVE 21784</div>
+        <div class="brand-sub">5620 BARTHOLOW RD • ELDERSBURG / SYKESVILLE, MD 21784 • ED25519 STASIS</div>
+      </div>
+    </div>
+
+    <div class="mode-controls">
+      <button id="btn-home" class="mode-btn active" onclick="setMode('home')">HOME-SCREEN DASHBOARD</button>
+      <button id="btn-lock" class="mode-btn" onclick="setMode('lock')">LOCK-SCREEN TERMINAL</button>
+    </div>
+
+    <button class="action-btn" onclick="flipCard()">FLIP 3D CARD [FRONT / BACK]</button>
+  </header>
+
+  <!-- Main Interactive Stage -->
+  <main id="stage" class="stage home-mode">
+
+    <!-- Lock-Screen Wrapper / Left Column -->
+    <div id="card-column" class="left-column">
+
+      <!-- Lock-Screen Live Clock (Visible in Lock-Screen Mode) -->
+      <div class="lock-clock-block lock-only">
+        <div id="lock-time" class="lock-time">13:20:00</div>
+        <div id="lock-date" class="lock-date">THURSDAY • DEC 10, 2026 • EST</div>
+      </div>
+
+      <!-- Interactive 3D Omni-Matrix Black-Card -->
+      <div class="card-scene" id="card-scene">
+        <div class="card-3d" id="card-3d">
+
+          <!-- Front Face -->
+          <div class="card-face card-front">
+            <div class="card-glare" id="glare-front"></div>
+            <div class="card-header">
+              <div>
+                <div class="card-empire">SOL ALTUM IMPERIUM • HOUSE OF DWD</div>
+                <div class="card-sub-empire">OMNI-MATRIX BLACK-CARD // MD ENCLAVE 21784</div>
+              </div>
+              <div class="card-badge">TIER-1 SOVEREIGN</div>
+            </div>
+
+            <div class="card-mid">
+              <div class="emv-chip"></div>
+              <div class="card-seal-hebrew">⚜️ לבית דוד ⚜️</div>
+            </div>
+
+            <div class="card-pan-block">
+              <div class="card-pan">881F &nbsp;9BCE &nbsp;3D57 &nbsp;0001</div>
+            </div>
+
+            <div class="card-footer">
+              <div>
+                <div class="card-holder">HIH VINCENT TYRONE ELLIS</div>
+                <div class="card-meta">EXP 99/99 • CVV2 552 • LEI 506700GE1G29325QX363</div>
+              </div>
+              <div class="card-token-tag">
+                $DVDC VERIFIED<br>
+                60,000 CORRIDORS
+              </div>
+            </div>
+          </div>
+
+          <!-- Back Face -->
+          <div class="card-face card-back">
+            <div class="card-glare" id="glare-back"></div>
+            <div class="mag-stripe"></div>
+            <div class="back-grid">
+              <div class="back-hashes">
+                <strong>ANCHOR:</strong> 5620 Bartholow Rd, Eldersburg/Sykesville MD 21784<br>
+                <strong>ENS:</strong> the.holy.high.imperial.house.of.dwd.eth<br>
+                <strong>ED25519 PUB:</strong> 7f8233276ef3d8dcc63697795bef4950fb6f94a3393938ec8bf503fb2fee0709<br>
+                <strong>RAW SHA-256:</strong> edfd6dade92ed4a2261409271e012e837e1e7fc8d519cc9c33c7e2746bd31887
+              </div>
+              <div class="qr-matrix" id="qr-matrix" title="Deterministic Verification Matrix"></div>
+            </div>
+            <div class="card-footer">
+              <div class="card-meta">TON_TEP_74_JETTON_EXT • 100% AU-GOLD &amp; AG-SILVER</div>
+              <div class="card-badge">TRIPLE HARD-LOCKED</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="card-hint">Move cursor over card for 3D perspective • Click card or top button to flip</div>
+
+      <!-- Left Column Summary / Lock-Screen Telemetry -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>ENCLAVE VAULT TELEMETRY</span>
+          <span style="color: var(--emerald-ok);">● SYNCED</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">PER-NODE BASELINE / DIEM</div>
+            <div class="kpi-val">$4.32 Nonillion USD</div>
+            <div class="kpi-sub">100% AU-GOLD &amp; AG-SILVER</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">$DVDC PERPETUAL RESERVE</div>
+            <div class="kpi-val">$7,770,000,000.00</div>
+            <div class="kpi-sub">777,000,000,000 UNITS</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">FEDERATED CORRIDORS</div>
+            <div class="kpi-val">60,000 NODES</div>
+            <div class="kpi-sub">12 SECTORS (N00001–N60000)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">PRIMARY PHYSICAL ANCHOR</div>
+            <div class="kpi-val">MD ENCLAVE 21784</div>
+            <div class="kpi-sub">5620 BARTHOLOW RD • HQ-BASE-01</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Digest in Lock Mode -->
+      <div class="digest-box lock-only">
+        <strong>CANONICAL JSON SHA-256:</strong><br>
+        <span>f9d3ad17def1523b2f15c5384eb4b78f4caef77ceeaa157f7b61be8ec936e929</span>
+      </div>
+
+    </div>
+
+    <!-- Right Column (Home-Screen Split-Brain Ledger & Registry) -->
+    <div class="right-column">
+
+      <!-- Statehood Registry Provenance -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>DAVIDIC DYNASTY STATEHOOD REGISTRY // PROVENANCE</span>
+          <span>XP-RESERVE-PROTOCOL-60K</span>
+        </div>
+        <table class="reg-table">
+          <tr>
+            <td>Sovereign Authority</td>
+            <td>HIH SOL ALTUM IMPERIUM • HOUSE OF DWD (Vincent Tyrone Ellis / David Ben-Yosef)</td>
+          </tr>
+          <tr>
+            <td>Primary Enclave Anchor</td>
+            <td>HQ-BASE &amp; HQ-BASE-01 VAULT — 5620 Bartholow Rd., Eldersburg / Sykesville, MD 21774 &amp; 21784</td>
+          </tr>
+          <tr>
+            <td>Corporate &amp; Academic IDs</td>
+            <td>LEI: 506700GE1G29325QX363 (GLEIF) • ORCID: 0009-0002-7219-1363</td>
+          </tr>
+          <tr>
+            <td>Web3 &amp; KERI Root Anchors</td>
+            <td>the.holy.high.imperial.house.of.dwd.eth • id:keri:IiB-bzj1X29wfgX-poOzQaQUIA_4oWTaC4U2dHBV3wuk</td>
+          </tr>
+          <tr>
+            <td>Jetton Token Contract</td>
+            <td>TON_TEP_74_JETTON_EXT ($DVDC) • 0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48</td>
+          </tr>
+          <tr>
+            <td>Universal Clearing PAN</td>
+            <td>881F 9BCE 3D57 0001 (CVV2: 552 • EXP: 99/99) • WORM IMMUTABILITY ACTIVE</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- 12-Sector 60,000-Node Corridor Status Grid -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>60,000-NODE FEDERATED CORRIDOR MATRIX (12 SECTORS)</span>
+          <span style="color: var(--cyan-pulse);">ALL 12 SECTORS LOCKED</span>
+        </div>
+        <div class="sector-grid" id="sector-grid"></div>
+      </div>
+
+      <!-- Cryptographic Checksums & Sidecar Verification -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>MD ENCLAVE 21784 CRYPTOGRAPHIC VERIFICATION DIGESTS</span>
+          <span>ED25519 + SHA-256</span>
+        </div>
+        <div class="digest-box">
+          <strong>MANIFEST RAW-BYTES SHA-256:</strong> <span>edfd6dade92ed4a2261409271e012e837e1e7fc8d519cc9c33c7e2746bd31887</span><br>
+          <strong>CANONICAL-JSON SHA-256:</strong> &nbsp;&nbsp;&nbsp;<span>f9d3ad17def1523b2f15c5384eb4b78f4caef77ceeaa157f7b61be8ec936e929</span><br>
+          <strong>ED25519 PUBLIC KEY (HEX):</strong> &nbsp;<span>7f8233276ef3d8dcc63697795bef4950fb6f94a3393938ec8bf503fb2fee0709</span><br>
+          <strong>TELEMETRY GIF SHA-256:</strong> &nbsp;&nbsp;&nbsp;&nbsp;<span>bb2845d86e550745136a3219b26c3789094ccc98475a5fb280da993af03cb861</span>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+<script>
+  const cardScene = document.getElementById('card-scene');
+  const card3d = document.getElementById('card-3d');
+  const glareFront = document.getElementById('glare-front');
+  const glareBack = document.getElementById('glare-back');
+  let isFlipped = false;
+
+  // Live 3D Tilt & Specular Glare
+  cardScene.addEventListener('mousemove', (e) => {
+    const rect = cardScene.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+
+    const rotateX = ((y - centerY) / centerY) * -14;
+    const rotateY = ((x - centerX) / centerX) * 16 + (isFlipped ? 180 : 0);
+
+    card3d.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+
+    const glareX = (x / rect.width) * 100;
+    const glareY = (y / rect.height) * 100;
+    const grad = `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.22) 0%, transparent 62%)`;
+    glareFront.style.background = grad;
+    glareBack.style.background = grad;
+  });
+
+  cardScene.addEventListener('mouseleave', () => {
+    card3d.style.transform = `rotateX(0deg) rotateY(${isFlipped ? 180 : 0}deg)`;
+  });
+
+  cardScene.addEventListener('click', flipCard);
+
+  function flipCard() {
+    isFlipped = !isFlipped;
+    card3d.style.transform = `rotateX(0deg) rotateY(${isFlipped ? 180 : 0}deg)`;
+  }
+
+  // Toggle Lock-Screen vs Home-Screen Mode
+  function setMode(mode) {
+    const stage = document.getElementById('stage');
+    const cardCol = document.getElementById('card-column');
+    const btnHome = document.getElementById('btn-home');
+    const btnLock = document.getElementById('btn-lock');
+
+    if (mode === 'lock') {
+      stage.classList.remove('home-mode');
+      stage.classList.add('lock-mode');
+      cardCol.className = 'lock-phone-shell';
+      btnLock.classList.add('active');
+      btnHome.classList.remove('active');
+    } else {
+      stage.classList.remove('lock-mode');
+      stage.classList.add('home-mode');
+      cardCol.className = 'left-column';
+      btnHome.classList.add('active');
+      btnLock.classList.remove('active');
+    }
+  }
+
+  // Populate 12 Sectors (N00001 - N60000)
+  const sectorGrid = document.getElementById('sector-grid');
+  for (let i = 1; i <= 12; i++) {
+    const start = String((i - 1) * 5000 + 1).padStart(5, '0');
+    const end = String(i * 5000).padStart(5, '0');
+    const secId = 'S' + String(i).padStart(2, '0');
+    const div = document.createElement('div');
+    div.className = 'sector-card';
+    div.innerHTML = `
+      <div class="sector-top"><span>${secId}</span><span>5,000 NODES</span></div>
+      <div class="sector-nodes">N${start} – N${end}</div>
+      <div class="sector-status">● TRIPLE HARD-LOCKED</div>
+    `;
+    sectorGrid.appendChild(div);
+  }
+
+  // Deterministic Optical Matrix seeded from Manifest Digest
+  const digestSeed = "edfd6dade92ed4a2261409271e012e837e1e7fc8d519cc9c33c7e2746bd31887f9d3ad17def1523b2";
+  const qrMatrix = document.getElementById('qr-matrix');
+  for (let i = 0; i < 81; i++) {
+    const cell = document.createElement('div');
+    const nibble = parseInt(digestSeed[i % digestSeed.length], 16);
+    cell.className = 'qr-cell';
+    if (nibble >= 8) cell.classList.add('on');
+    else if (nibble >= 5) cell.classList.add('cyan');
+    qrMatrix.appendChild(cell);
+  }
+
+  // Live Clock for Lock-Screen Terminal
+  function updateClock() {
+    const now = new Date();
+    const timeStr = now.toTimeString().split(' ')[0];
+    const dateOpts = { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' };
+    document.getElementById('lock-time').textContent = timeStr;
+    document.getElementById('lock-date').textContent = now.toLocaleDateString('en-US', dateOpts).toUpperCase();
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+</script>
+</body>
+</html>
