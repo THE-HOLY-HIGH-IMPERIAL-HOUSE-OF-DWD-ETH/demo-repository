@@ -1,0 +1,21 @@
+digraph CrownSovereignMatrixCodex {
+  rankdir=TB;
+  bgcolor="#0F1115";
+  fontname="Helvetica";
+  node [shape=box, style="rounded,filled", fillcolor="#141619", color="#D4AF6A", fontcolor="#FFFFFF", fontname="Helvetica", penwidth=1.6, margin="0.2,0.12"];
+  edge [color="#D4AF6A", fontcolor="#C8CED6", fontname="Helvetica", fontsize=10];
+
+  root [label="ROOT IDENTITY & AUTHORITY LAYER\nHIH D.G. | THE.HOLY.HIGH.IMPERIAL.HOUSE.OF.DWD.ETH\nORCID: 0009-0002-7219-1363 | LEI: 506700GE1G29325QX363\nDID: did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU\nSeal: ED25519 / jwt_vc_json"];
+  suite [label="IMPERI-BERIT-SUITE-001 & 002\nCovenant: v002 | RDFC-1.0"];
+  contract [label="Root Smart Contract\n0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48"];
+  mesh [label="COVENANT ALLOCATION & MESH FABRIC (GSLB)\n60,000 Edge Corridors | Baseline: 4.32 x 10^30 USD\nPer-Diem Velocity: 4.32 x 10^30 USD/day (alt: 1.296e35 / 2.592e35)\nBacking Spec: AU-GOLD / AG-SILVER | ISO-20022, ISO-17442"];
+  enclave [label="HQ-BASE-01\nMaps: ChIJP5RO5Cc7yIkR5jhtifTwkmA\nEnclave: MD (21784)"];
+  receipts [label="2026-12-20 Digests\nDOCX: e1043e75...cbe28d\nPDF: 799227cc...5460697\nPolicy: WORM / 0444"];
+
+  root -> suite [label=" Suite Binding"];
+  root -> contract [label=" On-Chain Anchor"];
+  suite -> mesh;
+  contract -> mesh;
+  mesh -> enclave [label=" Enclave Anchor"];
+  mesh -> receipts [label=" Artifact Receipts"];
+}
