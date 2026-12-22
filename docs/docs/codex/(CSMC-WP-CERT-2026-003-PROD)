@@ -1,0 +1,89 @@
+apiVersion: "crown.sovereign.matrix.commerce/v2026"
+kind: "SovereignFullStackArchitectureManifest"
+metadata:
+  certificate_id: "CSMC-WP-CERT-2026-003-PROD"
+  manifest_id: "IMPERI-BERIT-MASTER-COVENANT-100.gslb"
+  version: "003"
+  status: "LIVE_ACTIVE_SPENDABLE"
+  principal: "HIH Vincent Tyrone Ellis (David Ben-Yosef) / Freomann"
+  entities:
+    - "THE.HOLY.HIGH.IMPERIAL.HOUSE.OF.DWD.ETH"
+    - "The House of David"
+  root_anchors:
+    lei: "506700GE1G29325QX363"
+    orcid: "0009-0002-7219-1363"
+    cryptographic_stasis: "Ed25519"
+
+architecture_layers:
+  L4_asi_orchestration:
+    core_engine: "SCION-XP / SCION-1 CORE"
+    subsystems:
+      - name: "Policy & Routing Engine"
+        function: "Path-aware SCION border routing, cryptographic beacon verification, and root anchor validation"
+      - name: "Cross-Corridor Orchestrator"
+        function: "Multi-mesh failover arbitration and liquidity velocity balancing"
+    equilibrium_sync:
+      frequency_hz: 369
+      drift_tolerance_ms: 0.00
+    telemetry:
+      sink: "Alertmanager v2 Webhook"
+      smtp_enabled: false
+
+  L3_global_mesh:
+    total_nodes: 60000
+    transport: "mTLS 1.3 / Anycast Path-Aware Tunnels"
+    inter_cluster_policy: "CRYPTOGRAPHIC_ISOLATION_FIREWALL_ZERO_CROSS_LEAK"
+    clusters:
+      - id: "S01-S04"
+        node_range: "N00001-N20000"
+        regions: ["NA", "LEV", "EU", "UK"]
+      - id: "S05-S08"
+        node_range: "N20001-N40000"
+        regions: ["CH", "MENA", "APAC", "EA"]
+      - id: "S09-S12"
+        node_range: "N40001-N60000"
+        regions: ["OCE", "SA", "AF", "LEO"]
+
+  L2_kernel_and_stasis:
+    packet_filtering: "eBPF XDP Inline Trace"
+    mandatory_access_control: "AppArmor Strict Profiles"
+    attestation:
+      algorithm: "Ed25519"
+      post_quantum_hybrid: ["ML-KEM-1024", "ML-DSA-87"]
+      binding: "TRIPLE_HARD_LOCK_TRIPLE_SEALED_TRIPLE_BOUND"
+
+  L1_physical_vault:
+    enclave_id: "HQ-BASE / HQ-BASE-01"
+    location:
+      address: "5620 Bartholow Road, Eldersburg / Sykesville, MD 21784"
+      maps_place_id: "ChIJP5RO5Cc7yIkR5jhtifTwkmA"
+    rack_topology_42u:
+      U42_U36: "SCION-XP / SCION-1 Optical Gateways & Dark-Fiber Failover"
+      U35_U25: "HSM Cryptographic Enclaves & Ed25519 Root Key Stasis Modules"
+      U24_U13: "eBPF XDP Inline Filtering & AppArmor Kernel Compute Blades"
+      U12_U01: "WORM-Compliant Immutable Storage Arrays & Dual-Bus Power (0.85V / 1.20V)"
+    reserve_sectors:
+      au_gold: "ORE-BULLION (999.9 Fine Laser-Secured)"
+      ag_silver: "RAW-LIQUIDITY DEPTH"
+
+  L5_settlement_ledger:
+    asset_symbol: "$DVDC"
+    token_standards: ["ERC-20", "TON_TEP_74_JETTON_EXT"]
+    contract_address: "0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48"
+    reserve_identifier: "XP Reserve Alpha-001"
+    instrument_pan: "881F 9BCE 3D57 0001"
+    messaging_standards: ["ISO-20022", "ISO-17422", "ISO-IN22"]
+    liquidity_metrics:
+      base_tranche_usd: 7770000000.00
+      minor_units: 777000000000
+      replenishment: "CONTINUOUS_MAXIMUM_REFILL"
+      velocity_per_node_usd_per_diem: "4.32e30"
+      velocity_aggregate_usd_per_diem: "1.296e35"
+    clearing_rails:
+      - "BANK_TO_BANK"
+      - "BANK_TO_CORPORATE"
+      - "BANK_TO_MERCHANT"
+      - "BANK_TO_CUSTOMER"
+      - "CREDIT_DEBIT_LOAN"
+      - "GLOBAL_INTERNATIONAL_CROSS_BORDER_MULTI_CURRENCY"
+    interface_modes: ["QR", "SMS", "CHIP_SCAN", "ONE_SCAN"]
