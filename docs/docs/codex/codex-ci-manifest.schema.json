@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://the-holy-high-imperial-house-of-dwd-eth.example/schemas/codex-ci-manifest.schema.json",
+  "title": "Crown Sovereign Matrix Codex CI Manifest Validation Schema (RC1.1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifestVersion",
+    "documentId",
+    "genesisDate",
+    "compilationDate",
+    "canonicalization",
+    "zeroVarianceRequired",
+    "wormEnforcement",
+    "anchors",
+    "allocationModel",
+    "ceremonialQuarantine",
+    "priorCertificateReceipts",
+    "artifacts"
+  ],
+  "properties": {
+    "manifestVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-rc[0-9]+)?$"
+    },
+    "documentId": {
+      "type": "string",
+      "pattern": "^CSMC-WP-CERT-[0-9]{4}-[0-9]{3}(-RC[0-9]+)?$"
+    },
+    "genesisDate": {
+      "type": "string",
+      "format": "date",
+      "const": "2024-05-22"
+    },
+    "compilationDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "canonicalization": {
+      "type": "string",
+      "const": "RDFC-1.0"
+    },
+    "zeroVarianceRequired": {
+      "type": "boolean",
+      "const": true
+    },
+    "wormEnforcement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["posixMode", "postgresIsolation", "smtpAlertsEnabled"],
+      "properties": {
+        "posixMode": { "type": "string", "const": "0444" },
+        "postgresIsolation": { "type": "string", "const": "SERIALIZABLE" },
+        "smtpAlertsEnabled": { "type": "boolean", "const": false }
+      }
+    },
+    "anchors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "orcid",
+        "lei",
+        "didKey",
+        "didKeri",
+        "ensDomain",
+        "rootSmartContract",
+        "grantContractRef",
+        "ipfsCidV1",
+        "enclave"
+      ],
+      "properties": {
+        "orcid": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$"
+        },
+        "lei": {
+          "type": "string",
+          "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+        },
+        "didKey": {
+          "type": "string",
+          "pattern": "^did:key:z[1-9A-HJ-NP-Za-km-z]{40,}$"
+        },
+        "didKeri": {
+          "type": "string",
+          "pattern": "^did:keri:[A-Za-z0-9_-]{43,44}$"
+        },
+        "ensDomain": {
+          "type": "string",
+          "pattern": "^[A-Z0-9.-]+\\.ETH$"
+        },
+        "rootSmartContract": {
+          "type": "string",
+          "pattern": "^0x[a-fA-F0-9]{40}$"
+        },
+        "grantContractRef": {
+          "type": "string",
+          "pattern": "^0x[a-fA-F0-9]{40}$"
+        },
+        "ipfsCidV1": {
+          "type": "string",
+          "pattern": "^bafy[a-z2-7]{50,}$"
+        },
+        "enclave": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "mapsPlaceId", "state", "postalCode"],
+          "properties": {
+            "id": { "type": "string", "const": "HQ-BASE-01" },
+            "mapsPlaceId": { "type": "string", "const": "ChIJP5RO5Cc7yIkR5jhtifTwkmA" },
+            "state": { "type": "string", "const": "MD" },
+            "postalCode": { "type": "string", "const": "21784" }
+          }
+        }
+      }
+    },
+    "allocationModel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "edgeCorridors",
+        "declaredBaselineUsdSci",
+        "derivedCorridorProductSci",
+        "legacyVariantReferenceSci"
+      ],
+      "properties": {
+        "edgeCorridors": { "type": "integer", "const": 60000 },
+        "declaredBaselineUsdSci": {
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]+)?e[+-]?[0-9]+$"
+        },
+        "derivedCorridorProductSci": {
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]+)?e[+-]?[0-9]+$"
+        },
+        "legacyVariantReferenceSci": {
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]+)?e[+-]?[0-9]+$"
+        }
+      }
+    },
+    "ceremonialQuarantine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ceremonialClaimsExcludedFromAttestation",
+        "nonHexStringsTypedAsLabelOnly",
+        "ceremonialDigestLabels"
+      ],
+      "properties": {
+        "ceremonialClaimsExcludedFromAttestation": { "type": "boolean", "const": true },
+        "nonHexStringsTypedAsLabelOnly": { "type": "boolean", "const": true },
+        "ceremonialDigestLabels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["region", "rawLabel", "digestType"],
+            "properties": {
+              "region": { "type": "string" },
+              "rawLabel": { "type": "string" },
+              "digestType": { "type": "string", "const": "ceremonial_digest_label" }
+            }
+          }
+        }
+      }
+    },
+    "priorCertificateReceipts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["receiptDate", "lineageStatus", "files"],
+      "properties": {
+        "receiptDate": { "type": "string", "const": "2026-12-20" },
+        "lineageStatus": { "type": "string", "const": "HISTORICAL_CERTIFICATE_RECEIPT" },
+        "files": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["filename", "sha256"],
+            "properties": {
+              "filename": {
+                "type": "string",
+                "enum": [
+                  "Davidic-Dynasty-Statehood-Registry-ORCID-Whitepaper-2026-12-20.docx",
+                  "Davidic-Dynasty-Statehood-Registry-ORCID-Whitepaper-2026-12-20.pdf"
+                ]
+              },
+              "sha256": {
+                "type": "string",
+                "enum": [
+                  "e1043e758bb599e55851b60901ed325fb69020328a1c3cd8e6b451b400cbe28d",
+                  "799227cc5e0b53b79b2ccce630b5d6e9d6ffb14865e6aaeace5d72cdd5460697"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256", "mediaType"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "mediaType": { "type": "string" }
+        }
+      }
+    }
+  }
+}
