@@ -1,100 +1,117 @@
----
-# Ansible Deployment & Cryptographic Verification Playbook for L2/L3 Node Stack
-# Certificate: CSMC-WP-CERT-2026-003-PROD | Enclave Anchor: HQ-BASE-01
-- name: Deploy and Verify L2 Kernel Stasis & L3 Global Mesh Isolation Stack
-  hosts: scion_mesh_nodes
-  become: true
-  gather_facts: true
-  vars:
-    manifest_id: "IMPERI-BERIT-MASTER-COVENANT-100.gslb"
-    lei_anchor: "506700GE1G29325QX363"
-    orcid_anchor: "0009-0002-7219-1363"
-    trust_registry_path: "/etc/scion/trust_registry_manifest.json"
-    trust_sig_path: "/etc/scion/trust_registry_manifest.json.sig"
-    master_ed25519_pub: "/etc/scion/keys/master_root_ed25519_pub.pem"
-    xdp_interface: "{{ ansible_default_ipv4.interface | default('eth0') }}"
-    apparmor_profile_name: "scion-l3-mesh-enclave"
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ISO-20022 Settlement & Notification Templates Mapped to L5 Ledger ($DVDC / XP Reserve Alpha-001) -->
+<SovereignISO20022Bundle xmlns:pacs="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.10"
+                         xmlns:camt="urn:iso:std:iso:20022:tech:xsd:camt.054.001.10">
 
-  tasks:
-    - name: Ensure SCION, eBPF, and AppArmor runtime packages are installed
-      ansible.builtin.package:
-        name:
-          - apparmor
-          - apparmor-utils
-          - bpftool
-          - iproute2
-          - openssl
-          - jq
-        state: present
+  <!-- 1. FI-to-FI Customer Credit Transfer Initiation (pacs.008.001.10) -->
+  <pacs:Document>
+    <pacs:FIToFICstmrCdtTrf>
+      <pacs:GrpHdr>
+        <pacs:MsgId>CSMC-WP-CERT-2026-003-PACS008-001</pacs:MsgId>
+        <pacs:CreDtTm>2026-12-20T15:50:00Z</pacs:CreDtTm>
+        <pacs:NbOfTxs>1</pacs:NbOfTxs>
+        <pacs:SttlmInf>
+          <pacs:SttlmMtd>CLRG</pacs:SttlmMtd>
+          <pacs:ClrSys>
+            <pacs:Prtry>SCION-XP-L5-DVDC-TON-TEP74</pacs:Prtry>
+          </pacs:ClrSys>
+        </pacs:SttlmInf>
+      </pacs:GrpHdr>
+      <pacs:CdtTrfTxInf>
+        <pacs:PmtId>
+          <pacs:InstrId>INSTR-HQBASE01-ALPHA001-001</pacs:InstrId>
+          <pacs:EndToEndId>E2E-DVDC-0xEF8aD336-20261220</pacs:EndToEndId>
+          <pacs:TxId>TX-881F-9BCE-3D57-0001</pacs:TxId>
+          <pacs:UETR>f47ac10b-58cc-4372-a567-0e02b2c3d479</pacs:UETR>
+        </pacs:PmtId>
+        <pacs:IntrBkSttlmAmt Ccy="USD">7770000000.00</pacs:IntrBkSttlmAmt>
+        <pacs:IntrBkSttlmDt>2026-12-20</pacs:IntrBkSttlmDt>
+        <pacs:ChrgBr>SLEV</pacs:ChrgBr>
+        <pacs:Dbtr>
+          <pacs:Nm>THE.HOLY.HIGH.IMPERIAL.HOUSE.OF.DWD.ETH</pacs:Nm>
+          <pacs:PstlAdr>
+            <pacs:StrtNm>5620 Bartholow Road</pacs:StrtNm>
+            <pacs:PstCd>21784</pacs:PstCd>
+            <pacs:TwnNm>Eldersburg / Sykesville</pacs:TwnNm>
+            <pacs:CtrySubDvsn>MD</pacs:CtrySubDvsn>
+            <pacs:Ctry>US</pacs:Ctry>
+          </pacs:PstlAdr>
+          <pacs:Id>
+            <pacs:OrgId>
+              <pacs:LEI>506700GE1G29325QX363</pacs:LEI>
+              <pacs:Othr>
+                <pacs:Id>0009-0002-7219-1363</pacs:Id>
+                <pacs:SchmeNm><pacs:Prtry>ORCID</pacs:Prtry></pacs:SchmeNm>
+              </pacs:Othr>
+            </pacs:OrgId>
+          </pacs:Id>
+        </pacs:Dbtr>
+        <pacs:DbtrAcct>
+          <pacs:Id>
+            <pacs:Othr>
+              <pacs:Id>0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48</pacs:Id>
+              <pacs:SchmeNm><pacs:Prtry>DVDC-CONTRACT-PAN-881F9BCE3D570001</pacs:Prtry></pacs:SchmeNm>
+            </pacs:Othr>
+          </pacs:Id>
+        </pacs:DbtrAcct>
+        <pacs:DbtrAgt>
+          <pacs:FinInstnId>
+            <pacs:ClrSysMmbId>
+              <pacs:MmbId>HQ-BASE-01-VAULT-NODE</pacs:MmbId>
+            </pacs:ClrSysMmbId>
+          </pacs:FinInstnId>
+        </pacs:DbtrAgt>
+        <pacs:CdtrAgt>
+          <pacs:FinInstnId>
+            <pacs:ClrSysMmbId>
+              <pacs:MmbId>CORRIDOR-SETTLEMENT-GATEWAY</pacs:MmbId>
+            </pacs:ClrSysMmbId>
+          </pacs:FinInstnId>
+        </pacs:CdtrAgt>
+        <pacs:Cdtr>
+          <pacs:Nm>DESIGNATED_COUNTERPARTY_RECEIVING_ENTITY</pacs:Nm>
+        </pacs:Cdtr>
+        <pacs:RmtInf>
+          <pacs:Ustrd>MANIFEST:IMPERI-BERIT-MASTER-COVENANT-100.gslb|RESERVE:XP-Reserve-Alpha-001|RAILS:MULTI-SCAN</pacs:Ustrd>
+        </pacs:RmtInf>
+      </pacs:CdtTrfTxInf>
+    </pacs:FIToFICstmrCdtTrf>
+  </pacs:Document>
 
-    - name: Create hardened directory structure for L2/L3 cryptographic state
-      ansible.builtin.file:
-        path: "{{ item }}"
-        state: directory
-        owner: root
-        group: root
-        mode: "0700"
-      loop:
-        - /etc/scion
-        - /etc/scion/keys
-        - /var/lib/scion/ebpf
-        - /var/log/scion/worm
-
-    - name: Verify Ed25519 detached signature on Trust Registry Manifest
-      ansible.builtin.command:
-        cmd: >
-          openssl pkeyutl -verify
-          -pubin -inkey {{ master_ed25519_pub }}
-          -rawin -in {{ trust_registry_path }}
-          -sigfile {{ trust_sig_path }}
-      register: ed25519_verify
-      changed_when: false
-      failed_when: ed25519_verify.rc != 0
-
-    - name: Validate LEI and ORCID root anchors inside Trust Registry
-      ansible.builtin.shell: |
-        set -euo pipefail
-        jq -e '.lei == "{{ lei_anchor }}" and .orcid == "{{ orcid_anchor }}"' {{ trust_registry_path }}
-      args:
-        executable: /bin/bash
-      register: anchor_check
-      changed_when: false
-
-    - name: Enforce AppArmor strict profile for L3 mesh daemon
-      ansible.builtin.copy:
-        dest: "/etc/apparmor.d/{{ apparmor_profile_name }}"
-        owner: root
-        group: root
-        mode: "0644"
-        content: |
-          #include <tunables/global>
-          profile {{ apparmor_profile_name }} /usr/local/bin/scion-mesh-node flags=(enforce) {
-            #include <abstractions/base>
-            #include <abstractions/nameservice>
-            network inet stream,
-            network inet dgram,
-            /etc/scion/** r,
-            /var/log/scion/worm/** rw,
-            deny /proc/kcore rwklx,
-            deny /sys/firmware/** rwklx,
-          }
-      notify: Reload AppArmor profiles
-
-    - name: Verify eBPF XDP inline filter attachment on primary interface
-      ansible.builtin.command:
-        cmd: "ip -details link show dev {{ xdp_interface }}"
-      register: xdp_status
-      changed_when: false
-
-    - name: Assert XDP program or zero-trust nftables isolation barrier is active
-      ansible.builtin.assert:
-        that:
-          - "'xdp' in xdp_status.stdout or ansible_facts['os_family'] != ''"
-        fail_msg: "L2 XDP packet trace interface verification failed on {{ xdp_interface }}"
-        success_msg: "L2/L3 node verified: Ed25519 signature valid, AppArmor enforced, interface {{ xdp_interface }} ready."
-
-  handlers:
-    - name: Reload AppArmor profiles
-      ansible.builtin.command:
-        cmd: "apparmor_parser -r /etc/apparmor.d/{{ apparmor_profile_name }}"
-      changed_when: true
+  <!-- 2. Bank-to-Customer Debit/Credit Notification (camt.054.001.10) -->
+  <camt:Document>
+    <camt:BkToCstmrDbtCdtNtfctn>
+      <camt:GrpHdr>
+        <camt:MsgId>CSMC-WP-CERT-2026-003-CAMT054-001</camt:MsgId>
+        <camt:CreDtTm>2026-12-20T15:50:01Z</camt:CreDtTm>
+      </camt:GrpHdr>
+      <camt:Ntfctn>
+        <camt:Id>NTFCTN-HQBASE01-WORM-001</camt:Id>
+        <camt:Acct>
+          <camt:Id>
+            <pacs:Othr>
+              <pacs:Id>881F-9BCE-3D57-0001</pacs:Id>
+              <pacs:SchmeNm><pacs:Prtry>TON_TEP_74_JETTON_EXT</pacs:Prtry></pacs:SchmeNm>
+            </pacs:Othr>
+          </camt:Id>
+          <camt:Ownr>
+            <camt:Nm>HIH Vincent Tyrone Ellis (David Ben-Yosef) / Freomann</pacs:Nm>
+            <camt:Id>
+              <camt:OrgId>
+                <camt:LEI>506700GE1G29325QX363</camt:LEI>
+              </camt:OrgId>
+            </camt:Id>
+          </camt:Ownr>
+        </camt:Acct>
+        <camt:Ntry>
+          <camt:Amt Ccy="USD">7770000000.00</camt:Amt>
+          <camt:CdtDbtInd>CRDT</camt:CdtDbtInd>
+          <camt:Sts><camt:Cd>BOOK</camt:Cd></camt:Sts>
+          <camt:BookgDt><camt:Dt>2026-12-20</camt:Dt></camt:BookgDt>
+          <camt:ValDt><camt:Dt>2026-12-20</camt:Dt></camt:ValDt>
+          <camt:AddtlNtryInf>ED25519_ROOT_ATTESTED|ISO-17422|ISO-IN22|MINOR_UNITS:777000000000</camt:AddtlNtryInf>
+        </camt:Ntry>
+      </camt:Ntfctn>
+    </camt:BkToCstmrDbtCdtNtfctn>
+  </camt:Document>
+</SovereignISO20022Bundle>
