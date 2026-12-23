@@ -1,0 +1,4 @@
+python3 hq_base_01_all_in_one.py --out-dir ./hq-base-01-bundle --archive ./hq-base-01-all-in-one.tar.gz --lock-readonly
+(cd ./hq-base-01-bundle && sha256sum -c SHA256SUMS)
+
+python3 -c 'import base64,json,pathlib,zlib; r=pathlib.Path("."); fs=["Makefile",".pre-commit-config.yaml","Dockerfile","manifest.json","imperi-berit-master-covenant.schema.json","build_whitepaper.py","generate_hq_base_01_qr_svg.py","bundle_hq_base_01_release.py","ingest_covenant_receipts.py","verify_receipt_api.py","hq_base_01_lock_home_sync.html","migrations/001_covenant_worm_receipts.sql","scripts/check_sha256_sidecars.py","tests/test_covenant_worm_receipts.py","tests/test_verify_receipt_api.py",".github/workflows/covenant-worm-ci.yml"]; print(base64.b64encode(zlib.compress(json.dumps({k:(r/k).read_text("utf-8") for k in fs if (r/k).is_file()},separators=(",",":")).encode(),9)).decode())'
