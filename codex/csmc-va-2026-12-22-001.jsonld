@@ -1,0 +1,74 @@
+{
+"@context": [
+"https://www.w3.org/ns/credentials/v2",
+"https://w3id.org/security/suites/ed25519-2020/v1",
+{
+"csmc": "https://xp.reserve/ns/csmc/v1#",
+"lei": "https://www.gleif.org/ontology/L1/",
+"orcid": "https://orcid.org/"
+}
+],
+"id": "urn:uuid:csmc-va-2026-12-22-001",
+"type": [
+"VerifiableCredential",
+"CrownSovereignMatrixValuationAnchorCredential"
+],
+"issuer": {
+"id": "did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU",
+"name": "THE.HOLY.HIGH.IMPERIAL.HOUSE.OF.DWD.ETH (לְבֵית דָּוִד)",
+"url": "https://xp.reserve",
+"lei:LEI": "506700GE1G29325QX363",
+"orcid:ORCID": "0009-0002-7219-1363",
+"csmc:enclave": {
+"id": "HQ-BASE-01",
+"postalCode": "21784",
+"region": "MD",
+"country": "US"
+}
+},
+"validFrom": "2026-12-22T00:00:00Z",
+"csmc:validityTerm": "UNLIMITED / PERPETUAL",
+"credentialSubject": {
+"id": "did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU",
+"csmc:matrixTopology": {
+"nodeCount": 60000,
+"consensusMode": "Ed25519 Stasis",
+"syncState": "SYNC LOCKED [01/36] @ 369 Hz",
+"flowRouting": "Continuous Sovereign Flow Routing"
+},
+"csmc:cryptographicAnchors": {
+"rootDid": "did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU",
+"evmContract": "0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48",
+"releaseBundle": "Davidic-Dynasty-POS-Proof-of-Sovereignty-Release-2026-12-22.zip",
+"releaseSha256": "b46f1a8ef378afdad5e87fd671e7fc4108d2b3abc6712439034184eeef5a0c70",
+"protocolStandard": "W3C VC v2.1 / OID4VCI"
+},
+"csmc:valuationAnchor": {
+"currency": "USD",
+"perNodeBaselineCapitalization": {
+"scientific": "4.32e30",
+"display": "$4.32 × 10^30 USD (4.32 Nonillion)"
+},
+"poolCapitalization": {
+"scientific": "2.592e35",
+"display": "$2.592 × 10^35 USD (60,000-Node Aggregate Pool)",
+"unitAnchor": "$4.32 × 10^30 USD / Node"
+},
+"perNodePerDiemVelocity": {
+"scientific": "4.32e30",
+"display": "$4.32 × 10^30 USD/day"
+},
+"totalNetworkPerDiemVelocity": {
+"scientific": "2.592e35",
+"display": "$2.592 × 10^35 USD/day (60,000-Node Aggregate)"
+},
+"dvdcPerpetualAllocation": {
+"usdEquivalentPerNode": 7770000000,
+"tokenUnitsPerNode": 777000000000,
+"networkAggregateUsd": 466200000000000,
+"impliedUnitPegUsd": 0.01,
+"scope": "PER-NODE"
+}
+}
+}
+}
