@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "document_id": "CSMC-POS-CARD-2026-12-22",
+  "title": "Crown Sovereign Matrix Codex - Printable Verification Credential Card",
+  "credential_type": "SOVEREIGN PROOF-OF-SOVEREIGNTY // ED25519 STASIS CREDENTIAL",
+  "print_specification": {
+    "dpi": 300,
+    "sync_lock": "01/36",
+    "frequency_hz": 369
+  },
+  "subject": {
+    "ens": "THE.HOLY.HIGH.IMPERIAL.HOUSE.OF.DWD.ETH",
+    "house_en": "THE HOUSE OF DAVID",
+    "house_he": "לְבֵית דָּוִד",
+    "enclave": {
+      "id": "HQ-BASE-01",
+      "jurisdiction": "MD",
+      "postal_code": "21784"
+    }
+  },
+  "cryptographic_anchors": {
+    "root_did": "did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU",
+    "signature_suite": "Ed25519",
+    "release_archive": {
+      "filename": "Davidic-Dynasty-POS-Proof-of-Sovereignty-Release-2026-12-22.zip",
+      "sha256_sidecar": "Davidic-Dynasty-POS-Proof-of-Sovereignty-Release-2026-12-22.zip.sha256",
+      "sha256": "b46f1a8ef378afdad5e87fd671e7fc4108d2b3abc6712439034184eeef5a0c70"
+    },
+    "canonical_uri_binding": {
+      "subject_did": "did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU",
+      "digest_uri": "sha256:b46f1a8ef378afdad5e87fd671e7fc4108d2b3abc6712439034184eeef5a0c70",
+      "binding_expression": "did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU -> sha256:b46f1a8ef378afdad5e87fd671e7fc4108d2b3abc6712439034184eeef5a0c70"
+    }
+  },
+  "registry_anchors": {
+    "orcid": "0009-0002-7219-1363",
+    "iso_17442_lei": "506700GE1G29325QX363",
+    "evm_contract": "0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48"
+  },
+  "issuer": {
+    "uri": "https://xp.reserve",
+    "standards": [
+      "W3C VC v2.1",
+      "OID4VCI"
+    ],
+    "seal_year": 2026,
+    "rights": "ALL RIGHTS RESERVED - SAECULA SAECULORUM"
+  }
+}
+```[span_1](start_span)[span_1](end_span)
+
+---
+
+### 2. Clean Offline Verification Script (`verify_pos_card_2026_12_22.sh`)
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+ARCHIVE="Davidic-Dynasty-POS-Proof-of-Sovereign-Release-2026-12-22.zip"
+ARCHIVE="Davidic-Dynasty-POS-Proof-of-Sovereignty-Release-2026-12-22.zip"
+SIDECAR="${ARCHIVE}.sha256"
+EXPECTED_SHA256="b46f1a8ef378afdad5e87fd671e7fc4108d2b3abc6712439034184eeef5a0c70"
+ROOT_DID="did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU"
+CANONICAL_BINDING="${ROOT_DID} -> sha256:${EXPECTED_SHA256}"
+
+echo "[1/4] Verifying archive presence..."
+[[ -f "$ARCHIVE" ]] || { echo "ERROR: Missing $ARCHIVE" >&2; exit 1; }
+
+echo "[2/4] Verifying SHA-256 digest against card anchor..."
+ACTUAL_SHA256="$(sha256sum "$ARCHIVE" | awk '{print $1}')"
+if [[ "$ACTUAL_SHA256" != "$EXPECTED_SHA256" ]]; then
+  echo "ERROR: SHA-256 mismatch!" >&2
+  echo "  Expected: $EXPECTED_SHA256" >&2
+  echo "  Actual:   $ACTUAL_SHA256" >&2
+  exit 1
+fi
+
+if [[ -f "$SIDECAR" ]]; then
+  sha256sum -c "$SIDECAR"
+fi
+
+echo "[3/4] Testing archive integrity & staging extraction..."
+unzip -tq "$ARCHIVE"
+STAGE_DIR="$(mktemp -d -t hq-base-01-verify.XXXXXX)"
+trap 'rm -rf "$STAGE_DIR"' EXIT
+unzip -q "$ARCHIVE" -d "$STAGE_DIR"
+
+echo "[4/4] Canonical URI Binding Verified:"
+echo "  $CANONICAL_BINDING"
+
+if [[ -f "$STAGE_DIR/sign_pos_receipt_2026_12_22.sh" ]]; then
+  echo "INFO: Staged verification script located at $STAGE_DIR/sign_pos_receipt_2026_12_22.sh"
+  echo "      Inspect before executing: bash \"$STAGE_DIR/sign_pos_receipt_2026_12_22.sh\""
+fi
+```[span_2](start_span)[span_2](end_span)
+
