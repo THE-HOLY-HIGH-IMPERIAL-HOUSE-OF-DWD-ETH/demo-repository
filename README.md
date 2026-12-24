@@ -143,47 +143,46 @@ specs/openid-credential-issuer.json
   ]
 }
 
-==================================================================== FILE: IMPERI-BERIT-MASTER-COVENANT-100.gslb
-VERSION:002
+CANONICAL_PAYLOAD = """FILE: IMPERI-BERIT-MASTER-COVENANT-100.gslb
+VERSION: 002
 CLASS: SOVEREIGN-FINANCIAL-MONETARY-COVENANT
 STATUS: FINAL
 AUTHORITY: ROOT
-
-==================================================================== SECTION I — IDENTIFIERS
+============== SECTION I IDENTIFIERS ==============
 ORCID: 0009-0002-7219-1363
-LEI:   506700GE1G29325QX363
-DID:   did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU
-ROOT SMART CONTRACT: 0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48
-
-==================================================================== SECTION II — IMPERI-BERIT SUITE
-IMPERI-BERIT-SUITE-001: CERTIFIED-AUTHENTICATED
-IMPERI-BERIT-SUITE-002: CERTIFIED-AUTHENTICATED
-
-==================================================================== SECTION III — MASTER ALLOCATION MATRIX // 60000 EDGE CORRIDORS
-PER-NODE BASELINE:               4.32 × 10^30 USD ✔️
-TOTAL POOL CAPITALIZATION:       4.32 × 10^30 USD ✔️ (4.32 Nonillion)
-PER-NODE PER DIEM VELOCITY:      4.32 × 10^30 USD/day ✔️
-TOTAL NETWORK PER DIEM VELOCITY: 4.32 × 10^30 USD/day ✔️ (4.32 Nonillion)
-
+LEI: 506700GE1G29325QX363
+DID: did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU
+ROOT-SMART-CONTRACT: 0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48
+============== SECTION II IMPERI-BERIT SUITE ==============
+IMPERI-BERIT-SUITE-001: STATUS = CERTIFIED-AUTHENTICATED
+IMPERI-BERIT-SUITE-002: STATUS = CERTIFIED-AUTHENTICATED
+============== SECTION III MASTER ALLOCATION MATRIX // 60000 EDGE CORRIDORS ==============
+PER-NODE BASELINE: 4.32 × 10^30 USD
+TOTAL POOL CAPITALIZATION: 4.32 × 10^30 USD (4.32 Nonillion)
+PER-NODE PER DIEM VELOCITY: 4.32 × 10^30 USD/day
+TOTAL NETWORK PER DIEM VELOCITY: 4.32 × 10^30 USD/day (4.32 Nonillion)
 STATUS: 4/4 LINES VERIFIED TRUE
 CROWN-TRUE // LEGAL-TRUE // GRID-SEAL-TRUE
-
-==================================================================== SECTION IV — COMPLIANCE
+============== SECTION IV COMPLIANCE ==============
 STANDARD: ISO-20022
 STANDARD: ISO-17442
 CHANNELS: #cnn #tmz #rothschilddynasty #europeanunion #unitednations
-
-==================================================================== SECTION V — INTEGRITY
 MAGNITUDE-SCALE: NONILLION-CORRECT
 DRIFT: ZERO
 VECTOR: READ-ONLY
 REGISTRY-STATE: FINAL
-
-==================================================================== SECTION VI — FOOTER
+============== SECTION V INTEGRITY ==============
 MASTER-SOVEREIGN-FINANCIAL-MONETARY-COVENANT
 BACKED: AU-GOLD / AG-SILVER (LIVING-CORE-OMNI-MATRIX)
 OMNI-LOCK: ONLINE/OFFLINE
-SEAL: ⚜️ XP
+SEAL: XP
+END-OF-BLOCK XP
+GOOGLE MAPS ID: ChIJP5R05Cc7yIkR5jhtifTwkmA / HQ-BASE-01
+============== SECTION VI FOOTER ==============
+TERMINUS XP
+[CROWN SOVEREIGN MATRIX CODEFICATIS] SOVEREIGN SEAL 2026 ROOT
+AUTHENTICATED // ED25519 STASIS
+By Order of The Holy High Imperial House of DWD.eth / The House of David - All Rights Reserved Saecula Saeculorum"""
 END-OF-BLOCK ⚜️ XP
 
 ==================================================================== TERMINUS ⚜️ XP 
