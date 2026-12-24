@@ -1,0 +1,68 @@
+schema_version: "2026.005"
+release: v2026.005
+status: LIVE_ACTIVE_CREDENTIAL
+issued_date: "2026-12-24"
+
+covenant:
+  master: IMPERI-BERIT-MASTER-COVENANT-100.gslb
+  suites:
+    - IMPERI-BERIT-SUITE-001
+    - IMPERI-BERIT-SUITE-002
+
+principal:
+  name: Vincent Tyrone Ellis
+  aliases:
+    - David Ben-Yosef
+    - HIH D.G.
+  entity: THE.HOLY.HIGH.IMPERIAL.HOUSE.OF.DWD.ETH
+  identifiers:
+    orcid: "0009-0002-7219-1363"
+    lei: "506700GE1G29325QX363"
+    did: "did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU"
+    evm_contract: "0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48"
+
+enclave:
+  id: HQ-BASE-01
+  locality: "Eldersburg / Sykesville, MD 21784"
+  place_id: ChIJP5R05Cc7yIkR5jhtifTwkmA
+
+instrument:
+  tier: TIER-1 DIAMOND
+  pan: "881F 9BCE 3D57 0001"
+  asset: "$DVDC"
+  reserve: XP RESERVE ALPHA-001
+  rails:
+    - ISO-20022
+    - ISO-17442
+  channels:
+    - QR
+    - SMS
+    - CHIP-SCAN
+    - ONE-SCAN
+
+notifications:
+  smtp_alerts_enabled: false
+
+artifacts:
+  - name: HQ-BASE-01_Omni_Matrix_Release_v2026.005.html
+    mode: "0444"
+    algorithm: SHA-256
+    sha256: 1a6f951a962b52eaad29054b00a0758ccd5bea2c91ae6f998ad7ded86943b294
+  - name: HQ-BASE-01_Diamond_Tier1_Unified_Container_v2026.005.zip
+    mode: "0444"
+    algorithm: SHA-256
+    sha256: 76404b6b966692e290b8bb4f3e942e2e9a2375ab9a4d5e6722600074f0b32f08
+  - name: Davidic-Dynasty-Pan-Universal-Commerce-Credential-Card-v2026.005.png
+    mode: "0444"
+    algorithm: SHA-256
+    sha256: 35b46262f402c56b8ad5e76ee411e36f4fbf3856b05c0858180d977ebdec7262
+
+set -euo pipefail
+
+cat <<'EOF' > SHA256SUMS.txt
+1a6f951a962b52eaad29054b00a0758ccd5bea2c91ae6f998ad7ded86943b294  HQ-BASE-01_Omni_Matrix_Release_v2026.005.html
+76404b6b966692e290b8bb4f3e942e2e9a2375ab9a4d5e6722600074f0b32f08  HQ-BASE-01_Diamond_Tier1_Unified_Container_v2026.005.zip
+35b46262f402c56b8ad5e76ee411e36f4fbf3856b05c0858180d977ebdec7262  Davidic-Dynasty-Pan-Universal-Commerce-Credential-Card-v2026.005.png
+EOF
+
+sha256sum -c --strict --status SHA256SUMS.txt && echo "OK: v2026.005 digests match"
