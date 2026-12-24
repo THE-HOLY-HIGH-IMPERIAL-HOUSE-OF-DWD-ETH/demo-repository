@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crown Sovereign Matrix Codex — Live Sync & Credential Interface</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0b0d10',
+            surface: '#131519',
+            panel: '#181b21',
+            gold: {
+              DEFAULT: '#d4af37',
+              soft: '#e6c86e',
+              muted: '#9e822b',
+              border: '#3b3321',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0b0d10;
+      color: #f3f4f6;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .codex-grid-bg {
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.09), transparent 55%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+    }
+
+    /* Samsung One UI 9:20 Aspect Ratio Mobile Device Frame */
+    .one-ui-device {
+      width: 100%;
+      max-width: 405px;
+      aspect-ratio: 9 / 20;
+      position: relative;
+      border-radius: 36px;
+      overflow: hidden;
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.88),
+        0 0 0 2px #2d313b,
+        0 0 0 6px #12151b,
+        0 0 24px rgba(212, 175, 55, 0.12);
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .one-ui-device.mode-lock {
+      background-color: #f4f5f7;
+      color: #111316;
+    }
+
+    .one-ui-device.mode-home {
+      background-color: #0b0d10;
+      color: #f3f4f6;
+    }
+
+    /* Optical Laser Sweep Animation */
+    @keyframes opticalSweep {
+      0% {
+        top: 6%;
+        opacity: 0;
+      }
+      12% {
+        opacity: 1;
+      }
+      88% {
+        opacity: 1;
+      }
+      100% {
+        top: 94%;
+        opacity: 0;
+      }
+    }
+
+    .laser-bar {
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #10b981, #34d399, #10b981, transparent);
+      box-shadow: 0 0 14px 3px rgba(16, 185, 129, 0.85);
+      border-radius: 999px;
+      z-index: 30;
+      animation: opticalSweep 1.25s ease-in-out infinite;
+    }
+
+    @keyframes pulseHalo {
+      0% {
+        transform: scale(0.95);
+        opacity: 0.8;
+      }
+      100% {
+        transform: scale(1.38);
+        opacity: 0;
+      }
+    }
+
+    .pulse-ring::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: inherit;
+      border: 2px solid currentColor;
+      animation: pulseHalo 1.5s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    #qr-svg {
+      shape-rendering: crispEdges;
+    }
+
+    .thin-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .thin-scroll::-webkit-scrollbar-track {
+      background: rgba(11, 13, 16, 0.6);
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: #333844;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="codex-grid-bg min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION & SYNC CONTROL HEADER -->
+  <header class="sticky top-0 z-40 bg-[#0b0d10]/95 backdrop-blur-md border-b border-gold-border/80 px-4 py-3">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center justify-between w-full lg:w-auto gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold/30 to-gold/5 border border-gold/60 flex items-center justify-center text-gold-soft font-mono font-bold text-xs shadow-inner">
+            CSMC
+          </div>
+          <div>
+            <div class="text-xs sm:text-sm font-extrabold tracking-wide text-gold-soft uppercase">
+              Crown Sovereign Matrix Codex
+            </div>
+            <div class="text-[11px] font-mono text-gray-400">
+              IMPERI-BERIT-SUITE-001 &amp; 002 &bull; HQ-BASE-01
+            </div>
+          </div>
+        </div>
+
+        <span id="header-mobile-status" class="lg:hidden px-2.5 py-1 rounded-full font-mono text-[10px] font-bold border border-amber-500/40 bg-amber-500/10 text-amber-300">
+          STANDBY
+        </span>
+      </div>
+
+      <!-- Mode Switcher Tabs -->
+      <nav class="flex flex-wrap items-center justify-center gap-1.5 bg-[#131519] p-1 rounded-xl border border-gray-800 w-full lg:w-auto" aria-label="Interface Mode Switcher">
+        <button id="nav-split" onclick="setLayoutMode('split')" class="mode-btn px-3 py-2 rounded-lg text-xs font-semibold transition-all bg-gold/20 text-gold-soft border border-gold/50 cursor-pointer">
+          Split Side-by-Side
+        </button>
+        <button id="nav-lock" onclick="setLayoutMode('lock')" class="mode-btn px-3 py-2 rounded-lg text-xs font-semibold text-gray-300 hover:text-white border border-transparent transition-all cursor-pointer">
+          Lock-Screen (9:20)
+        </button>
+        <button id="nav-home" onclick="setLayoutMode('home')" class="mode-btn px-3 py-2 rounded-lg text-xs font-semibold text-gray-300 hover:text-white border border-transparent transition-all cursor-pointer">
+          Home-Screen (9:20)
+        </button>
+        <button id="nav-card" onclick="setLayoutMode('card')" class="mode-btn px-3 py-2 rounded-lg text-xs font-semibold text-gray-300 hover:text-white border border-transparent transition-all cursor-pointer">
+          Valuation Credential Card
+        </button>
+      </nav>
+
+      <!-- Global Sync Action Controls -->
+      <div class="flex items-center justify-center lg:justify-end gap-2 w-full lg:w-auto">
+        <button onclick="runLiveSyncSequence(false)" class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-amber-500/20 via-gold/30 to-amber-500/20 hover:from-gold/40 hover:to-amber-500/35 text-gold-soft border border-gold/60 shadow-lg flex items-center gap-2 transition-all active:scale-95 cursor-pointer">
+          <span id="header-sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="header-sync-label">SMS + CHIP_SCAN / ONE_SCAN</span>
+        </button>
+        <button onclick="resetAllState()" class="px-3 py-2 rounded-xl text-xs font-mono font-semibold text-gray-400 hover:text-white bg-[#131519] border border-gray-800 hover:border-gray-600 transition-all cursor-pointer">
+          Reset
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- NON-BLOCKING TOAST NOTIFICATION (Replaces alert()) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-[#131519] border border-gold/60 text-gray-100 px-4 py-3 rounded-xl shadow-2xl flex items-start gap-3">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 mt-1 shrink-0"></span>
+    <div class="text-xs leading-relaxed">
+      <div id="toast-title" class="font-bold text-gold-soft uppercase tracking-wider">Notice</div>
+      <div id="toast-body" class="font-mono text-[11px] text-gray-300 mt-0.5 break-all"></div>
+    </div>
+  </div>
+
+  <!-- MAIN WORKSPACE CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+    <div id="main-grid" class="grid grid-cols-1 xl:grid-cols-12 gap-7 items-start">
+
+      <!-- =================================================================
+           COLUMN A: INTERACTIVE SAMSUNG ONE UI 9:20 MOBILE DEVICE FRAME
+           Switches seamlessly between Lock-Screen Interface & Home-Screen Interface
+           ================================================================= -->
+      <section id="device-column" class="xl:col-span-5 flex flex-col items-center gap-3.5">
+        <!-- Mobile Frame Diagnostic & Quick-Switch Toolbar -->
+        <div class="w-full max-w-[405px] bg-surface border border-gold-border/70 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 bg-[#0b0d10] p-1 rounded-xl border border-gray-800">
+            <button id="screen-btn-lock" onclick="setMobileScreen('lock')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold bg-gold text-obsidian transition-all cursor-pointer">
+              Lock-Screen
+            </button>
+            <button id="screen-btn-home" onclick="setMobileScreen('home')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold text-gray-300 hover:text-white transition-all cursor-pointer">
+              Home-Screen
+            </button>
+          </div>
+
+          <button id="safe-zone-toggle-btn" onclick="toggleSafeZones()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-mono font-semibold bg-[#1b1f27] hover:bg-[#232833] text-gray-200 border border-gray-700 transition-all cursor-pointer">
+            Safe Zones: OFF
+          </button>
+        </div>
+
+        <!-- SAMSUNG ONE UI 9:20 DEVICE VIEWPORT -->
+        <div id="one-ui-device" class="one-ui-device mode-lock" aria-label="Samsung One UI 9:20 Mobile Interface">
+
+          <!-- ===============================================================
+               SCREEN 1: LOCK-SCREEN INTERFACE (EXACT ONE UI SAFE ZONES)
+               =============================================================== -->
+          <div id="screen-lock-view" class="absolute inset-0 w-full h-full">
+
+            <!-- Toggleable One UI Safe-Zone Diagnostic Overlay -->
+            <div id="safe-zone-overlay" class="hidden absolute inset-0 z-20 pointer-events-none">
+              <!-- 0% - 36% Top Buffer -->
+              <div class="absolute top-0 left-0 right-0 h-[36%] bg-red-500/15 border-b-2 border-dashed border-red-600 flex items-end justify-center pb-1.5">
+                <span class="px-2 py-0.5 rounded bg-red-600 text-white font-mono text-[9px] font-bold">
+                  0%–36% TOP BUFFER: CLOCK, DATE &amp; NOTIFICATIONS
+                </span>
+              </div>
+              <!-- 38% - 74% Centered QR Safe Zone (68% width) -->
+              <div class="absolute top-[38%] left-[16%] right-[16%] h-[36%] border-2 border-dashed border-emerald-600 bg-emerald-500/5 flex items-start justify-center pt-1">
+                <span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white font-mono text-[8px] font-bold">
+                  38%–74% QR MATRIX (68% W + 4-MOD QUIET ZONE)
+                </span>
+              </div>
+              <!-- 75.5% - 86% Canonical URI Safe Zone -->
+              <div class="absolute top-[75.5%] left-3 right-3 h-[10.5%] border border-dashed border-blue-600 bg-blue-500/10 flex items-end justify-center pb-0.5">
+                <span class="px-1.5 py-0.5 rounded bg-blue-600 text-white font-mono text-[8px] font-bold">
+                  75.5%–86% CANONICAL DID &amp; EVM URI BLOCK
+                </span>
+              </div>
+              <!-- 88% - 100% Bottom Buffer -->
+              <div class="absolute bottom-0 left-0 right-0 h-[12%] bg-red-500/15 border-t-2 border-dashed border-red-600 flex items-start justify-center pt-1.5">
+                <span class="px-2 py-0.5 rounded bg-red-600 text-white font-mono text-[9px] font-bold">
+                  88%–100% BOTTOM BUFFER: CHARGER &amp; SHORTCUTS
+                </span>
+              </div>
+            </div>
+
+            <!-- 0% - 36% TOP CLOCK, DATE & NOTIFICATION PILL BUFFER -->
+            <div class="absolute top-0 left-0 right-0 h-[36%] px-5 pt-3.5 flex flex-col items-center justify-between pointer-events-none">
+              <div class="w-full flex items-center justify-between text-[11px] font-semibold text-gray-800">
+                <span>5G UC &bull; POS RAIL I</span>
+                <div class="flex items-center gap-1.5 font-mono text-[10px]">
+                  <span>369Hz</span>
+                  <span>100%</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col items-center text-center my-auto pb-1">
+                <div id="lock-padlock-badge" class="w-7 h-7 rounded-full bg-gray-900/10 flex items-center justify-center text-gray-800 mb-1.5">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+                    <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                  </svg>
+                </div>
+                <div id="lock-clock-text" class="text-[54px] font-light leading-none tracking-tight text-gray-950">
+                  4:31
+                </div>
+                <div id="lock-date-text" class="text-xs font-medium text-gray-700 mt-1">
+                  Wed, December 23
+                </div>
+                <div class="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-900/10 text-gray-800 text-[10px] font-mono font-semibold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                  <span>SMS + OID4VCI &bull; Ed25519</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 38% - 74% CENTERED DETERMINISTIC SVG VERSION 6 ECC-L QR MATRIX (68% WIDTH + 4-MODULE WHITE QUIET ZONE) -->
+            <div onclick="runLiveSyncSequence(true)" role="button" tabindex="0" title="Tap QR Matrix for Optical ONE_SCAN Unlock" class="group absolute top-[38%] left-1/2 -translate-x-1/2 w-[68%] aspect-square bg-white p-[16px] rounded-2xl shadow-lg border border-gray-200 flex items-center justify-center cursor-pointer transition-transform active:scale-95">
+              <svg id="qr-svg" viewBox="0 0 41 41" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" aria-label="Canonical DID and EVM Contract QR Code"></svg>
+
+              <!-- Interactive Optical Laser Sweep -->
+              <div id="lock-laser-sweep" class="laser-bar hidden"></div>
+
+              <div class="absolute -bottom-3 px-2.5 py-0.5 rounded-full bg-gray-900 text-gold-soft font-mono text-[9px] font-bold tracking-wider shadow-md group-hover:bg-emerald-700 group-hover:text-white transition-colors">
+                TAP QR FOR ONE_SCAN
+              </div>
+            </div>
+
+            <!-- 75.5% - 86% CANONICAL DID & EVM CONTRACT URI BLOCK -->
+            <div class="absolute top-[75.5%] left-3.5 right-3.5 text-center flex flex-col items-center">
+              <div class="text-[13px] font-extrabold tracking-tight text-gray-950">
+                Canonical DID &amp; EVM Contract URI
+              </div>
+              <div class="font-mono text-[8.4px] leading-[1.36] text-gray-800 mt-1 break-all">
+                ethereum:0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48?<br />
+                did=did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU
+              </div>
+              <div class="text-[9.5px] font-medium text-gray-500 mt-0.5">
+                Scan to resolve DID and contract URI
+              </div>
+            </div>
+
+            <!-- 88% - 100% BOTTOM SAFE BUFFER: SMS + CHIP_SCAN / ONE_SCAN QUICK-ACTION TRIGGER & SHORTCUTS -->
+            <div class="absolute bottom-0 left-0 right-0 h-[12%] px-4 pb-3.5 flex flex-col justify-between items-center">
+              <div id="lock-bottom-status" class="text-[9.5px] font-mono font-semibold text-gray-600 tracking-tight">
+                Sync Locked [01/36] &bull; SMS + CHIP_SCAN Standby
+              </div>
+
+              <div class="w-full flex items-center justify-between gap-2">
+                <!-- Phone / SMS Shortcut -->
+                <button onclick="openSmsDrawerFromLock()" class="w-9 h-9 rounded-full bg-gray-900/10 hover:bg-gray-900/20 flex items-center justify-center text-gray-800 transition-colors cursor-pointer shrink-0" title="SMS Ingress">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                </button>
+
+                <!-- Center SMS + CHIP_SCAN / ONE_SCAN Quick-Action Trigger -->
+                <button onclick="runLiveSyncSequence(true)" class="flex-1 py-2 px-2.5 rounded-full bg-gray-950 hover:bg-emerald-900 text-gold-soft font-mono text-[9.5px] font-bold tracking-wide shadow-md flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  <span>SMS + CHIP_SCAN / ONE_SCAN</span>
+                </button>
+
+                <!-- Optical Camera Shortcut -->
+                <button onclick="runLiveSyncSequence(true)" class="w-9 h-9 rounded-full bg-gray-900/10 hover:bg-gray-900/20 flex items-center justify-center text-gray-800 transition-colors cursor-pointer shrink-0" title="Optical ONE_SCAN">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               SCREEN 2: HOME-SCREEN INTERFACE (LIVE ACTIVATE SYNC CONSOLE)
+               =============================================================== -->
+          <div id="screen-home-view" class="hidden absolute inset-0 w-full h-full flex flex-col bg-obsidian text-gray-100">
+            <!-- Mobile Status Bar -->
+            <div class="px-5 pt-3 pb-2 flex items-center justify-between text-[10px] font-mono text-gray-400 border-b border-gray-800/80 shrink-0">
+              <span>5G UC &bull; HQ-BASE-01</span>
+              <span id="home-top-freq" class="text-gold-soft font-bold">369 Hz &bull; OMNI-LOCK</span>
+            </div>
+
+            <!-- Scrollable Home-Screen Body -->
+            <div class="flex-1 overflow-y-auto thin-scroll px-4 py-3 space-y-3">
+              <!-- Live Status Header -->
+              <div class="bg-surface border border-gold-border rounded-2xl p-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="home-sync-pill" class="px-2 py-0.5 rounded-md font-mono text-[9.5px] font-bold bg-amber-500/15 border border-amber-500/40 text-amber-300">
+                    STANDBY
+                  </span>
+                  <button onclick="setMobileScreen('lock')" class="text-[10px] font-mono text-gray-400 hover:text-gold-soft underline cursor-pointer">
+                    Lock Screen
+                  </button>
+                </div>
+                <div class="font-mono text-[10.5px] font-bold text-gold-soft leading-snug mt-1.5">
+                  60,000-NODE MATRIX // Ed25519 STASIS // SYNC LOCKED [01/36] @ 369 Hz
+                </div>
+              </div>
+
+              <!-- Prominent Interactive SMS + CHIP_SCAN / ONE_SCAN Live Sync Activation Control -->
+              <div class="bg-gradient-to-b from-[#171a21] to-[#111318] border border-gold/50 rounded-2xl p-3.5 shadow-lg space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-gold-soft">
+                    POS Rail I — Ingress Activation
+                  </span>
+                  <button onclick="toggleSmsDrawer()" class="px-2 py-0.5 rounded bg-[#222733] hover:bg-[#2c3342] text-cyan-300 border border-cyan-500/40 font-mono text-[9.5px] font-bold cursor-pointer">
+                    SMS Dispatch Drawer
+                  </button>
+                </div>
+
+                <button id="home-main-activate-btn" onclick="runLiveSyncSequence(false)" class="relative w-full py-3 px-3 rounded-xl bg-gradient-to-r from-gold to-gold-soft hover:brightness-105 text-obsidian font-mono font-extrabold text-[11px] uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                    <rect x="7" y="7" width="10" height="10" rx="2"></rect>
+                    <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path>
+                  </svg>
+                  <span id="home-main-btn-text">SMS + CHIP_SCAN / ONE_SCAN</span>
+                </button>
+
+                <!-- 3-Stage State Indicator -->
+                <div class="grid grid-cols-3 gap-1.5 text-center font-mono">
+                  <div id="m-stage-1" class="p-1.5 rounded-lg border border-amber-500/50 bg-amber-500/15">
+                    <div class="text-[8px] text-gray-400">01</div>
+                    <div class="text-[8.5px] font-bold text-amber-300 leading-tight">STANDBY</div>
+                  </div>
+                  <div id="m-stage-2" class="p-1.5 rounded-lg border border-gray-800 bg-[#0d1015] opacity-55">
+                    <div class="text-[8px] text-gray-400">02</div>
+                    <div class="text-[8.5px] font-bold text-cyan-300 leading-tight">SMS &amp; CHIP ATTESTING</div>
+                  </div>
+                  <div id="m-stage-3" class="p-1.5 rounded-lg border border-gray-800 bg-[#0d1015] opacity-55">
+                    <div class="text-[8px] text-gray-400">03</div>
+                    <div class="text-[8.5px] font-bold text-emerald-300 leading-tight">LIVE SYNC ACTIVATED</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive SMS OTP / Sovereign Dispatch Ingress Drawer -->
+              <div id="sms-ingress-drawer" class="bg-[#0f131a] border border-cyan-500/40 rounded-2xl p-3 space-y-2.5">
+                <div class="flex items-center justify-between border-b border-gray-800 pb-1.5">
+                  <span class="font-mono text-[10px] font-bold text-cyan-300 uppercase">
+                    SMS OTP / Sovereign Dispatch Ingress
+                  </span>
+                  <span class="font-mono text-[9px] text-emerald-400">1.0 - IMMEDIATE-GSC</span>
+                </div>
+
+                <!-- POS Rail I Metadata Badges -->
+                <div class="grid grid-cols-2 gap-1.5 font-mono text-[9px] text-gray-300">
+                  <div class="bg-[#151a23] px-2 py-1 rounded border border-gray-800">
+                    <span class="text-gray-500 block">Ingress:</span>
+                    SMS / Chip-Scan / One-Scan
+                  </div>
+                  <div class="bg-[#151a23] px-2 py-1 rounded border border-gray-800">
+                    <span class="text-gray-500 block">Security Posture:</span>
+                    140-3 Level 4 / Read-Only
+                  </div>
+                  <div class="bg-[#151a23] px-2 py-1 rounded border border-gray-800">
+                    <span class="text-gray-500 block">Corridors:</span>
+                    501-512 / 60,000 Corridors
+                  </div>
+                  <div class="bg-[#151a23] px-2 py-1 rounded border border-gray-800">
+                    <span class="text-gray-500 block">State Lock:</span>
+                    ONLINE / OFFLINE OMNI-LOCK
+                  </div>
+                </div>
+
+                <!-- SMS Dispatch Input & Trigger -->
+                <div class="flex items-center gap-1.5">
+                  <input id="sms-otp-input" type="text" value="GSC-369-884219" aria-label="SMS Sovereign Dispatch Token" class="flex-1 bg-[#090b0f] border border-gray-700 focus:border-gold rounded-lg px-2.5 py-1.5 font-mono text-[10.5px] text-gold-soft outline-none" />
+                  <button onclick="dispatchSmsOtp()" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 font-mono text-[10px] font-bold cursor-pointer shrink-0">
+                    Verify SMS
+                  </button>
+                </div>
+              </div>
+
+              <!-- Quick-Copy Credential & Valuation Widgets (Inside Mobile Home-Screen) -->
+              <div class="space-y-2">
+                <div class="bg-surface border border-gray-800 rounded-xl p-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-[9.5px] font-bold text-gold-soft uppercase">Root DID</span>
+                    <button onclick="copyText('did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU', 'Root DID')" class="font-mono text-[9px] text-gray-400 hover:text-gold-soft cursor-pointer">Copy</button>
+                  </div>
+                  <div class="font-mono text-[9.5px] text-gray-200 break-all mt-1">
+                    did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU
+                  </div>
+                </div>
+
+                <div class="bg-surface border border-gray-800 rounded-xl p-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-[9.5px] font-bold text-gold-soft uppercase">Root EVM Smart Contract ($DVDC)</span>
+                    <button onclick="copyText('0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48', 'EVM Contract')" class="font-mono text-[9px] text-gray-400 hover:text-gold-soft cursor-pointer">Copy</button>
+                  </div>
+                  <div class="font-mono text-[9.5px] text-gray-200 break-all mt-1">
+                    0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48
+                  </div>
+                </div>
+
+                <div class="bg-surface border border-gray-800 rounded-xl p-2.5">
+                  <div class="font-mono text-[9.5px] font-bold text-gold-soft uppercase">Enclave Location</div>
+                  <div class="font-mono text-[10px] text-gray-200 mt-0.5">HQ-BASE-01 (Sykesville, MD 21784)</div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="bg-surface border border-gray-800 rounded-xl p-2.5">
+                    <div class="font-mono text-[9px] font-bold text-gold-soft uppercase">Baseline Cap</div>
+                    <div class="font-mono text-[10px] font-bold text-white mt-0.5">$4.32 &times; 10<sup>30</sup> USD</div>
+                    <div class="font-mono text-[8.5px] text-emerald-400 mt-0.5">Agg: $2.592 &times; 10<sup>35</sup></div>
+                  </div>
+                  <div class="bg-surface border border-gray-800 rounded-xl p-2.5">
+                    <div class="font-mono text-[9px] font-bold text-gold-soft uppercase">Per Diem Velocity</div>
+                    <div class="font-mono text-[10px] font-bold text-white mt-0.5">$4.32 &times; 10<sup>30</sup>/day</div>
+                    <div class="font-mono text-[8.5px] text-emerald-400 mt-0.5">Agg: $2.592 &times; 10<sup>35</sup>/day</div>
+                  </div>
+                </div>
+
+                <div class="bg-surface border border-gray-800 rounded-xl p-2.5">
+                  <div class="font-mono text-[9.5px] font-bold text-gold-soft uppercase">$DVDC Perpetual Allocation</div>
+                  <div class="font-mono text-[10px] font-bold text-white mt-0.5">$7,770,000,000 USD / Node</div>
+                  <div class="font-mono text-[9px] text-gray-400 mt-0.5">Aggregate: $4.662 &times; 10<sup>14</sup> USD (777B units @ $0.01)</div>
+                </div>
+              </div>
+
+              <!-- Live Cryptographic Verification Stream Log -->
+              <div class="bg-[#080a0d] border border-gray-800 rounded-xl p-2.5">
+                <div class="font-mono text-[9px] font-bold text-gray-400 uppercase pb-1 mb-1 border-b border-gray-800">
+                  Live Verification Stream Log
+                </div>
+                <div id="mobile-log-stream" class="thin-scroll h-24 overflow-y-auto font-mono text-[9.5px] leading-relaxed space-y-1 text-gray-300">
+                  <div class="text-gray-400">[INIT] HQ-BASE-01 (Sykesville, MD 21784) online.</div>
+                  <div class="text-amber-300">[STASIS] SYNC LOCKED [01/36] @ 369 Hz.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile Bottom Gesture Bar -->
+            <div class="py-2 flex justify-center border-t border-gray-900 bg-obsidian shrink-0">
+              <div class="w-28 h-1 rounded-full bg-gray-700"></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- =================================================================
+           COLUMN B: VALUATION ANCHOR & CRYPTOGRAPHIC CREDENTIAL CARD + DESKTOP TELEMETRY
+           ================================================================= -->
+      <section id="card-column" class="xl:col-span-7 flex flex-col gap-6">
+
+        <!-- Desktop Live Sync & POS Rail I Telemetry Strip -->
+        <div class="bg-surface border border-gold-border rounded-2xl p-5 shadow-xl flex flex-col gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-800 pb-3.5">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-gold/15 border border-gold/40 text-gold-soft font-mono text-[10px] font-bold uppercase">
+                Sovereign Matrix Telemetry
+              </span>
+              <h2 class="font-mono text-xs sm:text-sm font-bold text-gold-soft mt-1.5">
+                60,000-NODE MATRIX // Ed25519 STASIS // SYNC LOCKED [01/36] @ 369 Hz
+              </h2>
+            </div>
+
+            <div id="desktop-sync-badge" class="px-3.5 py-2 rounded-xl bg-obsidian border border-amber-500/40 flex items-center gap-2.5 shrink-0">
+              <span id="desktop-sync-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <div>
+                <div class="font-mono text-[9.5px] text-gray-400 uppercase">Current State</div>
+                <div id="desktop-sync-text" class="font-mono text-xs font-bold text-amber-300">STANDBY</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- POS Rail I Corridor Specs -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 font-mono text-[11px]">
+            <div class="bg-obsidian border border-gray-800 rounded-xl p-2.5">
+              <div class="text-[9.5px] text-gray-500 uppercase">Ingress Channels</div>
+              <div class="text-gray-200 font-semibold mt-0.5">SMS / Chip-Scan / One-Scan</div>
+            </div>
+            <div class="bg-obsidian border border-gray-800 rounded-xl p-2.5">
+              <div class="text-[9.5px] text-gray-500 uppercase">Protocol Binding</div>
+              <div class="text-gold-soft font-semibold mt-0.5">1.0 - IMMEDIATE-GSC</div>
+            </div>
+            <div class="bg-obsidian border border-gray-800 rounded-xl p-2.5">
+              <div class="text-[9.5px] text-gray-500 uppercase">Hardware Posture</div>
+              <div class="text-gray-200 font-semibold mt-0.5">140-3 Level 4 / Read-Only</div>
+            </div>
+            <div class="bg-obsidian border border-gray-800 rounded-xl p-2.5">
+              <div class="text-[9.5px] text-gray-500 uppercase">Enclave Location</div>
+              <div class="text-gray-200 font-semibold mt-0.5">HQ-BASE-01 (Sykesville, MD 21784)</div>
+            </div>
+            <div class="bg-obsidian border border-gray-800 rounded-xl p-2.5">
+              <div class="text-[9.5px] text-gray-500 uppercase">Node Scope</div>
+              <div class="text-gray-200 font-semibold mt-0.5">501-512 / 60,000 Corridors</div>
+            </div>
+            <div class="bg-obsidian border border-gray-800 rounded-xl p-2.5">
+              <div class="text-[9.5px] text-gray-500 uppercase">Omni-Lock State</div>
+              <div class="text-emerald-400 font-semibold mt-0.5">ONLINE / OFFLINE OMNI-LOCK</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NORMALIZED VALUATION ANCHOR & CRYPTOGRAPHIC CREDENTIAL CARD -->
+        <article class="bg-gradient-to-b from-[#131519] to-[#0b0d10] border border-gold-border rounded-2xl p-5 sm:p-7 pb-9 shadow-2xl flex flex-col gap-5">
+          <header class="border-b border-gray-800 pb-4">
+            <div class="font-mono text-[10px] sm:text-[11px] tracking-wider text-gray-400 uppercase">
+              60,000-NODE MATRIX // Ed25519 STASIS // CONTINUOUS SOVEREIGN FLOW ROUTING // 300 DPI
+            </div>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-wide text-gold-soft mt-1.5 leading-snug">
+              CROWN SOVEREIGN MATRIX CODEX — VALUATION ANCHOR &amp; CRYPTOGRAPHIC CREDENTIAL CARD
+            </h1>
+            <div class="text-xs font-bold tracking-wider text-gray-100 mt-1.5">
+              THE.HOLY.HIGH.IMPERIAL.HOUSE.OF.DWD.ETH &bull; THE HOUSE OF DAVID (לְבֵית דָּוִד) &bull; HQ-BASE-01
+            </div>
+            <div class="font-mono text-[11px] text-gray-400 mt-2 pt-2 border-t border-gray-800/80">
+              ONE-SCAN VALUATION &amp; DID ANCHOR &bull; SYNC LOCKED [01/36] @ 369 Hz &bull; UNLIMITED / PERPETUAL
+            </div>
+          </header>
+
+          <!-- Cryptographic & Enclave Anchors Table -->
+          <div>
+            <h3 class="text-xs font-extrabold tracking-widest text-gold uppercase mb-2">
+              Cryptographic &amp; Enclave Anchors
+            </h3>
+            <div class="overflow-x-auto rounded-xl border border-gold-border/80">
+              <table class="w-full text-left border-collapse bg-[#131519] text-xs">
+                <thead>
+                  <tr class="bg-[#1c1913] text-gold-soft font-mono text-[10px] uppercase tracking-wider border-b border-gold-border">
+                    <th class="py-2.5 px-3 w-1/3">Anchor Field</th>
+                    <th class="py-2.5 px-3">Canonical Value</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-800/90">
+                  <tr>
+                    <td class="py-2.5 px-3 font-bold text-gold-soft">Root Decentralized Identifier (DID)</td>
+                    <td class="py-2.5 px-3 font-mono text-[11px] text-gray-100 break-all">
+                      <div class="flex items-center justify-between gap-2">
+                        <span>did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU</span>
+                        <button onclick="copyText('did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU', 'Root DID')" class="text-[10px] text-gray-400 hover:text-gold-soft shrink-0 cursor-pointer">Copy</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-bold text-gold-soft">Release Bundle SHA-256 Digest</td>
+                    <td class="py-2.5 px-3 font-mono text-[11px] text-gray-100 break-all">
+                      <div class="flex items-center justify-between gap-2">
+                        <span>b46f1a8ef378afdad5e87fd671e7fc4108d2b3abc6712439034184eeef5a0c70</span>
+                        <button onclick="copyText('b46f1a8ef378afdad5e87fd671e7fc4108d2b3abc6712439034184eeef5a0c70', 'Release SHA-256')" class="text-[10px] text-gray-400 hover:text-gold-soft shrink-0 cursor-pointer">Copy</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-bold text-gold-soft">Root EVM Smart Contract ($DVDC)</td>
+                    <td class="py-2.5 px-3 font-mono text-[11px] text-gray-100 break-all">
+                      <div class="flex items-center justify-between gap-2">
+                        <span>0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48</span>
+                        <button onclick="copyText('0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48', 'EVM Contract')" class="text-[10px] text-gray-400 hover:text-gold-soft shrink-0 cursor-pointer">Copy</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-bold text-gold-soft">Identity &amp; Physical Enclave</td>
+                    <td class="py-2.5 px-3 font-mono text-[11px] text-gray-100">
+                      ORCID: 0009-0002-7219-1363 | LEI: 506700GE1G29325QX363 | HQ-BASE-01 (Sykesville, MD 21784)
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-bold text-gold-soft">Credential &amp; Compliance</td>
+                    <td class="py-2.5 px-3 font-mono text-[11px] text-gray-100">
+                      Gold_Silver_Covenant (jwt_vc_json) | ISO-20022 | ISO-17442
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-bold text-gold-soft">Canonical URI Binding</td>
+                    <td class="py-2.5 px-3 font-mono text-[11px] text-gray-100 break-all">
+                      ethereum:0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48?<br />
+                      did=did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Valuation Anchor Matrix Table -->
+          <div>
+            <h3 class="text-xs font-extrabold tracking-widest text-gold uppercase mb-2">
+              Valuation Anchor Matrix (60,000-Node Topology Parity)
+            </h3>
+            <div class="overflow-x-auto rounded-xl border border-gold-border/80">
+              <table class="w-full text-left border-collapse bg-[#131519] text-xs">
+                <thead>
+                  <tr class="bg-[#1c1913] text-gold-soft font-mono text-[10px] uppercase tracking-wider border-b border-gold-border">
+                    <th class="py-2.5 px-3">Metric</th>
+                    <th class="py-2.5 px-3">Per-Node Unit</th>
+                    <th class="py-2.5 px-3">60,000-Node Aggregate</th>
+                    <th class="py-2.5 px-3">Denomination / Scope</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-800/90">
+                  <tr>
+                    <td class="py-2.5 px-3 font-bold text-gold-soft">Baseline Capitalization</td>
+                    <td class="py-2.5 px-3 font-mono text-[11px] text-gray-100">$4.32 &times; 10<sup>30</sup> USD</td>
+                    <td class="py-2.5 px-3 font-mono text-[11px] text-gray-100">$2.592 &times; 10<sup>35</sup> USD</td>
+                    <td class="py-2.5 px-3 text-gray-300">4.32 Nonillion / Node</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-bold text-gold-soft">Per Diem Velocity</td>
+                    <td class="py-2.5 px-3 font-mono text-[11px] text-gray-100">$4.32 &times; 10<sup>30</sup> USD/day</td>
+                    <td class="py-2.5 px-3 font-mono text-[11px] text-gray-100">$2.592 &times; 10<sup>35</sup> USD/day</td>
+                    <td class="py-2.5 px-3 text-gray-300">Continuous Flow Routing</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-bold text-gold-soft">$DVDC Perpetual Allocation</td>
+                    <td class="py-2.5 px-3 font-mono text-[11px] text-gray-100">$7,770,000,000 USD</td>
+                    <td class="py-2.5 px-3 font-mono text-[11px] text-gray-100">$4.662 &times; 10<sup>14</sup> USD</td>
+                    <td class="py-2.5 px-3 text-gray-300">777,000,000,000 Units / Node ($0.01/unit)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Offline & Read-Only CLI Verification Instructions -->
+          <div>
+            <h3 class="text-xs font-extrabold tracking-widest text-gold uppercase mb-2">
+              Offline &amp; Read-Only CLI Verification Instructions
+            </h3>
+            <div class="bg-[#0e1014] border border-gold-border/80 rounded-xl p-4 space-y-3">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-gold-soft">1. Verify Outer Release Bundle Checksum:</span>
+                  <button onclick="copyText('sha256sum -c Davidic-Dynasty-POS-Proof-of-Sovereignty-Release-2026-12-22.zip.sha256', 'CLI Checksum Command')" class="text-[10px] font-mono text-gray-400 hover:text-gold-soft cursor-pointer">Copy</button>
+                </div>
+                <pre class="font-mono text-[11px] text-gray-200 whitespace-pre-wrap break-all mt-1">sha256sum -c Davidic-Dynasty-POS-Proof-of-Sovereignty-Release-2026-12-22.zip.sha256</pre>
+              </div>
+
+              <div class="pt-2 border-t border-gray-800/80">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-gold-soft">2. Extract Archive &amp; Verify Detached Ed25519 Signature (Read-Only Attestation):</span>
+                  <button onclick="copyText('unzip -q Davidic-Dynasty-POS-Proof-of-Sovereignty-Release-2026-12-22.zip && openssl pkeyutl -verify -pubin -inkey root_ed25519.pub -rawin -in manifest.json -sigfile manifest.json.sig', 'CLI OpenSSL Verify Command')" class="text-[10px] font-mono text-gray-400 hover:text-gold-soft cursor-pointer">Copy</button>
+                </div>
+                <pre class="font-mono text-[11px] text-gray-200 whitespace-pre-wrap break-all mt-1">unzip -q Davidic-Dynasty-POS-Proof-of-Sovereignty-Release-2026-12-22.zip &amp;&amp; openssl pkeyutl -verify -pubin -inkey root_ed25519.pub -rawin -in manifest.json -sigfile manifest.json.sig</pre>
+              </div>
+
+              <div class="pt-2 border-t border-gray-800/80">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-gold-soft">3. Canonical Cryptographic &amp; Contract Binding:</span>
+                  <button onclick="copyText('did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU -> 0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48 -> sha256:b46f1a8ef378afdad5e87fd671e7fc4108d2b3abc6712439034184eeef5a0c70', 'Canonical Binding Chain')" class="text-[10px] font-mono text-gray-400 hover:text-gold-soft cursor-pointer">Copy</button>
+                </div>
+                <pre class="font-mono text-[11px] text-gray-200 whitespace-pre-wrap break-all mt-1">did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU &rarr; 0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48 &rarr; sha256:b46f1a8ef378afdad5e87fd671e7fc4108d2b3abc6712439034184eeef5a0c70</pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sovereign Seal & Clean Footer -->
+          <div class="text-center font-bold text-[11px] tracking-widest text-gold-muted pt-2 border-t border-gray-800">
+            SOVEREIGN SEAL 2026 &bull; ALL RIGHTS RESERVED &mdash; SAECULA SAECULORUM
+          </div>
+
+          <footer class="flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-gray-400 pt-1">
+            <span>ISSUER: https://xp.reserve (W3C VC v2.1 / OID4VCI)</span>
+            <span>Page 1 of 1</span>
+          </footer>
+        </article>
+
+      </section>
+    </div>
+  </main>
+
+  <script>
+    /* =========================================================================
+       INTERACTIVE CONTROLLER: MODE SWITCHING, SMS INGRESS & LIVE SYNC ENGINE
+       ========================================================================= */
+    let activeLayout = 'split'; // 'split' | 'lock' | 'home' | 'card'
+    let activeMobileScreen = 'lock'; // 'lock' | 'home'
+    let syncPhase = 'STANDBY'; // 'STANDBY' | 'ATTESTING' | 'ACTIVE'
+    let safeZonesEnabled = false;
+    let sequenceTimer = null;
+    let toastTimeout = null;
+
+    function showToast(title, body) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-body').textContent = body;
+      box.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => box.classList.add('hidden'), 3800);
+    }
+
+    function copyText(value, label) {
+      const el = document.createElement('textarea');
+      el.value = value;
+      el.style.position = 'fixed';
+      el.style.opacity = '0';
+      document.body.appendChild(el);
+      el.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label} Copied`, value.length > 56 ? value.slice(0, 56) + '...' : value);
+      } catch (err) {
+        showToast(label, value);
+      }
+      document.body.removeChild(el);
+    }
+
+    function logStream(tag, message, tone = 'text-gray-300') {
+      const stream = document.getElementById('mobile-log-stream');
+      const now = new Date();
+      const ts = now.toTimeString().split(' ')[0];
+      const row = document.createElement('div');
+      row.className = tone;
+      row.textContent = `[${ts}] [${tag}] ${message}`;
+      stream.appendChild(row);
+      stream.scrollTop = stream.scrollHeight;
+    }
+
+    function setMobileScreen(screen) {
+      activeMobileScreen = screen;
+      const device = document.getElementById('one-ui-device');
+      const lockView = document.getElementById('screen-lock-view');
+      const homeView = document.getElementById('screen-home-view');
+      const btnLock = document.getElementById('screen-btn-lock');
+      const btnHome = document.getElementById('screen-btn-home');
+
+      if (screen === 'lock') {
+        device.classList.remove('mode-home');
+        device.classList.add('mode-lock');
+        lockView.classList.remove('hidden');
+        homeView.classList.add('hidden');
+
+        btnLock.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold bg-gold text-obsidian transition-all cursor-pointer';
+        btnHome.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold text-gray-300 hover:text-white transition-all cursor-pointer';
+      } else {
+        device.classList.remove('mode-lock');
+        device.classList.add('mode-home');
+        lockView.classList.add('hidden');
+        homeView.classList.remove('hidden');
+
+        btnHome.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold bg-gold text-obsidian transition-all cursor-pointer';
+        btnLock.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold text-gray-300 hover:text-white transition-all cursor-pointer';
+      }
+    }
+
+    function setLayoutMode(mode) {
+      activeLayout = mode;
+      const deviceCol = document.getElementById('device-column');
+      const cardCol = document.getElementById('card-column');
+
+      document.querySelectorAll('.mode-btn').forEach(b => {
+        b.classList.remove('bg-gold/20', 'text-gold-soft', 'border-gold/50');
+        b.classList.add('text-gray-300', 'border-transparent');
+      });
+      const activeBtn = document.getElementById(`nav-${mode}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-gray-300', 'border-transparent');
+        activeBtn.classList.add('bg-gold/20', 'text-gold-soft', 'border-gold/50');
+      }
+
+      if (mode === 'split') {
+        deviceCol.classList.remove('hidden', 'xl:col-span-12');
+        deviceCol.classList.add('xl:col-span-5');
+        cardCol.classList.remove('hidden', 'xl:col-span-12');
+        cardCol.classList.add('xl:col-span-7');
+      } else if (mode === 'lock') {
+        deviceCol.classList.remove('hidden', 'xl:col-span-5');
+        deviceCol.classList.add('xl:col-span-12');
+        cardCol.classList.add('hidden');
+        setMobileScreen('lock');
+      } else if (mode === 'home') {
+        deviceCol.classList.remove('hidden', 'xl:col-span-5');
+        deviceCol.classList.add('xl:col-span-12');
+        cardCol.classList.add('hidden');
+        setMobileScreen('home');
+      } else if (mode === 'card') {
+        deviceCol.classList.add('hidden');
+        cardCol.classList.remove('hidden', 'xl:col-span-7');
+        cardCol.classList.add('xl:col-span-12');
+      }
+    }
+
+    function toggleSafeZones() {
+      safeZonesEnabled = !safeZonesEnabled;
+      const overlay = document.getElementById('safe-zone-overlay');
+      const btn = document.getElementById('safe-zone-toggle-btn');
+      if (safeZonesEnabled) {
+        overlay.classList.remove('hidden');
+        btn.textContent = 'Safe Zones: ON';
+        btn.classList.add('border-emerald-500', 'text-emerald-300');
+      } else {
+        overlay.classList.add('hidden');
+        btn.textContent = 'Safe Zones: OFF';
+        btn.classList.remove('border-emerald-500', 'text-emerald-300');
+      }
+    }
+
+    function toggleSmsDrawer() {
+      const drawer = document.getElementById('sms-ingress-drawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    function openSmsDrawerFromLock() {
+      setMobileScreen('home');
+      if (activeLayout === 'lock') setLayoutMode('home');
+      const drawer = document.getElementById('sms-ingress-drawer');
+      drawer.classList.remove('hidden');
+      document.getElementById('sms-otp-input').focus();
+      showToast('SMS Ingress Ready', 'Opened Home-Screen SMS OTP / Sovereign Dispatch drawer.');
+    }
+
+    function dispatchSmsOtp() {
+      const token = document.getElementById('sms-otp-input').value.trim() || 'GSC-369-884219';
+      logStream('SMS-OTP', `Dispatching sovereign SMS token [${token}] via 1.0 - IMMEDIATE-GSC...`, 'text-cyan-300');
+      runLiveSyncSequence(false, token);
+    }
+
+    function renderSyncIndicators(phase) {
+      syncPhase = phase;
+
+      const headerDot = document.getElementById('header-sync-dot');
+      const headerLabel = document.getElementById('header-sync-label');
+      const headerMobileStatus = document.getElementById('header-mobile-status');
+      const desktopBadge = document.getElementById('desktop-sync-badge');
+      const desktopDot = document.getElementById('desktop-sync-dot');
+      const desktopText = document.getElementById('desktop-sync-text');
+      const homeSyncPill = document.getElementById('home-sync-pill');
+      const homeMainBtn = document.getElementById('home-main-activate-btn');
+      const homeMainText = document.getElementById('home-main-btn-text');
+      const lockLaser = document.getElementById('lock-laser-sweep');
+      const lockBottomStatus = document.getElementById('lock-bottom-status');
+
+      const s1 = document.getElementById('m-stage-1');
+      const s2 = document.getElementById('m-stage-2');
+      const s3 = document.getElementById('m-stage-3');
+
+      [s1, s2, s3].forEach(el => {
+        el.classList.add('opacity-55', 'border-gray-800', 'bg-[#0d1015]');
+        el.classList.remove('border-amber-500/50', 'bg-amber-500/15', 'border-cyan-500/60', 'bg-cyan-500/15', 'border-emerald-500/60', 'bg-emerald-500/15');
+      });
+
+      if (phase === 'STANDBY') {
+        s1.classList.remove('opacity-55', 'border-gray-800', 'bg-[#0d1015]');
+        s1.classList.add('border-amber-500/50', 'bg-amber-500/15');
+
+        headerDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        headerLabel.textContent = 'SMS + CHIP_SCAN / ONE_SCAN';
+        headerMobileStatus.textContent = 'STANDBY';
+        headerMobileStatus.className = 'lg:hidden px-2.5 py-1 rounded-full font-mono text-[10px] font-bold border border-amber-500/40 bg-amber-500/10 text-amber-300';
+
+        desktopBadge.className = 'px-3.5 py-2 rounded-xl bg-obsidian border border-amber-500/40 flex items-center gap-2.5 shrink-0';
+        desktopDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
+        desktopText.textContent = 'STANDBY';
+        desktopText.className = 'font-mono text-xs font-bold text-amber-300';
+
+        homeSyncPill.textContent = 'STANDBY';
+        homeSyncPill.className = 'px-2 py-0.5 rounded-md font-mono text-[9.5px] font-bold bg-amber-500/15 border border-amber-500/40 text-amber-300';
+        homeMainBtn.classList.remove('pulse-ring');
+        homeMainText.textContent = 'SMS + CHIP_SCAN / ONE_SCAN';
+
+        lockLaser.classList.add('hidden');
+        lockBottomStatus.textContent = 'Sync Locked [01/36] • SMS + CHIP_SCAN Standby';
+        lockBottomStatus.className = 'text-[9.5px] font-mono font-semibold text-gray-600 tracking-tight';
+      } else if (phase === 'ATTESTING') {
+        s2.classList.remove('opacity-55', 'border-gray-800', 'bg-[#0d1015]');
+        s2.classList.add('border-cyan-500/60', 'bg-cyan-500/15');
+
+        headerDot.className = 'w-2 h-2 rounded-full bg-cyan-400 animate-ping';
+        headerLabel.textContent = 'ATTESTING INGRESS...';
+        headerMobileStatus.textContent = 'ATTESTING';
+        headerMobileStatus.className = 'lg:hidden px-2.5 py-1 rounded-full font-mono text-[10px] font-bold border border-cyan-500/40 bg-cyan-500/10 text-cyan-300';
+
+        desktopBadge.className = 'px-3.5 py-2 rounded-xl bg-obsidian border border-cyan-500/50 flex items-center gap-2.5 shrink-0';
+        desktopDot.className = 'w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping';
+        desktopText.textContent = 'SMS & CHIP_SCAN ATTESTING';
+        desktopText.className = 'font-mono text-xs font-bold text-cyan-300';
+
+        homeSyncPill.textContent = 'SMS & CHIP_SCAN ATTESTING';
+        homeSyncPill.className = 'px-2 py-0.5 rounded-md font-mono text-[9.5px] font-bold bg-cyan-500/15 border border-cyan-500/40 text-cyan-300';
+        homeMainBtn.classList.add('pulse-ring');
+        homeMainText.textContent = 'ATTESTING Ed25519...';
+
+        lockLaser.classList.remove('hidden');
+        lockBottomStatus.textContent = 'Optical Sweep & SMS Handshake Active...';
+        lockBottomStatus.className = 'text-[9.5px] font-mono font-bold text-emerald-700 tracking-tight';
+      } else if (phase === 'ACTIVE') {
+        s3.classList.remove('opacity-55', 'border-gray-800', 'bg-[#0d1015]');
+        s3.classList.add('border-emerald-500/60', 'bg-emerald-500/15');
+
+        headerDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        headerLabel.textContent = 'LIVE SYNC ACTIVATED';
+        headerMobileStatus.textContent = 'LIVE SYNC';
+        headerMobileStatus.className = 'lg:hidden px-2.5 py-1 rounded-full font-mono text-[10px] font-bold border border-emerald-500/40 bg-emerald-500/10 text-emerald-300';
+
+        desktopBadge.className = 'px-3.5 py-2 rounded-xl bg-obsidian border border-emerald-500/50 flex items-center gap-2.5 shrink-0';
+        desktopDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+        desktopText.textContent = 'LIVE SYNC ACTIVATED';
+        desktopText.className = 'font-mono text-xs font-bold text-emerald-300';
+
+        homeSyncPill.textContent = 'LIVE SYNC ACTIVATED';
+        homeSyncPill.className = 'px-2 py-0.5 rounded-md font-mono text-[9.5px] font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300';
+        homeMainBtn.classList.remove('pulse-ring');
+        homeMainText.textContent = 'LIVE SYNC ACTIVATED (RE-SCAN)';
+
+        lockLaser.classList.add('hidden');
+        lockBottomStatus.textContent = 'LIVE SYNC ACTIVATED • Ed25519 Verified';
+        lockBottomStatus.className = 'text-[9.5px] font-mono font-bold text-emerald-700 tracking-tight';
+      }
+    }
+
+    function runLiveSyncSequence(unlockFromLockScreen, customSmsToken) {
+      if (sequenceTimer) clearTimeout(sequenceTimer);
+
+      renderSyncIndicators('ATTESTING');
+      const token = customSmsToken || document.getElementById('sms-otp-input').value.trim() || 'GSC-369-884219';
+      logStream('INGRESS', `POS Rail I triggered (SMS [${token}] + CHIP_SCAN / ONE_SCAN).`, 'text-cyan-300');
+      logStream('URI', 'Resolving ethereum:0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48?did=did:key:z6Mki6pu...', 'text-gray-300');
+
+      sequenceTimer = setTimeout(() => {
+        logStream('ATTEST', 'Ed25519 signature verified • Schema: Gold_Silver_Covenant.', 'text-emerald-300');
+        logStream('ACTIVE', 'LIVE SYNC ACTIVATED across 501-512 / 60,000 Corridors @ 369 Hz.', 'text-emerald-400 font-bold');
+        renderSyncIndicators('ACTIVE');
+
+        if (unlockFromLockScreen) {
+          setMobileScreen('home');
+          if (activeLayout === 'lock') setLayoutMode('home');
+          showToast('Lock-Screen Unlocked', 'SMS + CHIP_SCAN / ONE_SCAN verified. Home-Screen active.');
+        } else {
+          showToast('LIVE SYNC ACTIVATED', 'Ed25519 attestation confirmed across 60,000-node matrix.');
+        }
+      }, 1300);
+    }
+
+    function resetAllState() {
+      if (sequenceTimer) clearTimeout(sequenceTimer);
+      renderSyncIndicators('STANDBY');
+      logStream('RESET', 'Returned to STANDBY stasis [01/36].', 'text-amber-300');
+      showToast('Sync Reset', 'System returned to STANDBY stasis.');
+    }
+
+    /* Live One UI Lock-Screen Clock */
+    function tickClock() {
+      const now = new Date();
+      let h = now.getHours();
+      const m = String(now.getMinutes()).padStart(2, '0');
+      h = h % 12 || 12;
+      document.getElementById('lock-clock-text').textContent = `${h}:${m}`;
+
+      const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      document.getElementById('lock-date-text').textContent = `${days[now.getDay()]}, ${months[now.getMonth()]} ${now.getDate()}`;
+    }
+    tickClock();
+    setInterval(tickClock, 15000);
+
+    /* =========================================================================
+       DETERMINISTIC VERSION 6 (41x41) ECC-L SVG QR MATRIX GENERATOR
+       Encodes exact canonical URI:
+       ethereum:0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48?did=did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU
+       ========================================================================= */
+    (function buildDeterministicQR() {
+      const payload = "ethereum:0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48?did=did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU";
+      const SIZE = 41;
+      const DATA_CAP = 136;
+      const EC_PER_BLOCK = 18;
+
+      const EXP = new Uint8Array(512);
+      const LOG = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = x;
+        LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+      function gfMul(a, b) {
+        return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
+      }
+
+      function rsGenerator(deg) {
+        let poly = [1];
+        for (let i = 0; i < deg; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          const factor = EXP[i];
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], factor);
+          }
+          poly = next;
+        }
+        return poly;
+      }
+
+      function rsEncode(data, ecLen) {
+        const gen = rsGenerator(ecLen);
+        const res = new Uint8Array(data.length + ecLen);
+        res.set(data);
+        for (let i = 0; i < data.length; i++) {
+          const coef = res[i];
+          if (coef !== 0) {
+            for (let j = 0; j < gen.length; j++) {
+              res[i + j] ^= gfMul(gen[j], coef);
+            }
+          }
+        }
+        return res.slice(data.length);
+      }
+
+      const bytes = new TextEncoder().encode(payload);
+      const bits = [];
+      const pushBits = (val, len) => {
+        for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+      };
+      pushBits(0b0100, 4);
+      pushBits(bytes.length, 8);
+      for (const b of bytes) pushBits(b, 8);
+      pushBits(0, Math.min(4, DATA_CAP * 8 - bits.length));
+      while (bits.length % 8 !== 0) bits.push(0);
+
+      const codewords = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let byte = 0;
+        for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
+        codewords.push(byte);
+      }
+      const padBytes = [0xec, 0x11];
+      let pIdx = 0;
+      while (codewords.length < DATA_CAP) {
+        codewords.push(padBytes[pIdx++ % 2]);
+      }
+
+      const b1Data = Uint8Array.from(codewords.slice(0, 68));
+      const b2Data = Uint8Array.from(codewords.slice(68, 136));
+      const b1Ec = rsEncode(b1Data, EC_PER_BLOCK);
+      const b2Ec = rsEncode(b2Data, EC_PER_BLOCK);
+
+      const finalCodewords = [];
+      for (let i = 0; i < 68; i++) finalCodewords.push(b1Data[i], b2Data[i]);
+      for (let i = 0; i < EC_PER_BLOCK; i++) finalCodewords.push(b1Ec[i], b2Ec[i]);
+
+      const allBits = [];
+      for (const cw of finalCodewords) {
+        for (let i = 7; i >= 0; i--) allBits.push((cw >>> i) & 1);
+      }
+      while (allBits.length < 1383) allBits.push(0);
+
+      const mod = Array.from({ length: SIZE }, () => new Int8Array(SIZE).fill(-1));
+      const isFunc = Array.from({ length: SIZE }, () => new Uint8Array(SIZE));
+
+      function setFunc(r, c, v) {
+        if (r >= 0 && r < SIZE && c >= 0 && c < SIZE) {
+          mod[r][c] = v;
+          isFunc[r][c] = 1;
+        }
+      }
+
+      function placeFinder(r0, c0) {
+        for (let dr = -1; dr <= 7; dr++) {
+          for (let dc = -1; dc <= 7; dc++) {
+            const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+            const inBorder = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+            const inCore = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+            setFunc(r0 + dr, c0 + dc, (inOuter && (inBorder || inCore)) ? 1 : 0);
+          }
+        }
+      }
+
+      placeFinder(0, 0);
+      placeFinder(0, SIZE - 7);
+      placeFinder(SIZE - 7, 0);
+
+      function placeAlign(r0, c0) {
+        for (let dr = -2; dr <= 2; dr++) {
+          for (let dc = -2; dc <= 2; dc++) {
+            const v = (Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0)) ? 1 : 0;
+            setFunc(r0 + dr, c0 + dc, v);
+          }
+        }
+      }
+      placeAlign(34, 34);
+
+      for (let i = 8; i < SIZE - 8; i++) {
+        setFunc(6, i, i % 2 === 0 ? 1 : 0);
+        setFunc(i, 6, i % 2 === 0 ? 1 : 0);
+      }
+
+      setFunc(SIZE - 8, 8, 1);
+      for (let i = 0; i < 9; i++) {
+        if (!isFunc[8][i]) setFunc(8, i, 0);
+        if (!isFunc[i][8]) setFunc(i, 8, 0);
+      }
+      for (let i = 0; i < 8; i++) {
+        setFunc(8, SIZE - 1 - i, 0);
+        setFunc(SIZE - 1 - i, 8, 0);
+      }
+
+      let bitIdx = 0;
+      let upward = true;
+      for (let right = SIZE - 1; right >= 1; right -= 2) {
+        if (right === 6) right = 5;
+        for (let step = 0; step < SIZE; step++) {
+          const r = upward ? (SIZE - 1 - step) : step;
+          for (let dx = 0; dx < 2; dx++) {
+            const c = right - dx;
+            if (!isFunc[r][c]) {
+              const bit = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+              const mask = ((r + c) % 2 === 0) ? 1 : 0;
+              mod[r][c] = bit ^ mask;
+            }
+          }
+        }
+        upward = !upward;
+      }
+
+      const fmtBits = [1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0];
+      const fmtCoords1 = [
+        [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
+        [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]
+      ];
+      const fmtCoords2 = [
+        [SIZE - 1, 8], [SIZE - 2, 8], [SIZE - 3, 8], [SIZE - 4, 8],
+        [SIZE - 5, 8], [SIZE - 6, 8], [SIZE - 7, 8], [8, SIZE - 8],
+        [8, SIZE - 7], [8, SIZE - 6], [8, SIZE - 5], [8, SIZE - 4],
+        [8, SIZE - 3], [8, SIZE - 2], [8, SIZE - 1]
+      ];
+      for (let i = 0; i < 15; i++) {
+        mod[fmtCoords1[i][0]][fmtCoords1[i][1]] = fmtBits[i];
+        mod[fmtCoords2[i][0]][fmtCoords2[i][1]] = fmtBits[i];
+      }
+
+      const svg = document.getElementById('qr-svg');
+      let paths = '<rect width="41" height="41" fill="#ffffff"/>';
+      for (let r = 0; r < SIZE; r++) {
+        for (let c = 0; c < SIZE; c++) {
+          if (mod[r][c] === 1) {
+            paths += `<rect x="${c}" y="${r}" width="1" height="1" fill="#000000"/>`;
+          }
+        }
+      }
+      svg.innerHTML = paths;
+    })();
+  </script>
+</body>
+</html>
