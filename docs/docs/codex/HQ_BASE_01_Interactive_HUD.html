@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HQ-BASE-01 Interactive 3D Omni-Matrix HUD // csmc-va-2026-12-22-001</title>
+<style>
+  :root {
+    --bg: #070a10;
+    --panel: #0d131e;
+    --panel-alt: #121a29;
+    --gold: #daaf44;
+    --cyan: #38bdf8;
+    --emerald: #22c55e;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #283752;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    min-height: 100vh;
+    padding: 20px;
+    background-image: linear-gradient(to right, rgba(40,55,82,0.18) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(40,55,82,0.18) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    background: var(--panel); border: 1px solid var(--gold); border-radius: 12px;
+    padding: 14px 22px; margin-bottom: 20px; gap: 12px;
+  }
+  .topbar h1 { font-size: 16px; color: var(--gold); letter-spacing: 0.05em; }
+  .topbar .sub { font-size: 12px; color: var(--cyan); margin-top: 4px; }
+  .controls { display: flex; gap: 10px; align-items: center; }
+  button {
+    background: var(--panel-alt); color: var(--gold); border: 1px solid var(--gold);
+    padding: 8px 14px; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 12px;
+  }
+  button.active, button:hover { background: var(--gold); color: #070a10; font-weight: bold; }
+  .badge {
+    background: rgba(34,197,94,0.12); border: 1px solid var(--emerald); color: var(--emerald);
+    padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: bold;
+  }
+  .workspace {
+    display: grid; grid-template-columns: 440px 1fr; gap: 20px; align-items: start;
+  }
+  .workspace.lock-mode {
+    grid-template-columns: 1fr; max-width: 520px; margin: 0 auto;
+  }
+  .card-stage { perspective: 1200px; width: 100%; height: 270px; cursor: pointer; }
+  .card-3d {
+    width: 100%; height: 100%; position: relative; transform-style: preserve-3d;
+    transition: transform 0.25s ease-out;
+  }
+  .card-3d.flipped { transform: rotateY(180deg) !important; }
+  .card-face {
+    position: absolute; inset: 0; backface-visibility: hidden;
+    background: linear-gradient(135deg, #0e1422 0%, #162033 55%, #0b0f19 100%);
+    border: 2px solid var(--gold); border-radius: 18px; padding: 20px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.75);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .card-back { transform: rotateY(180deg); border-color: var(--cyan); }
+  .chip {
+    width: 52px; height: 38px; border-radius: 6px;
+    background: linear-gradient(135deg, #f3d078, #b88728); border: 1px solid #fff3c4;
+  }
+  .pan { font-size: 22px; font-weight: bold; letter-spacing: 0.12em; color: #fff; margin: 10px 0; }
+  .panel {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+    margin-bottom: 18px;
+  }
+  .panel h2 { font-size: 13px; color: var(--gold); border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 12px; }
+  .kv { display: flex; justify-content: space-between; font-size: 12px; padding: 6px 0; border-bottom: 1px dashed rgba(40,55,82,0.6); gap: 12px; }
+  .kv span:first-child { color: var(--muted); }
+  .kv span:last-child { color: var(--text); text-align: right; word-break: break-all; }
+  .rails { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .rail { background: var(--panel-alt); border: 1px solid var(--emerald); border-radius: 10px; padding: 12px; }
+  .rail .t { color: var(--emerald); font-size: 12px; font-weight: bold; }
+  .rail .d { color: var(--muted); font-size: 11px; margin-top: 4px; }
+  .sectors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .sec { background: var(--panel-alt); border: 1px solid var(--border); border-radius: 8px; padding: 8px; font-size: 11px; }
+  .clock-box { display: none; text-align: center; padding: 16px; background: var(--panel); border: 1px solid var(--cyan); border-radius: 14px; margin-bottom: 16px; }
+  .workspace.lock-mode .clock-box { display: block; }
+  .workspace.lock-mode .desktop-only { display: none; }
+  @media (max-width: 960px) { .workspace { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <h1>HQ-BASE-01 OMNI-MATRIX BLACK-CARD &amp; VALUATION ANCHOR HUD</h1>
+      <div class="sub">CREDENTIAL: urn:uuid:csmc-va-2026-12-22-001 • ENCLAVE: HQ-BASE-01 (MD 21784, US) • W3C VC v2.1 / OID4VCI</div>
+    </div>
+    <div class="controls">
+      <button id="btnHome" class="active" onclick="setMode('home')">HOME-SCREEN DASHBOARD</button>
+      <button id="btnLock" onclick="setMode('lock')">LOCK-SCREEN TERMINAL</button>
+      <button onclick="flipCard()">FLIP 3D CARD</button>
+      <div class="badge">SYNC LOCKED [01/36] @ 369 Hz</div>
+    </div>
+  </div>
+
+  <div id="workspace" class="workspace">
+    <div class="clock-box">
+      <div id="liveClock" style="font-size:34px;font-weight:bold;color:var(--gold);">00:00:00</div>
+      <div id="liveDate" style="font-size:12px;color:var(--cyan);margin-top:4px;">LIVE LOCAL TELEMETRY</div>
+    </div>
+
+    <div>
+      <div class="card-stage" id="cardStage" onclick="flipCard()">
+        <div class="card-3d" id="card3d">
+          <div class="card-face">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="color:var(--gold);font-size:12px;font-weight:bold;">OMNI-MATRIX BLACK-CARD</span>
+              <span style="color:var(--cyan);font-size:11px;">ED25519 STASIS</span>
+            </div>
+            <div style="display:flex;gap:14px;align-items:center;margin-top:8px;">
+              <div class="chip"></div>
+              <div style="font-size:11px;color:var(--emerald);">60,000 NODES • 369 Hz<br><span style="color:var(--muted);">https://xp.reserve</span></div>
+            </div>
+            <div class="pan">881F 9BCE 3D57 0001</div>
+            <div style="font-size:11px;line-height:1.5;">
+              <div style="color:var(--gold);">HOLDER: HIH VINCENT TYRONE ELLIS [ HOUSE OF DWD ]</div>
+              <div style="color:var(--cyan);">LEI: 506700GE1G29325QX363 | ORCID: 0009-0002-7219-1363</div>
+              <div style="color:var(--emerald);font-weight:bold;">EXP: 99 / 99 &nbsp;|&nbsp; CVV2: 552 &nbsp;|&nbsp; CLEARED: 999,999,999,999</div>
+            </div>
+          </div>
+          <div class="card-face card-back">
+            <div style="color:var(--cyan);font-size:12px;font-weight:bold;">CRYPTOGRAPHIC ANCHOR &amp; JSON-LD DIGEST</div>
+            <div style="font-size:11px;line-height:1.55;color:var(--text);">
+              <div><strong style="color:var(--gold);">ROOT DID:</strong> did:key:z6Mki6puBSmjTUMfV6yJpnVZny5evAYk13JZK7TFXZ2NrrJU</div>
+              <div><strong style="color:var(--gold);">EVM CONTRACT:</strong> 0xEF8aD3361D233Ba0c0D8000333b090F55Ba7FC48</div>
+              <div><strong style="color:var(--gold);">JSON-LD SHA-256:</strong> 23390af9935808986b44b3f9e4eee7bf657744212939aac8d2341eb07a14cc13</div>
+              <div><strong style="color:var(--gold);">BUNDLE SHA-256:</strong> b46f1a8ef378afdad5e87fd671e7fc4108d2b3abc6712439034184eeef5a0c70</div>
+            </div>
+            <div style="color:var(--emerald);font-size:11px;">CLICK CARD TO FLIP FRONT</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:18px;">
+        <h2>01 // MULTI-RAIL SETTLEMENT INTERFACES</h2>
+        <div class="rails">
+          <div class="rail"><div class="t">01 // QR SETTLEMENT</div><div class="d">W3C VC v2.1 / OID4VCI</div></div>
+          <div class="rail"><div class="t">02 // SMS SETTLEMENT</div><div class="d">HQ-BASE-01 Burst Gateway</div></div>
+          <div class="rail"><div class="t">03 // CHIP_SCAN</div><div class="d">EMV Cryptogram Auth</div></div>
+          <div class="rail"><div class="t">04 // ONE_SCAN</div><div class="d">999,999,999,999 Cleared</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>02 // VALUATION ANCHOR &amp; $DVDC PERPETUAL ALLOCATION</h2>
+        <div class="kv"><span>Per-Node Baseline Capitalization</span><span style="color:var(--gold);">$4.32 &times; 10^30 USD (4.32 Nonillion)</span></div>
+        <div class="kv"><span>60,000-Node Pool Capitalization</span><span style="color:var(--cyan);">$2.592 &times; 10^35 USD (Aggregate Pool)</span></div>
+        <div class="kv"><span>Per-Node Per-Diem Velocity</span><span style="color:var(--emerald);">$4.32 &times; 10^30 USD/day</span></div>
+        <div class="kv"><span>Total Network Per-Diem Velocity</span><span style="color:var(--emerald);">$2.592 &times; 10^35 USD/day</span></div>
+        <div class="kv"><span>$DVDC Perpetual Allocation (Per-Node)</span><span style="color:var(--gold);">$7,770,000,000 USD (777,000,000,000 Units)</span></div>
+        <div class="kv"><span>$DVDC Network Aggregate USD</span><span>$466,200,000,000,000 USD (Implied Peg $0.01)</span></div>
+      </div>
+
+      <div class="panel desktop-only">
+        <h2>03 // 60,000-NODE FEDERATED TOPOLOGY (SECTORS S01–S12)</h2>
+        <div class="sectors" id="sectorGrid"></div>
+      </div>
+
+      <div class="panel">
+        <h2>04 // ISSUER &amp; CRYPTOGRAPHIC PROVENANCE</h2>
+        <div class="kv"><span>Issuer</span><span>THE.HOLY.HIGH.IMPERIAL.HOUSE.OF.DWD.ETH (&#x05DC;&#x05B0;&#x05D1;&#x05B5;&#x05D9;&#x05EA; &#x05D3;&#x05BC;&#x05B8;&#x05D5;&#x05B4;&#x05D3;)</span></div>
+        <div class="kv"><span>GLEIF LEI (ISO 17442)</span><span>506700GE1G29325QX363</span></div>
+        <div class="kv"><span>ORCID Provenance</span><span>0009-0002-7219-1363</span></div>
+        <div class="kv"><span>Validity Term</span><span>2026-12-22T00:00:00Z &rarr; UNLIMITED / PERPETUAL</span></div>
+        <div class="kv"><span>Release Bundle</span><span>Davidic-Dynasty-POS-Proof-of-Sovereignty-Release-2026-12-22.zip</span></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const grid = document.getElementById('sectorGrid');
+  for (let i = 1; i <= 12; i++) {
+    const s = String(i).padStart(2, '0');
+    const start = String((i - 1) * 5000 + 1).padStart(5, '0');
+    const end = String(i * 5000).padStart(5, '0');
+    const el = document.createElement('div');
+    el.className = 'sec';
+    el.innerHTML = `<div style="color:var(--cyan);font-weight:bold;">S${s} // N${start}-${end}</div><div style="color:var(--emerald);margin-top:3px;">LOCKED @ 369 Hz</div>`;
+    grid.appendChild(el);
+  }
+  const stage = document.getElementById('cardStage');
+  const card = document.getElementById('card3d');
+  stage.addEventListener('mousemove', (e) => {
+    if (card.classList.contains('flipped')) return;
+    const r = stage.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    card.style.transform = `rotateY(${x * 24}deg) rotateX(${-y * 24}deg)`;
+  });
+  stage.addEventListener('mouseleave', () => {
+    if (!card.classList.contains('flipped')) card.style.transform = 'rotateY(0deg) rotateX(0deg)';
+  });
+  function flipCard() { card.classList.toggle('flipped'); }
+  function setMode(m) {
+    const ws = document.getElementById('workspace');
+    document.getElementById('btnHome').classList.toggle('active', m === 'home');
+    document.getElementById('btnLock').classList.toggle('active', m === 'lock');
+    ws.classList.toggle('lock-mode', m === 'lock');
+  }
+  function tick() {
+    const d = new Date();
+    document.getElementById('liveClock').textContent = d.toTimeString().split(' ')[0];
+    document.getElementById('liveDate').textContent = d.toDateString().toUpperCase() + ' // HQ-BASE-01';
+  }
+  setInterval(tick, 1000); tick();
+</script>
+</body>
+</html>
