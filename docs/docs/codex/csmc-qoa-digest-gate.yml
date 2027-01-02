@@ -1,0 +1,139 @@
+name: CSMC-QOA Digest Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-export-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build csmc-qoa:2027.01.02-zip
+        run: |
+          set -euo pipefail
+          docker build \
+            --pull \
+            --tag csmc-qoa:2027.01.02-zip \
+            .
+
+      - name: Verify read-only container healthcheck
+        shell: bash
+        run: |
+          set -euo pipefail
+          IMG="csmc-qoa:2027.01.02-zip"
+          CID="csmc-qoa-health-${GITHUB_RUN_ID:-local}"
+          DEADLINE=$((SECONDS + 90))
+
+          cleanup() {
+            docker rm -f "$CID" >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+
+          docker run -d \
+            --name "$CID" \
+            --read-only \
+            --cap-drop=ALL \
+            --security-opt=no-new-privileges:true \
+            --tmpfs /tmp:rw,noexec,nosuid,size=32m \
+            --entrypoint sleep \
+            "$IMG" infinity >/dev/null
+
+          status="starting"
+          while (( SECONDS < DEADLINE )); do
+            running="$(docker inspect --format='{{.State.Running}}' "$CID" 2>/dev/null || echo "false")"
+            if [[ "$running" != "true" ]]; then
+              echo "FAIL_CLOSED_ABORT: Container exited before becoming healthy." >&2
+              docker logs "$CID" >&2 || true
+              exit 1
+            fi
+
+            status="$(docker inspect --format='{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' "$CID")"
+            if [[ "$status" == "healthy" ]]; then
+              echo "HEALTHCHECK_OK $CID"
+              exit 0
+            fi
+            if [[ "$status" == "unhealthy" || "$status" == "none" ]]; then
+              break
+            fi
+            sleep 3
+          done
+
+          echo "FAIL_CLOSED_ABORT: Container health status is '${status}' (expected 'healthy')." >&2
+          docker inspect --format='{{json .State.Health}}' "$CID" >&2 || true
+          docker logs "$CID" >&2 || true
+          exit 1
+
+      - name: Export SHA256SUMS, bundle.zip, and fail closed on digest drift
+        shell: bash
+        run: |
+          set -euo pipefail
+          IMG="csmc-qoa:2027.01.02-zip"
+          CID="csmc-qoa-ci-${GITHUB_RUN_ID:-local}"
+          OUT_DIR="${RUNNER_TEMP:-/tmp}/dist-csmc-qoa"
+          BASELINE_DIR=".github/baselines/csmc-qoa-2027.01.02-zip"
+
+          mkdir -p "$OUT_DIR"
+          cleanup() {
+            docker rm -f "$CID" >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+
+          docker create --name "$CID" "$IMG" >/dev/null
+          docker cp "$CID:/opt/csmc-qoa-diamond-t1/SHA256SUMS" "$OUT_DIR/SHA256SUMS"
+          docker cp "$CID:/opt/csmc-qoa-diamond-t1/bundle.zip" "$OUT_DIR/bundle.zip"
+
+          VERIFY_TREE="$OUT_DIR/verify_tree"
+          mkdir -p "$VERIFY_TREE"
+          unzip -q -o "$OUT_DIR/bundle.zip" -d "$VERIFY_TREE"
+          (
+            cd "$VERIFY_TREE"
+            sha256sum -c SHA256SUMS --strict
+          )
+          diff -u "$VERIFY_TREE/SHA256SUMS" "$OUT_DIR/SHA256SUMS"
+
+          (
+            cd "$OUT_DIR"
+            sha256sum bundle.zip > bundle.zip.sha256
+            docker inspect --format='{{.Id}}' "$IMG" > image.digest
+          )
+
+          if [[ -f "$BASELINE_DIR/SHA256SUMS" ]]; then
+            diff -u "$BASELINE_DIR/SHA256SUMS" "$OUT_DIR/SHA256SUMS"
+          else
+            echo "FAIL_CLOSED_ABORT: Missing baseline SHA256SUMS at $BASELINE_DIR/SHA256SUMS" >&2
+            exit 1
+          fi
+
+          if [[ -f "$BASELINE_DIR/bundle.zip.sha256" ]]; then
+            diff -u "$BASELINE_DIR/bundle.zip.sha256" "$OUT_DIR/bundle.zip.sha256"
+          else
+            echo "FAIL_CLOSED_ABORT: Missing baseline bundle.zip.sha256 at $BASELINE_DIR/bundle.zip.sha256" >&2
+            exit 1
+          fi
+
+          echo "DIGEST_GATE_OK $(cat "$OUT_DIR/image.digest")"
+
+      - name: Upload exported digest artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: csmc-qoa-2027.01.02-zip-digests
+          path: |
+            ${{ runner.temp }}/dist-csmc-qoa/SHA256SUMS
+            ${{ runner.temp }}/dist-csmc-qoa/bundle.zip.sha256
+            ${{ runner.temp }}/dist-csmc-qoa/image.digest
+          if-no-files-found: error
+          retention-days: 30
